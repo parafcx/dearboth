@@ -209,7 +209,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 58px 24px 240px;
+      padding: 58px 24px 80px;
     }
 
     .whats-new-pill {
@@ -546,6 +546,112 @@
       background: url('images/passwordpageimage.jpg') center/cover no-repeat;
     }
 
+    /* ================= ABOUT SECTION ================= */
+    .about-section {
+      width: 100%;
+      max-width: 840px;
+      margin-top: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-margin-top: 104px;
+    }
+
+    .about-title {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.22;
+      text-align: center;
+      color: #111111;
+      letter-spacing: -0.025em;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .about-title .accent {
+      color: #f47c7c;
+    }
+
+    .about-subtitle {
+      font-size: 15.5px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: #5f6368;
+      text-align: center;
+      max-width: 780px;
+      margin-bottom: 36px;
+    }
+
+    .about-subtitle .accent {
+      color: #f47c7c;
+      font-weight: 500;
+    }
+
+    .stats-card {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid #e2e2e2;
+      border-radius: 4px;
+      padding: 36px 34px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #f47c7c;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Dial Roll / Odometer Digit Strip */
+    .dial-viewport {
+      display: inline-block;
+      height: 1.1em;
+      overflow: hidden;
+      vertical-align: top;
+    }
+
+    .dial-reel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform;
+      transform: translateY(0);
+    }
+
+    .dial-digit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 1.1em;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #111111;
+      max-width: 140px;
+    }
+
     /* ================= SCROLL TO TOP BUTTON ================= */
     .scroll-top-btn {
       position: fixed;
@@ -622,7 +728,7 @@
       }
 
       .main-wrapper {
-        padding-bottom: 140px;
+        padding-bottom: 64px;
       }
 
       .hero-title {
@@ -637,6 +743,32 @@
 
       .quote-card {
         height: 220px;
+      }
+
+      .about-section {
+        margin-top: 90px;
+      }
+
+      .about-title {
+        font-size: 30px;
+      }
+
+      .about-subtitle {
+        font-size: 14px;
+      }
+
+      .stats-card {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 28px 20px;
+        gap: 28px 16px;
+      }
+
+      .stat-number {
+        font-size: 38px;
+      }
+
+      .stat-label {
+        font-size: 13.5px;
       }
 
       .scroll-top-btn {
@@ -665,7 +797,7 @@
 
       <div class="nav-right">
         <a href="#usernameField" class="nav-text-link scroll-to-login" data-text="Open When">Open When</a>
-        <a href="#" id="aboutLink" class="nav-text-link" data-text="About">About</a>
+        <a href="#aboutSection" id="aboutLink" class="nav-text-link" data-text="About">About</a>
         <a href="#usernameField" id="exploreBtn" class="btn-explore scroll-to-login">
           <span class="bold-part">Explore</span>&nbsp;<span class="light-part">— It's for You</span>
         </a>
@@ -746,7 +878,34 @@
       <div class="quote-card" role="img" aria-label="Quote illustration"></div>
     </section>
 
-    <!-- Extra space reserved below the login card for future sections -->
+    <!-- About Section -->
+    <section id="aboutSection" class="about-section" aria-label="About This Website">
+      <h2 class="about-title">
+        Learn More <span class="accent">About</span> This Website
+      </h2>
+      <p class="about-subtitle">
+        This website was made for one special reason: to bring two people closer, despite the distance between them. It was designed to be a safe space where they can be themselves, have fun, create memories, and preserve little pieces of their adventures as they continue moving <span class="accent">forward together.</span>
+      </p>
+
+      <div id="statsCard" class="stats-card">
+        <div class="stat-item">
+          <span id="daysOnlineCount" class="stat-number">1</span>
+          <span class="stat-label">Days Online</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Open When</span>
+        </div>
+        <div class="stat-item">
+          <span id="daysTogetherCount" class="stat-number">218</span>
+          <span class="stat-label">Days Together</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">5</span>
+          <span class="stat-label">Memories Saved</span>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Scroll to Top Button -->
@@ -774,6 +933,119 @@
     const SECRET_HINT = 'Think of our special numbers.';
     const REDIRECT_PAGE = 'home.html';
 
+    // ================= AUTO-UPDATING DAY COUNTERS =================
+    const WEBSITE_LAUNCH_DATE = new Date('2026-12-01T00:00:00');
+    const TOGETHER_START_DATE = new Date('2026-04-28T00:00:00');
+
+    function calculateDayCount(startDate) {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startMidnight = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+      const diffDays = Math.floor((todayMidnight - startMidnight) / (1000 * 60 * 60 * 24));
+      return Math.max(1, diffDays + 1);
+    }
+
+    function updateDayCounters() {
+      const daysOnlineEl = document.getElementById('daysOnlineCount');
+      const daysTogetherEl = document.getElementById('daysTogetherCount');
+      if (daysOnlineEl) daysOnlineEl.textContent = calculateDayCount(WEBSITE_LAUNCH_DATE);
+      if (daysTogetherEl) daysTogetherEl.textContent = calculateDayCount(TOGETHER_START_DATE);
+    }
+
+    updateDayCounters();
+
+    // ================= ODOMETER DIAL ROLL ANIMATION =================
+    function buildDialRoll(el, targetValue, statIndex) {
+      const targetStr = String(targetValue);
+      el.setAttribute('aria-label', targetStr);
+      el.innerHTML = '';
+
+      const reels = [];
+
+      targetStr.split('').forEach((char, digitIdx) => {
+        const viewport = document.createElement('span');
+        viewport.className = 'dial-viewport';
+        viewport.setAttribute('aria-hidden', 'true');
+
+        const reel = document.createElement('span');
+        reel.className = 'dial-reel';
+
+        if (/\d/.test(char)) {
+          const targetDigit = parseInt(char, 10);
+          const extraCycles = 2 + statIndex; // 2 to 5 full 0–9 spins
+          const totalSteps = extraCycles * 10 + targetDigit;
+
+          for (let step = 0; step <= totalSteps; step++) {
+            const cell = document.createElement('span');
+            cell.className = 'dial-digit';
+            cell.textContent = step % 10;
+            reel.appendChild(cell);
+          }
+
+          reels.push({ reel, totalSteps, digitIdx });
+        } else {
+          const cell = document.createElement('span');
+          cell.className = 'dial-digit';
+          cell.textContent = char;
+          reel.appendChild(cell);
+        }
+
+        viewport.appendChild(reel);
+        el.appendChild(viewport);
+      });
+
+      return reels;
+    }
+
+    function initDialRollCounters() {
+      const statsCard = document.getElementById('statsCard');
+      const statNumbers = Array.from(document.querySelectorAll('.stat-number'));
+      if (!statsCard || statNumbers.length === 0) return;
+
+      const preparedStats = statNumbers.map((el, statIdx) => {
+        const finalValue = el.textContent.trim();
+        const reels = buildDialRoll(el, finalValue, statIdx);
+        return { statIdx, reels };
+      });
+
+      let hasAnimated = false;
+
+      function triggerDialAnimation() {
+        if (hasAnimated) return;
+        hasAnimated = true;
+
+        requestAnimationFrame(() => {
+          preparedStats.forEach(({ statIdx, reels }) => {
+            reels.forEach(({ reel, totalSteps, digitIdx }) => {
+              const duration = 1250 + statIdx * 180 + digitIdx * 120;
+              const delay = statIdx * 90 + digitIdx * 65;
+              reel.style.transition = `transform ${duration}ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`;
+              reel.style.transform = `translateY(-${totalSteps * 1.1}em)`;
+            });
+          });
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                triggerDialAnimation();
+                observer.disconnect();
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+        observer.observe(statsCard);
+      } else {
+        triggerDialAnimation();
+      }
+    }
+
+    initDialRollCounters();
+
     // Scroll to top smoothly, then reload when clicking logo
     document.getElementById('brandLogo').addEventListener('click', (e) => {
       e.preventDefault();
@@ -787,9 +1059,11 @@
       }
     });
 
-    // Keep About from scrolling down
+    // Smooth scroll to About section
+    const aboutSection = document.getElementById('aboutSection');
     document.getElementById('aboutLink').addEventListener('click', (e) => {
       e.preventDefault();
+      aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     // Frosted blur on navbar + scroll-to-top button visibility on scroll
