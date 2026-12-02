@@ -1345,6 +1345,7 @@
       const rawUser = usernameField.value.trim();
       const rawPass = passwordField.value.trim();
       const isBothEmpty = !rawUser && !rawPass;
+      const isOnlyOneEmpty = (!rawUser && !!rawPass) || (!!rawUser && !rawPass);
       const spinnerDelay = isBothEmpty ? 1000 : 2000;
 
       isSubmitting = true;
@@ -1359,13 +1360,11 @@
           return;
         }
 
-        if (!rawUser) {
-          showAuthError('Please enter your username.', usernameField);
-          return;
-        }
-
-        if (!rawPass) {
-          showAuthError('Please enter your password.', passwordField);
+        if (isOnlyOneEmpty) {
+          showAuthError(
+            'Please enter username or password.',
+            !rawUser ? usernameField : passwordField
+          );
           return;
         }
 
@@ -1375,7 +1374,7 @@
         const isPhraseValid = rawPass === SECRET_PASSPHRASE;
 
         if (matchedUser && isPhraseValid) {
-          authFeedback.textContent = 'Verified. Redirecting...';
+          authFeedback.textContent = 'Login successful. Please wait...';
           authFeedback.classList.add('success');
           loginSubmitBtn.textContent = 'Verified';
 
@@ -1386,7 +1385,7 @@
             window.location.href = REDIRECT_PAGE;
           }, 1500);
         } else {
-          showAuthError('Invalid username or password. Please try again.', passwordField);
+          showAuthError('Wrong credentials.', passwordField);
         }
       }, spinnerDelay);
     });
