@@ -1375,105 +1375,203 @@
     © 2026 Dear Both.
   </footer>
 
-  <script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
     // ================= SECRET PHRASE CONFIG =================
     const SECRET_USERNAMES = ['Aarti', 'Aadarsh'];
     const SECRET_PASSPHRASE = '271529';
     const SECRET_HINT = 'Think of our special numbers.';
     const REDIRECT_PAGE = 'home.html';
 
-    // ================= MESSAGE OF THE DAY =================
-    const DEFAULT_MOTD = 'Your message shows here';
-    const MOTD_MAX_CHARS = 50;
-    const MOTD_STORAGE_KEY = 'dearBothMessageOfTheDay';
-    const motdCard = document.getElementById('motdCard');
-    const motdText = document.getElementById('motdText');
-    const motdForm = document.getElementById('motdForm');
-    const motdInput = document.getElementById('motdInput');
-    const motdCharCount = document.getElementById('motdCharCount');
-    const motdDeleteBtn = document.getElementById('motdDeleteBtn');
-    const motdStatus = document.getElementById('motdStatus');
+// ================= SUPABASE CONNECTION =================
 
-    function updateMotdCharCount() {
-      const len = motdInput.value.length;
-      motdCharCount.textContent = `${len}/${MOTD_MAX_CHARS}`;
-      motdCharCount.classList.toggle('near-limit', len >= 42);
+const SUPABASE_URL = 'https://dimemfwskdtjejdsvddh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9sG_hagzVDZMi-ARLCM7Ow_KIEAkNiP';
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// ================= MESSAGE OF THE DAY =================
+
+const DEFAULT_MOTD = 'Your message shows here';
+const MOTD_MAX_CHARS = 50;
+const MOTD_ROW_ID = 1;
+
+const motdCard = document.getElementById('motdCard');
+const motdText = document.getElementById('motdText');
+const motdForm = document.getElementById('motdForm');
+const motdInput = document.getElementById('motdInput');
+const motdCharCount = document.getElementById('motdCharCount');
+const motdDeleteBtn = document.getElementById('motdDeleteBtn');
+const motdStatus = document.getElementById('motdStatus');
+
+let lastMotdMessage = null;
+let motdIsBusy = false;
+
+function updateMotdCharCount() {
+    const len = motdInput.value.length;
+    motdCharCount.textContent = `${len}/${MOTD_MAX_CHARS}`;
+    motdCharCount.classList.toggle('near-limit', len >= 42);
+}
+
+function setMotdStatus(message, type = '') {
+    motdStatus.textContent = message;
+    motdStatus.className = 'motd-status' + (type ? ` ${type}` : '');
+}
+
+function showDefaultMotd() {
+    motdText.textContent = DEFAULT_MOTD;
+    motdText.classList.add('is-default');
+}
+
+function showCustomMotd(message) {
+    motdText.textContent = message;
+    motdText.classList.remove('is-default');
+}
+
+function displayMotd(message, author) {
+    const signature = `${message}|${author}`;
+
+    if (signature === lastMotdMessage) return;
+
+    lastMotdMessage = signature;
+
+    if (message && message.trim()) {
+        showCustomMotd(message);
+    } else {
+        showDefaultMotd();
+    }
+}
+
+async function loadSavedMotd() {
+    const { data, error } = await supabaseClient
+        .from('message_of_the_day')
+        .select('message, author')
+        .eq('id', MOTD_ROW_ID)
+        .maybeSingle();
+
+    if (error) {
+        console.error('MOTD loading error:', error);
+        setMotdStatus('Unable to load the shared message.', 'error');
+        return;
     }
 
-    function setMotdStatus(msg, type = '') {
-      motdStatus.textContent = msg;
-      motdStatus.className = 'motd-status' + (type ? ` ${type}` : '');
-    }
-
-    function showDefaultMotd() {
-      motdText.textContent = DEFAULT_MOTD;
-      motdText.classList.add('is-default');
-    }
-
-    function showCustomMotd(message) {
-      motdText.textContent = message;
-      motdText.classList.remove('is-default');
-    }
-
-    function loadSavedMotd() {
-      try {
-        const saved = localStorage.getItem(MOTD_STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && typeof parsed.message === 'string' && parsed.message.trim()) {
-            showCustomMotd(parsed.message);
-            return;
-          }
+    if (data) {
+        displayMotd(data.message, data.author);
+        if (motdStatus.classList.contains('error')) {
+            setMotdStatus('');
         }
-      } catch (_) {}
-      showDefaultMotd();
+    } else {
+        setMotdStatus('No message found in the database.', 'error');
     }
+}
 
-    motdInput.addEventListener('input', () => {
-      updateMotdCharCount();
-      if (motdStatus.classList.contains('error')) {
-        setMotdStatus('');
-      }
-    });
+motdInput.addEventListener('input', () => {
     updateMotdCharCount();
-    loadSavedMotd();
 
-    motdForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nextMessage = motdInput.value.trim();
+    if (motdStatus.classList.contains('error')) {
+        setMotdStatus('');
+    }
+});
 
-      if (!nextMessage) {
+updateMotdCharCount();
+loadSavedMotd();
+
+// ================= SUBMIT MOTD =================
+
+motdForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (motdIsBusy) return;
+
+    const nextMessage = motdInput.value.trim();
+
+    if (!nextMessage) {
         setMotdStatus('Please write a message first.', 'error');
+
         motdCard.classList.remove('shake');
         void motdCard.offsetWidth;
         motdCard.classList.add('shake');
+
         motdInput.focus();
         return;
-      }
+    }
 
-      const activeUser = sessionStorage.getItem('dearBothUser') || '';
-      showCustomMotd(nextMessage);
-      motdInput.value = '';
-      updateMotdCharCount();
-      setMotdStatus('');
+    const activeUser = sessionStorage.getItem('dearBothUser') || 'Dear Both';
 
-      try {
-        localStorage.setItem(
-          MOTD_STORAGE_KEY,
-          JSON.stringify({ message: nextMessage, author: activeUser })
-        );
-      } catch (_) {}
-    });
+    motdIsBusy = true;
+    setMotdStatus('Saving message...');
 
-    motdDeleteBtn.addEventListener('click', () => {
-      showDefaultMotd();
-      try {
-        localStorage.removeItem(MOTD_STORAGE_KEY);
-      } catch (_) {}
-      setMotdStatus('');
-    });
+    const { data, error } = await supabaseClient
+        .from('message_of_the_day')
+        .update({
+            message: nextMessage,
+            author: activeUser,
+            updated_at: new Date().toISOString()
+        })
+        .eq('id', MOTD_ROW_ID)
+        .select('message, author')
+        .maybeSingle();
 
-    // ================= AUTO-UPDATING DAY COUNTERS =================
+    motdIsBusy = false;
+
+    if (error || !data) {
+        console.error('MOTD saving error:', error);
+        setMotdStatus('Unable to save the message. Please try again.', 'error');
+        return;
+    }
+
+    displayMotd(data.message, data.author);
+
+    motdInput.value = '';
+    updateMotdCharCount();
+
+    setMotdStatus('Message shared successfully.');
+});
+
+// ================= DELETE MOTD =================
+
+motdDeleteBtn.addEventListener('click', async () => {
+    if (motdIsBusy) return;
+
+    motdIsBusy = true;
+    setMotdStatus('Clearing message...');
+
+    const { error } = await supabaseClient
+        .from('message_of_the_day')
+        .update({
+            message: '',
+            author: 'Dear Both',
+            updated_at: new Date().toISOString()
+        })
+        .eq('id', MOTD_ROW_ID);
+
+    motdIsBusy = false;
+
+    if (error) {
+        console.error('MOTD deletion error:', error);
+        setMotdStatus('Unable to clear the message. Please try again.', 'error');
+        return;
+    }
+
+    lastMotdMessage = null;
+    showDefaultMotd();
+
+    setMotdStatus('Message cleared.');
+});
+
+// ================= AUTOMATIC MOTD SYNC =================
+
+setInterval(() => {
+    if (!motdIsBusy) {
+        loadSavedMotd();
+    }
+}, 5000);
+
+// ================= AUTO-UPDATING DAY COUNTERS =================
     const WEBSITE_LAUNCH_DATE = new Date('2026-12-01T00:00:00');
     const TOGETHER_START_DATE = new Date('2026-04-28T00:00:00');
 
