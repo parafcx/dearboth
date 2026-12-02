@@ -175,8 +175,7 @@
       line-height: 1;
       color: transparent;
       cursor: pointer;
-      will-change: transform;
-      transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: color 0.35s ease;
     }
 
     /* Reserves exact bold width so layout never shifts */
@@ -203,14 +202,9 @@
       color: #222222;
       font-weight: 400;
       text-shadow: 0 0 0 transparent;
-      transition: text-shadow 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
-                  color 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: text-shadow 0.35s ease,
+                  color 0.35s ease;
       pointer-events: none;
-    }
-
-    .nav-links a:hover,
-    .nav-right a.nav-text-link:hover {
-      transform: scale(1.02);
     }
 
     .nav-links a:hover::after,
@@ -236,22 +230,19 @@
       padding: 9px 18px;
       border-radius: 3px;
       line-height: 1;
-      will-change: transform;
-      transition: transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1),
-                  box-shadow 0.75s cubic-bezier(0.25, 0.8, 0.25, 1),
-                  background-color 0.6s ease;
+      white-space: nowrap;
+      transition: background-color 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
     .btn-explore:hover {
       background-color: #df5454;
-      transform: translateY(-1px) scale(1.015);
-      box-shadow: 0 6px 16px rgba(223, 84, 84, 0.28);
+      box-shadow: 0 4px 12px rgba(223, 84, 84, 0.22);
     }
 
     .btn-explore:active {
-      transform: translateY(0) scale(0.995);
-      box-shadow: 0 3px 8px rgba(223, 84, 84, 0.22);
-      transition-duration: 0.2s;
+      background-color: #cf4646;
+      box-shadow: none;
     }
 
     .btn-explore .bold-part {
@@ -285,23 +276,16 @@
       font-size: 12.5px;
       font-weight: 400;
       margin-bottom: 26px;
-      will-change: transform;
-      transition: border-color 0.5s ease,
-                  background-color 0.5s ease,
-                  transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1),
-                  box-shadow 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: border-color 0.35s ease,
+                  background-color 0.35s ease,
+                  color 0.35s ease,
+                  opacity 0.35s ease;
     }
 
     .whats-new-pill:hover {
-      border-color: #9e9e9e;
-      background-color: #f2f2f2;
-      transform: translateY(-1px) scale(1.012);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .whats-new-pill:active {
-      transform: translateY(0) scale(0.995);
-      transition-duration: 0.2s;
+      border-color: #b5b5b5;
+      background-color: #fafafa;
+      opacity: 0.9;
     }
 
     .heart-icon {
@@ -311,10 +295,7 @@
       width: 13px;
       height: 13px;
       color: #f47c7c;
-      transform-origin: center;
-      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
-                  color 0.5s ease,
-                  filter 0.55s ease;
+      transition: color 0.35s ease, opacity 0.35s ease;
     }
 
     .heart-icon svg {
@@ -324,28 +305,8 @@
       overflow: visible;
     }
 
-    @keyframes gentleHeartBeat {
-      0%, 100% {
-        transform: scale(1);
-      }
-      18% {
-        transform: scale(1.18);
-      }
-      34% {
-        transform: scale(1.02);
-      }
-      50% {
-        transform: scale(1.14);
-      }
-      72% {
-        transform: scale(1);
-      }
-    }
-
     .whats-new-pill:hover .heart-icon {
       color: #df5454;
-      filter: drop-shadow(0 0 5px rgba(223, 84, 84, 0.42));
-      animation: gentleHeartBeat 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     .hero-title {
@@ -379,9 +340,13 @@
     }
 
     /* ================= LOGIN CARD ================= */
-    .login-card {
+    .login-card-wrapper {
       width: 100%;
       max-width: 840px;
+    }
+
+    .login-card {
+      width: 100%;
       background-color: #ffffff;
       border: 1px solid #e2e2e2;
       border-radius: 4px;
@@ -390,6 +355,7 @@
       grid-template-columns: 1fr 315px;
       gap: 54px;
       align-items: start;
+      opacity: 1;
       transition: border-color 0.5s ease, box-shadow 0.5s ease;
     }
 
@@ -407,6 +373,7 @@
     }
 
     .login-card.shake {
+      opacity: 1;
       border-color: #df5454;
       animation: cardShake 0.38s ease;
     }
@@ -442,6 +409,7 @@
     }
 
     .form-input {
+      display: block;
       width: 100%;
       height: 44px;
       padding: 0 14px;
@@ -524,22 +492,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      will-change: transform;
-      transition: background-color 0.6s ease,
-                  transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1),
-                  box-shadow 0.75s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: background-color 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
     .btn-login:hover:not(:disabled) {
       background-color: #df5454;
-      transform: translateY(-1px) scale(1.012);
-      box-shadow: 0 6px 16px rgba(223, 84, 84, 0.26);
+      box-shadow: 0 4px 12px rgba(223, 84, 84, 0.22);
     }
 
     .btn-login:active:not(:disabled) {
-      transform: translateY(0) scale(0.995);
-      box-shadow: 0 3px 8px rgba(223, 84, 84, 0.2);
-      transition-duration: 0.2s;
+      background-color: #cf4646;
+      box-shadow: none;
     }
 
     .btn-login:disabled {
@@ -984,56 +948,60 @@
       I wanted to make something better than our old website, so here it is. I hope you like it and enjoy stopping by every once in a while. I'll keep making this place <span class="accent">better for us.</span>
     </p>
 
-    <!-- Login Card -->
-    <section id="loginSection" class="login-card hero-stagger" style="--enter-delay: 0.3s;" aria-label="Login Section">
-      <div class="login-form-side">
-        <h2 class="login-heading">Login</h2>
-        <p class="login-greeting">Hi darling, good to see you back!</p>
+    <!-- Login Card (outer wrapper handles entrance fade so .shake never resets opacity) -->
+    <div class="login-card-wrapper hero-stagger" style="--enter-delay: 0.3s;">
+      <section id="loginSection" class="login-card" aria-label="Login Section">
+        <div class="login-form-side">
+          <h2 class="login-heading">Login</h2>
+          <p class="login-greeting">Hi darling, good to see you back!</p>
 
-        <form id="loginForm" action="#" method="POST" novalidate>
-          <div class="input-group">
-            <input
-              type="text"
-              id="usernameField"
-              class="form-input"
-              placeholder="Username"
-              aria-label="Username"
-            />
-          </div>
+          <form id="loginForm" action="#" method="POST" novalidate>
+            <div class="input-group">
+              <input
+                type="text"
+                id="usernameField"
+                class="form-input"
+                placeholder="Username"
+                aria-label="Username"
+                autocomplete="username"
+              />
+            </div>
 
-          <div class="input-group">
-            <input
-              type="password"
-              id="passwordField"
-              class="form-input password-input"
-              placeholder="Password"
-              aria-label="Password"
-            />
-            <button
-              type="button"
-              id="togglePasswordBtn"
-              class="toggle-password"
-              aria-label="Toggle password visibility"
-            >
-              Show
-            </button>
-          </div>
+            <div class="input-group">
+              <input
+                type="password"
+                id="passwordField"
+                class="form-input password-input"
+                placeholder="Password"
+                aria-label="Password"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                class="toggle-password"
+                aria-label="Toggle password visibility"
+              >
+                Show
+              </button>
+            </div>
 
-          <p id="authFeedback" class="auth-feedback" role="status" aria-live="polite"></p>
+            <p id="authFeedback" class="auth-feedback" role="status" aria-live="polite"></p>
 
-          <button type="submit" id="loginSubmitBtn" class="btn-login">Login</button>
+            <button type="submit" id="loginSubmitBtn" class="btn-login">Login</button>
 
-          <div class="forgot-row">
-            <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot Password?</a>
-          </div>
+            <div class="forgot-row">
+              <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot Password?</a>
+            </div>
 
-          <div id="secretHintBox" class="hint-box"></div>
-        </form>
-      </div>
+            <div id="secretHintBox" class="hint-box"></div>
+          </form>
+        </div>
 
-      <!-- Right Image Card -->
-      <div class="quote-card" role="img" aria-label="Quote illustration"></div>
-    </section>
+        <!-- Right Image Card -->
+        <div class="quote-card" role="img" aria-label="Quote illustration"></div>
+      </section>
+    </div>
 
     <!-- About Section -->
     <section id="aboutSection" class="about-section reveal-on-scroll" aria-label="About This Website">
@@ -1320,9 +1288,9 @@
       });
     });
 
-    // Shift focus from Username to Password when pressing Enter ONLY if username is typed
+    // Shift focus from Username to Password when pressing Enter
     usernameField.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && usernameField.value.trim().length > 0) {
+      if (e.key === 'Enter') {
         e.preventDefault();
         passwordField.focus();
       }
@@ -1407,7 +1375,7 @@
         const isPhraseValid = rawPass === SECRET_PASSPHRASE;
 
         if (matchedUser && isPhraseValid) {
-          authFeedback.textContent = 'Login successful. Please wait...';
+          authFeedback.textContent = 'Verified. Redirecting...';
           authFeedback.classList.add('success');
           loginSubmitBtn.textContent = 'Verified';
 
