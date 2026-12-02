@@ -33,6 +33,66 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
+    /* ================= OPENING & SCROLL ENTRANCE ================= */
+    @keyframes gentleFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentleBarDrop {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .navbar {
+      animation: gentleBarDrop 0.65s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      animation: gentleFadeUp 0.78s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+      animation-delay: var(--enter-delay, 0s);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.75s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .navbar,
+      .hero-stagger {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
     /* ================= NAVBAR ================= */
     .navbar {
       position: sticky;
@@ -905,7 +965,7 @@
   <!-- Main Content -->
   <main class="main-wrapper">
     <!-- What's New Badge -->
-    <a href="#" class="whats-new-pill">
+    <a href="#" class="whats-new-pill hero-stagger" style="--enter-delay: 0.06s;">
       <span class="heart-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -915,17 +975,17 @@
     </a>
 
     <!-- Hero Headline -->
-    <h1 class="hero-title">
+    <h1 class="hero-title hero-stagger" style="--enter-delay: 0.14s;">
       Welcome to <span class="accent">Dear Both.</span> A private website created exclusively for us.
     </h1>
 
     <!-- Hero Subtext -->
-    <p class="hero-subtitle">
+    <p class="hero-subtitle hero-stagger" style="--enter-delay: 0.22s;">
       I wanted to make something better than our old website, so here it is. I hope you like it and enjoy stopping by every once in a while. I'll keep making this place <span class="accent">better for us.</span>
     </p>
 
     <!-- Login Card -->
-    <section id="loginSection" class="login-card" aria-label="Login Section">
+    <section id="loginSection" class="login-card hero-stagger" style="--enter-delay: 0.3s;" aria-label="Login Section">
       <div class="login-form-side">
         <h2 class="login-heading">Login</h2>
         <p class="login-greeting">Hi darling, good to see you back!</p>
@@ -976,7 +1036,7 @@
     </section>
 
     <!-- About Section -->
-    <section id="aboutSection" class="about-section" aria-label="About This Website">
+    <section id="aboutSection" class="about-section reveal-on-scroll" aria-label="About This Website">
       <h2 class="about-title">
         Learn More <span class="accent">About</span> This Website
       </h2>
@@ -1005,7 +1065,7 @@
     </section>
 
     <!-- Changelog Section -->
-    <section id="changelogSection" class="changelog-section" aria-label="What's Changed">
+    <section id="changelogSection" class="changelog-section reveal-on-scroll" aria-label="What's Changed">
       <h2 class="changelog-title">
         See <span class="accent">What's</span> Changed
       </h2>
@@ -1167,6 +1227,26 @@
 
     initDialRollCounters();
 
+    // ================= SCROLL SECTION REVEALS =================
+    const revealElements = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      revealElements.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('is-visible'));
+    }
+
     // Scroll to top smoothly, then reload when clicking logo
     document.getElementById('brandLogo').addEventListener('click', (e) => {
       e.preventDefault();
@@ -1184,6 +1264,7 @@
     const aboutSection = document.getElementById('aboutSection');
     document.getElementById('aboutLink').addEventListener('click', (e) => {
       e.preventDefault();
+      aboutSection.classList.add('is-visible');
       aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
@@ -1191,6 +1272,7 @@
     const changelogSection = document.getElementById('changelogSection');
     document.getElementById('changelogLink').addEventListener('click', (e) => {
       e.preventDefault();
+      changelogSection.classList.add('is-visible');
       changelogSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
