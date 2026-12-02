@@ -570,6 +570,232 @@
       background: url('images/passwordpageimage.jpg') center/cover no-repeat;
     }
 
+    /* ================= MESSAGE OF THE DAY SECTION ================= */
+    .motd-section {
+      width: 100%;
+      max-width: 840px;
+      margin-top: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      scroll-margin-top: 104px;
+    }
+
+    .motd-title {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.22;
+      text-align: center;
+      color: #111111;
+      letter-spacing: -0.025em;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .motd-title .accent {
+      color: #f47c7c;
+    }
+
+    .motd-subtitle {
+      font-size: 15.5px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: #5f6368;
+      text-align: center;
+      max-width: 780px;
+      margin-bottom: 36px;
+    }
+
+    .motd-subtitle .accent {
+      color: #f47c7c;
+      font-weight: 500;
+    }
+
+    .motd-card {
+      width: 100%;
+      max-width: 720px;
+      background-color: #ffffff;
+      border: 1px solid #e2e2e2;
+      border-radius: 4px;
+      padding: 44px 48px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .motd-card.shake {
+      opacity: 1;
+      border-color: #df5454;
+      animation: cardShake 0.38s ease;
+    }
+
+    .motd-label {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111111;
+      text-align: center;
+      margin-bottom: 26px;
+      letter-spacing: -0.015em;
+    }
+
+    .motd-display-row {
+      width: 100%;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8px 52px;
+      margin-bottom: 30px;
+    }
+
+    .motd-quote {
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.42;
+      color: #111111;
+      text-align: center;
+      letter-spacing: -0.015em;
+      word-break: break-word;
+      transition: color 0.3s ease;
+    }
+
+    .motd-quote.is-default {
+      color: #777777;
+      font-weight: 400;
+    }
+
+    .motd-delete-btn {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background-color: #f47c7c;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(244, 124, 124, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .motd-delete-btn:hover {
+      background-color: #df5454;
+      box-shadow: 0 4px 12px rgba(223, 84, 84, 0.32);
+    }
+
+    .motd-delete-btn:active {
+      background-color: #cf4646;
+      box-shadow: none;
+    }
+
+    .motd-delete-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      overflow: visible;
+    }
+
+    .motd-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .motd-input-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .motd-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 64px 0 14px;
+      border: 1px solid #d9d9d9;
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #222222;
+      background-color: #ffffff;
+      outline: none;
+      transition: border-color 0.35s ease;
+    }
+
+    .motd-input::placeholder {
+      color: #6b6b6b;
+    }
+
+    .motd-input:focus {
+      border-color: #f47c7c;
+    }
+
+    .motd-char-count {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-weight: 400;
+      color: #777777;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.25s ease;
+    }
+
+    .motd-char-count.near-limit {
+      color: #df5454;
+      font-weight: 500;
+    }
+
+    .motd-submit-btn {
+      width: 100%;
+      height: 46px;
+      background-color: #f47c7c;
+      color: #ffffff;
+      border: none;
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .motd-submit-btn:hover {
+      background-color: #df5454;
+      box-shadow: 0 4px 12px rgba(223, 84, 84, 0.22);
+    }
+
+    .motd-submit-btn:active {
+      background-color: #cf4646;
+      box-shadow: none;
+    }
+
+    .motd-status {
+      min-height: 16px;
+      font-size: 11.5px;
+      color: #5f6368;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .motd-status.error {
+      color: #df5454;
+      font-weight: 500;
+    }
+
     /* ================= ABOUT SECTION ================= */
     .about-section {
       width: 100%;
@@ -849,6 +1075,31 @@
         height: 220px;
       }
 
+      .motd-section {
+        margin-top: 90px;
+      }
+
+      .motd-title {
+        font-size: 30px;
+      }
+
+      .motd-subtitle {
+        font-size: 14px;
+      }
+
+      .motd-card {
+        padding: 32px 22px 28px;
+      }
+
+      .motd-display-row {
+        padding: 6px 44px;
+        min-height: 72px;
+      }
+
+      .motd-quote {
+        font-size: 22px;
+      }
+
       .about-section {
         margin-top: 90px;
       }
@@ -1003,6 +1254,55 @@
       </section>
     </div>
 
+    <!-- Message of the Day Section -->
+    <section id="motdSection" class="motd-section reveal-on-scroll" aria-label="Message of the Day">
+      <h2 class="motd-title">
+        Message of the <span class="accent">Day</span>
+      </h2>
+      <p class="motd-subtitle">
+        A little space where we can leave small but meaningful messages for each other every day.<br />
+        Whether it's a sweet note, a reminder, or a message that makes our day a <span class="accent">little better.</span>
+      </p>
+
+      <div id="motdCard" class="motd-card">
+        <h3 class="motd-label">Today's Message Is:</h3>
+
+        <div class="motd-display-row">
+          <p id="motdText" class="motd-quote is-default">Your message shows here</p>
+          <button
+            type="button"
+            id="motdDeleteBtn"
+            class="motd-delete-btn"
+            aria-label="Delete today's message"
+            title="Delete message"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 3h4a1 1 0 0 1 1 1v1h4v2H5V5h4V4a1 1 0 0 1 1-1z" />
+              <path d="M6 8h12l-1.1 13.1A1.5 1.5 0 0 1 15.4 22.5H8.6a1.5 1.5 0 0 1-1.5-1.4L6 8z" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="motdForm" class="motd-form" novalidate>
+          <div class="motd-input-wrap">
+            <input
+              type="text"
+              id="motdInput"
+              class="motd-input"
+              placeholder="Leave a message here..."
+              aria-label="Leave a message here"
+              maxlength="50"
+            />
+            <span id="motdCharCount" class="motd-char-count" aria-hidden="true">0/50</span>
+          </div>
+
+          <button type="submit" id="motdSubmitBtn" class="motd-submit-btn">Submit</button>
+        </form>
+
+        <p id="motdStatus" class="motd-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
     <!-- About Section -->
     <section id="aboutSection" class="about-section reveal-on-scroll" aria-label="About This Website">
       <h2 class="about-title">
@@ -1081,6 +1381,97 @@
     const SECRET_PASSPHRASE = '271529';
     const SECRET_HINT = 'Think of our special numbers.';
     const REDIRECT_PAGE = 'home.html';
+
+    // ================= MESSAGE OF THE DAY =================
+    const DEFAULT_MOTD = 'Your message shows here';
+    const MOTD_MAX_CHARS = 50;
+    const MOTD_STORAGE_KEY = 'dearBothMessageOfTheDay';
+    const motdCard = document.getElementById('motdCard');
+    const motdText = document.getElementById('motdText');
+    const motdForm = document.getElementById('motdForm');
+    const motdInput = document.getElementById('motdInput');
+    const motdCharCount = document.getElementById('motdCharCount');
+    const motdDeleteBtn = document.getElementById('motdDeleteBtn');
+    const motdStatus = document.getElementById('motdStatus');
+
+    function updateMotdCharCount() {
+      const len = motdInput.value.length;
+      motdCharCount.textContent = `${len}/${MOTD_MAX_CHARS}`;
+      motdCharCount.classList.toggle('near-limit', len >= 42);
+    }
+
+    function setMotdStatus(msg, type = '') {
+      motdStatus.textContent = msg;
+      motdStatus.className = 'motd-status' + (type ? ` ${type}` : '');
+    }
+
+    function showDefaultMotd() {
+      motdText.textContent = DEFAULT_MOTD;
+      motdText.classList.add('is-default');
+    }
+
+    function showCustomMotd(message) {
+      motdText.textContent = message;
+      motdText.classList.remove('is-default');
+    }
+
+    function loadSavedMotd() {
+      try {
+        const saved = localStorage.getItem(MOTD_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed.message === 'string' && parsed.message.trim()) {
+            showCustomMotd(parsed.message);
+            return;
+          }
+        }
+      } catch (_) {}
+      showDefaultMotd();
+    }
+
+    motdInput.addEventListener('input', () => {
+      updateMotdCharCount();
+      if (motdStatus.classList.contains('error')) {
+        setMotdStatus('');
+      }
+    });
+    updateMotdCharCount();
+    loadSavedMotd();
+
+    motdForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nextMessage = motdInput.value.trim();
+
+      if (!nextMessage) {
+        setMotdStatus('Please write a message first.', 'error');
+        motdCard.classList.remove('shake');
+        void motdCard.offsetWidth;
+        motdCard.classList.add('shake');
+        motdInput.focus();
+        return;
+      }
+
+      const activeUser = sessionStorage.getItem('dearBothUser') || '';
+      showCustomMotd(nextMessage);
+      motdInput.value = '';
+      updateMotdCharCount();
+      setMotdStatus('');
+
+      try {
+        localStorage.setItem(
+          MOTD_STORAGE_KEY,
+          JSON.stringify({ message: nextMessage, author: activeUser })
+        );
+      } catch (_) {}
+    });
+
+    motdDeleteBtn.addEventListener('click', () => {
+      showDefaultMotd();
+      try {
+        localStorage.removeItem(MOTD_STORAGE_KEY);
+      } catch (_) {}
+      setMotdStatus('');
+    });
 
     // ================= AUTO-UPDATING DAY COUNTERS =================
     const WEBSITE_LAUNCH_DATE = new Date('2026-12-01T00:00:00');
