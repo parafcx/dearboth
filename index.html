@@ -1410,6 +1410,7 @@ const motdStatus = document.getElementById('motdStatus');
 
 let lastMotdMessage = null;
 let motdIsBusy = false;
+let motdStatusTimer = null;
 
 function updateMotdCharCount() {
     const len = motdInput.value.length;
@@ -1417,9 +1418,21 @@ function updateMotdCharCount() {
     motdCharCount.classList.toggle('near-limit', len >= 42);
 }
 
-function setMotdStatus(message, type = '') {
+function setMotdStatus(message, type = '', autoClearMs = 0) {
+    if (motdStatusTimer) {
+        clearTimeout(motdStatusTimer);
+        motdStatusTimer = null;
+    }
     motdStatus.textContent = message;
     motdStatus.className = 'motd-status' + (type ? ` ${type}` : '');
+    if (autoClearMs > 0 && message) {
+        motdStatusTimer = setTimeout(() => {
+            if (motdStatus.textContent === message) {
+                motdStatus.textContent = '';
+                motdStatus.className = 'motd-status';
+            }
+        }, autoClearMs);
+    }
 }
 
 function showDefaultMotd() {
@@ -1529,7 +1542,7 @@ motdForm.addEventListener('submit', async (e) => {
     motdInput.value = '';
     updateMotdCharCount();
 
-    setMotdStatus('Message shared successfully.');
+    setMotdStatus('Message shared successfully.', '', 2000);
 });
 
 // ================= DELETE MOTD =================
@@ -1560,7 +1573,7 @@ motdDeleteBtn.addEventListener('click', async () => {
     lastMotdMessage = null;
     showDefaultMotd();
 
-    setMotdStatus('Message cleared.');
+    setMotdStatus('Message cleared.', '', 2000);
 });
 
 // ================= AUTOMATIC MOTD SYNC =================
