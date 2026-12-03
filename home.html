@@ -65,6 +65,18 @@
       }
     }
 
+    @keyframes exploreBottomLineFade {
+      0%, 25% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0;
+      }
+      75%, 100% {
+        opacity: 1;
+      }
+    }
+
     .navbar {
       animation: gentleBarDrop 0.65s cubic-bezier(0.25, 0.8, 0.25, 1) both;
     }
@@ -78,10 +90,17 @@
     @media (prefers-reduced-motion: reduce) {
       .navbar,
       .hero-stagger,
-      .scroll-explore-row {
+      .scroll-explore-row,
+      .scroll-explore-line.bottom,
+      .bu-bubble-label,
+      .bu-bubble-icon,
+      .bu-popup,
+      .bu-popup-close,
+      .bu-popup-send {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
+        transition: none !important;
       }
     }
 
@@ -578,6 +597,10 @@
       border-radius: 999px;
     }
 
+    .scroll-explore-line.bottom {
+      animation: exploreBottomLineFade 1.4s ease-in-out infinite;
+    }
+
     .scroll-explore-row {
       width: 100%;
       display: grid;
@@ -631,11 +654,314 @@
       stroke-linejoin: round;
     }
 
-    /* ================= SCROLL TO TOP BUTTON ================= */
-    .scroll-top-btn {
+    /* ================= FLOATING ACTION DOCK ================= */
+    .floating-actions {
       position: fixed;
       right: 28px;
       bottom: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    /* ================= BU BUBBLE POPUP ================= */
+    .bu-popup {
+      position: fixed;
+      right: 28px;
+      bottom: 94px;
+      width: 390px;
+      max-width: calc(100vw - 56px);
+      height: 500px;
+      max-height: calc(100vh - 122px);
+      background-color: #ffffff;
+      border: 1px solid #d8dce0;
+      border-radius: 22px;
+      box-shadow: 0 18px 46px rgba(17, 17, 17, 0.12),
+                  0 4px 14px rgba(17, 17, 17, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.98);
+      pointer-events: none;
+      transform-origin: bottom right;
+      transition: opacity 0.24s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+      z-index: 55;
+    }
+
+    .bu-popup.open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    .bu-popup-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 48px 14px;
+      background-color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .bu-popup-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .bu-popup-close {
+      position: absolute;
+      right: 18px;
+      top: 17px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background-color: #fff3f3;
+      color: #f47c7c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    .bu-popup-close:hover {
+      opacity: 0.72;
+    }
+
+    .bu-popup-close:active {
+      opacity: 0.52;
+    }
+
+    .bu-popup-close svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+    }
+
+    .bu-popup-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bu-msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+    }
+
+    .bu-msg-row.self {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .bu-msg-row.partner {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .bu-msg-item {
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .bu-msg-row.self .bu-msg-item {
+      background-color: #f47c7c;
+      color: #ffffff;
+      border-bottom-right-radius: 5px;
+    }
+
+    .bu-msg-row.partner .bu-msg-item {
+      background-color: #f5f5f7;
+      color: #111111;
+      border-bottom-left-radius: 5px;
+    }
+
+    .bu-msg-time {
+      margin-top: 4px;
+      padding: 0 4px;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: #8a8f98;
+      letter-spacing: 0.01em;
+    }
+
+    .bu-popup-footer {
+      padding: 12px 16px 16px;
+      background-color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .bu-popup-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bu-popup-input {
+      flex: 1;
+      height: 44px;
+      padding: 0 18px;
+      border: 1px solid #d4d7dc;
+      border-radius: 999px;
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      color: #111111;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bu-popup-input::placeholder {
+      color: #7a7e85;
+    }
+
+    .bu-popup-input:focus {
+      border-color: #f47c7c;
+      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.12);
+    }
+
+    .bu-popup-send {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background-color: #f47c7c;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transform: translate3d(0, 0, 0);
+      box-shadow: 0 6px 16px rgba(244, 124, 124, 0.28);
+      will-change: transform, opacity;
+      transition: background-color 0.6s ease,
+                  transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  box-shadow 0.75s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  opacity 0.4s ease;
+    }
+
+    .bu-popup-send:hover {
+      background-color: #df5454;
+      transform: translate3d(0, -1px, 0) scale(1.018);
+      box-shadow: 0 7px 18px rgba(223, 84, 84, 0.3);
+    }
+
+    .bu-popup-send:active {
+      transform: translate3d(0, 0, 0) scale(0.99);
+      box-shadow: 0 3px 8px rgba(223, 84, 84, 0.22);
+      transition-duration: 0.2s;
+    }
+
+    .bu-popup-send svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+      fill: currentColor;
+      transform: translateX(1px);
+    }
+
+    /* ================= BU BUBBLE ================= */
+    .bu-bubble-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 54px;
+      padding: 0 25px;
+      border-radius: 999px;
+      border: 1px solid #d8dce0;
+      background-color: #ffffff;
+      color: #111111;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transform: translateZ(0);
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08),
+                  0 2px 6px rgba(17, 17, 17, 0.04);
+      transition: border-color 0.22s ease,
+                  box-shadow 0.22s ease,
+                  background-color 0.22s ease;
+    }
+
+    .bu-bubble-btn:hover {
+      border-color: #f47c7c;
+      background-color: #fffafa;
+      box-shadow: 0 10px 26px rgba(244, 124, 124, 0.16),
+                  0 3px 8px rgba(17, 17, 17, 0.04);
+    }
+
+    .bu-bubble-btn:active {
+      background-color: #fff2f2;
+      box-shadow: 0 4px 12px rgba(244, 124, 124, 0.14);
+    }
+
+    .bu-bubble-label {
+      display: inline-block;
+      color: #111111;
+      transform: translateZ(0);
+      transition: transform 0.2s ease;
+    }
+
+    .bu-bubble-btn:hover .bu-bubble-label {
+      transform: translateZ(0) scale(1.06);
+    }
+
+    .bu-bubble-btn:active .bu-bubble-label {
+      transform: translateZ(0) scale(0.96);
+    }
+
+    .bu-bubble-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #f47c7c;
+      flex-shrink: 0;
+      transform: translateZ(0);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .bu-bubble-btn:hover .bu-bubble-icon {
+      color: #df5454;
+      transform: translateZ(0) scale(1.06);
+    }
+
+    .bu-bubble-btn:active .bu-bubble-icon {
+      transform: translateZ(0) scale(0.96);
+    }
+
+    .bu-bubble-icon svg {
+      width: 25px;
+      height: 25px;
+      display: block;
+    }
+
+    /* ================= SCROLL TO TOP BUTTON ================= */
+    .scroll-top-btn {
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -647,7 +973,7 @@
       justify-content: center;
       cursor: pointer;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translate3d(0, 10px, 0);
       pointer-events: none;
       box-shadow: 0 6px 16px rgba(244, 124, 124, 0.28);
       will-change: transform, opacity;
@@ -655,23 +981,22 @@
                   transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1),
                   box-shadow 0.75s cubic-bezier(0.25, 0.8, 0.25, 1),
                   opacity 0.4s ease;
-      z-index: 50;
     }
 
     .scroll-top-btn.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
       pointer-events: auto;
     }
 
     .scroll-top-btn.visible:hover {
       background-color: #df5454;
-      transform: translateY(-1px) scale(1.018);
+      transform: translate3d(0, -1px, 0) scale(1.018);
       box-shadow: 0 7px 18px rgba(223, 84, 84, 0.3);
     }
 
     .scroll-top-btn.visible:active {
-      transform: translateY(0) scale(0.99);
+      transform: translate3d(0, 0, 0) scale(0.99);
       box-shadow: 0 3px 8px rgba(223, 84, 84, 0.22);
       transition-duration: 0.2s;
     }
@@ -777,9 +1102,31 @@
         height: 32px;
       }
 
-      .scroll-top-btn {
+      .bu-popup {
+        right: 18px;
+        bottom: 80px;
+        width: calc(100vw - 36px);
+        max-width: none;
+        height: 460px;
+        max-height: calc(100vh - 102px);
+      }
+
+      .floating-actions {
         right: 18px;
         bottom: 18px;
+        gap: 10px;
+      }
+
+      .bu-bubble-btn {
+        height: 48px;
+        padding: 0 19px;
+        font-size: 13.5px;
+        gap: 10px;
+      }
+
+      .bu-bubble-icon svg {
+        width: 22px;
+        height: 22px;
       }
     }
   </style>
@@ -867,7 +1214,7 @@
 
       <!-- Scroll Down Indicator -->
       <div id="scrollExplore" class="scroll-explore hero-stagger" style="--enter-delay: 0.38s;">
-        <span class="scroll-explore-line" aria-hidden="true"></span>
+        <span class="scroll-explore-line top" aria-hidden="true"></span>
         <div class="scroll-explore-row">
           <span class="scroll-explore-label left">Scroll down</span>
           <button
@@ -884,25 +1231,100 @@
           </button>
           <span class="scroll-explore-label right">to explore more.</span>
         </div>
-        <span class="scroll-explore-line" aria-hidden="true"></span>
+        <span class="scroll-explore-line bottom" aria-hidden="true"></span>
       </div>
     </section>
 
     <!-- Extra space reserved below for future sections -->
   </main>
 
-  <!-- Scroll to Top Button -->
-  <button
-    type="button"
-    id="scrollTopBtn"
-    class="scroll-top-btn"
-    aria-label="Scroll to top"
-    title="Scroll to top"
+  <!-- Bu Bubble Popup -->
+  <aside
+    id="buPopup"
+    class="bu-popup"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="buPopupTitle"
+    aria-hidden="true"
   >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <polyline points="5.5 15 12 8.5 18.5 15" />
-    </svg>
-  </button>
+    <div class="bu-popup-header">
+      <h2 id="buPopupTitle" class="bu-popup-title">Bu Bubble</h2>
+      <button
+        type="button"
+        id="buPopupClose"
+        class="bu-popup-close"
+        aria-label="Close Bu Bubble"
+        title="Close"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="buPopupBody" class="bu-popup-body" aria-live="polite"></div>
+
+    <div class="bu-popup-footer">
+      <form id="buPopupForm" class="bu-popup-form" autocomplete="off">
+        <input
+          type="text"
+          id="buPopupInput"
+          class="bu-popup-input"
+          placeholder="Say something..."
+          aria-label="Say something..."
+        />
+        <button
+          type="submit"
+          id="buPopupSend"
+          class="bu-popup-send"
+          aria-label="Send message"
+          title="Send"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="3 4 21 12 3 20 6.8 12" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Floating Bottom-Right Actions -->
+  <div class="floating-actions">
+    <button
+      type="button"
+      id="scrollTopBtn"
+      class="scroll-top-btn"
+      aria-label="Scroll to top"
+      title="Scroll to top"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <polyline points="5.5 15 12 8.5 18.5 15" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      id="buBubbleBtn"
+      class="bu-bubble-btn"
+      aria-label="Bu Bubble"
+      aria-expanded="false"
+      aria-controls="buPopup"
+    >
+      <span class="bu-bubble-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 2.75c-5.38 0-9.75 3.92-9.75 8.75 0 2.09.82 4.01 2.2 5.52-.23 1.32-.85 2.55-1.76 3.51a.65.65 0 0 0 .56 1.09c1.95-.26 3.74-.96 5.18-2.01 1.13.34 2.33.52 3.57.52 5.38 0 9.75-3.92 9.75-8.75S17.38 2.75 12 2.75Z"
+          />
+          <circle cx="8.25" cy="11.5" r="1.2" fill="#ffffff" />
+          <circle cx="12" cy="11.5" r="1.2" fill="#ffffff" />
+          <circle cx="15.75" cy="11.5" r="1.2" fill="#ffffff" />
+        </svg>
+      </span>
+      <span class="bu-bubble-label">Bu Bubble</span>
+    </button>
+  </div>
 
   <!-- Footer -->
   <footer class="footer">
@@ -1032,6 +1454,76 @@
       if (!document.hidden) {
         syncPresence();
       }
+    });
+
+    // ================= BU BUBBLE POPUP =================
+    const buBubbleBtn = document.getElementById('buBubbleBtn');
+    const buPopup = document.getElementById('buPopup');
+    const buPopupClose = document.getElementById('buPopupClose');
+    const buPopupBody = document.getElementById('buPopupBody');
+    const buPopupForm = document.getElementById('buPopupForm');
+    const buPopupInput = document.getElementById('buPopupInput');
+
+    function formatMessageTimestamp(dateObj = new Date()) {
+      const datePart = dateObj.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric'
+      });
+      const timePart = dateObj.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+      return `${datePart} · ${timePart}`;
+    }
+
+    function setBuPopupOpen(open) {
+      if (!buPopup || !buBubbleBtn) return;
+      buPopup.classList.toggle('open', open);
+      buPopup.setAttribute('aria-hidden', String(!open));
+      buBubbleBtn.setAttribute('aria-expanded', String(open));
+      if (open && buPopupInput) {
+        setTimeout(() => buPopupInput.focus(), 80);
+      }
+    }
+
+    buBubbleBtn.addEventListener('click', () => {
+      const isOpen = buPopup.classList.contains('open');
+      setBuPopupOpen(!isOpen);
+    });
+
+    buPopupClose.addEventListener('click', () => {
+      setBuPopupOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && buPopup.classList.contains('open')) {
+        setBuPopupOpen(false);
+      }
+    });
+
+    buPopupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = buPopupInput.value.trim();
+      if (!text) return;
+
+      const row = document.createElement('div');
+      row.className = 'bu-msg-row self';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bu-msg-item';
+      bubble.textContent = text;
+
+      const timestamp = document.createElement('span');
+      timestamp.className = 'bu-msg-time';
+      timestamp.textContent = formatMessageTimestamp();
+
+      row.appendChild(bubble);
+      row.appendChild(timestamp);
+      buPopupBody.appendChild(row);
+      buPopupBody.scrollTop = buPopupBody.scrollHeight;
+
+      buPopupInput.value = '';
+      buPopupInput.focus();
     });
 
     // ================= SEARCH BAR =================
