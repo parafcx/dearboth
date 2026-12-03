@@ -842,26 +842,34 @@
     renderLastSeenPill(otherUserName, '10m');
 
     async function syncPresence() {
-      if (!supabaseClient) return;
-      try {
-        await supabaseClient
-          .from('user_presence')
-          .upsert(
-            { username: activeUserName, last_seen: new Date().toISOString() },
-            { onConflict: 'username' }
-          );
+      if (!supabaseClient) {
+        console.log('Supabase client missing');
+        return;
+      }
 
-        const { data, error } = await supabaseClient
-          .from('user_presence')
-          .select('username, last_seen')
-          .ilike('username', otherUserName)
-          .maybeSingle();
+      const nowIso = new Date().toISOString();
+      console.log('Trying to save presence for:', activeUserName, nowIso);
 
-        if (!error && data && data.last_seen) {
-          renderLastSeenPill(otherUserName, formatElapsedShort(data.last_seen));
-        }
-      } catch (_) {
-        renderLastSeenPill(otherUserName, '10m');
+      const { data: savedData, error: writeError } = await supabaseClient
+        .from('user_presence')
+        .upsert(
+          { username: activeUserName, last_seen: nowIso },
+          { onConflict: 'username' }
+        )
+        .select();
+
+      console.log('Upsert result:', { savedData, writeError });
+
+      const { data, error: readError } = await supabaseClient
+        .from('user_presence')
+        .select('username, last_seen')
+        .eq('username', otherUserName)
+        .maybeSingle();
+
+      console.log('Read partner result:', { data, readError });
+
+      if (!readError && data && data.last_seen) {
+        renderLastSeenPill(otherUserName, formatElapsedShort(data.last_seen));
       }
     }
 
