@@ -685,9 +685,7 @@
       </div>
 
       <div class="nav-center">
-        <div id="onlineStatusPill" class="online-status-pill" aria-live="polite">
-          Aarti was online <span class="accent">10m</span> ago
-        </div>
+        <div id="onlineStatusPill" class="online-status-pill" aria-live="polite"></div>
       </div>
 
       <div class="nav-right">
@@ -820,15 +818,17 @@
     }
 
     const otherUserName = activeUserName.toLowerCase() === 'aarti' ? 'Aadarsh' : 'Aarti';
+    const cacheKey = `dearBothLastSeen_${otherUserName}`;
 
-    function renderLastSeenPill(partnerName, durationText = '10m') {
+    function renderLastSeenPill(partnerName, durationText) {
       if (!onlineStatusPill) return;
       onlineStatusPill.innerHTML = `${partnerName} was online<span class="accent">${durationText}</span>ago`;
+      onlineStatusPill.style.visibility = 'visible';
     }
 
     function formatElapsedShort(isoTimestamp) {
       const then = new Date(isoTimestamp).getTime();
-      if (Number.isNaN(then)) return '10m';
+      if (Number.isNaN(then)) return null;
       const diffSec = Math.max(1, Math.floor((Date.now() - then) / 1000));
       if (diffSec < 60) return `${diffSec}s`;
       const diffMin = Math.floor(diffSec / 60);
@@ -839,7 +839,13 @@
       return `${diffDay}d`;
     }
 
-    renderLastSeenPill(otherUserName, '10m');
+    const cachedLastSeen = localStorage.getItem(cacheKey);
+    const cachedDuration = cachedLastSeen ? formatElapsedShort(cachedLastSeen) : null;
+    if (cachedDuration) {
+      renderLastSeenPill(otherUserName, cachedDuration);
+    } else if (onlineStatusPill) {
+      onlineStatusPill.style.visibility = 'hidden';
+    }
 
     async function syncPresence() {
       if (!supabaseClient) {
@@ -869,7 +875,11 @@
       console.log('Read partner result:', { data, readError });
 
       if (!readError && data && data.last_seen) {
-        renderLastSeenPill(otherUserName, formatElapsedShort(data.last_seen));
+        const formatted = formatElapsedShort(data.last_seen);
+        if (formatted) {
+          localStorage.setItem(cacheKey, data.last_seen);
+          renderLastSeenPill(otherUserName, formatted);
+        }
       }
     }
 
