@@ -227,6 +227,24 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
     }
 
+    .online-status-pill .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .online-status-pill .status-dot.online {
+      background-color: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+    }
+
+    .online-status-pill .status-dot.offline {
+      background-color: #f47c7c;
+      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.18);
+    }
+
     .online-status-pill .accent {
       display: inline-block;
       color: #f47c7c;
@@ -776,6 +794,7 @@
     const LOGIN_PAGE = 'index.html';
     const SUPABASE_URL = 'https://dimemfwskdtjejdsvddh.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_9sG_hagzVDZMi-ARLCM7Ow_KIEAkNiP';
+    const ONLINE_THRESHOLD_SEC = 45;
 
     const supabaseClient =
       window.supabase && typeof window.supabase.createClient === 'function'
@@ -819,17 +838,9 @@
 
     const otherUserName = activeUserName.toLowerCase() === 'aarti' ? 'Aadarsh' : 'Aarti';
     const cacheKey = `dearBothLastSeen_${otherUserName}`;
+    let latestPartnerIso = localStorage.getItem(cacheKey) || null;
 
-    function renderLastSeenPill(partnerName, durationText) {
-      if (!onlineStatusPill) return;
-      onlineStatusPill.innerHTML = `${partnerName} was online<span class="accent">${durationText}</span>ago`;
-      onlineStatusPill.style.visibility = 'visible';
-    }
-
-    function formatElapsedShort(isoTimestamp) {
-      const then = new Date(isoTimestamp).getTime();
-      if (Number.isNaN(then)) return null;
-      const diffSec = Math.max(1, Math.floor((Date.now() - then) / 1000));
+    function formatDuration(diffSec) {
       if (diffSec < 60) return `${diffSec}s`;
       const diffMin = Math.floor(diffSec / 60);
       if (diffMin < 60) return `${diffMin}m`;
@@ -839,32 +850,40 @@
       return `${diffDay}d`;
     }
 
-    const cachedLastSeen = localStorage.getItem(cacheKey);
-    const cachedDuration = cachedLastSeen ? formatElapsedShort(cachedLastSeen) : null;
-    if (cachedDuration) {
-      renderLastSeenPill(otherUserName, cachedDuration);
+    function renderPresenceFromIso(isoTimestamp) {
+      if (!onlineStatusPill || !isoTimestamp) return;
+      const then = new Date(isoTimestamp).getTime();
+      if (Number.isNaN(then)) return;
+
+      const diffSec = Math.max(0, Math.floor((Date.now() - then) / 1000));
+      onlineStatusPill.style.visibility = 'visible';
+
+      if (diffSec < ONLINE_THRESHOLD_SEC) {
+        onlineStatusPill.innerHTML = `<span class="status-dot online" aria-hidden="true"></span>${otherUserName} is<span class="accent">online</span>now`;
+      } else {
+        onlineStatusPill.innerHTML = `<span class="status-dot offline" aria-hidden="true"></span>${otherUserName} was online<span class="accent">${formatDuration(diffSec)}</span>ago`;
+      }
+    }
+
+    if (latestPartnerIso) {
+      renderPresenceFromIso(latestPartnerIso);
     } else if (onlineStatusPill) {
       onlineStatusPill.style.visibility = 'hidden';
     }
 
     async function syncPresence() {
-      if (!supabaseClient) {
-        console.log('Supabase client missing');
-        return;
-      }
+      if (!supabaseClient) return;
 
       const nowIso = new Date().toISOString();
-      console.log('Trying to save presence for:', activeUserName, nowIso);
 
-      const { data: savedData, error: writeError } = await supabaseClient
-        .from('user_presence')
-        .upsert(
-          { username: activeUserName, last_seen: nowIso },
-          { onConflict: 'username' }
-        )
-        .select();
-
-      console.log('Upsert result:', { savedData, writeError });
+      if (!document.hidden) {
+        await supabaseClient
+          .from('user_presence')
+          .upsert(
+            { username: activeUserName, last_seen: nowIso },
+            { onConflict: 'username' }
+          );
+      }
 
       const { data, error: readError } = await supabaseClient
         .from('user_presence')
@@ -872,19 +891,27 @@
         .eq('username', otherUserName)
         .maybeSingle();
 
-      console.log('Read partner result:', { data, readError });
-
       if (!readError && data && data.last_seen) {
-        const formatted = formatElapsedShort(data.last_seen);
-        if (formatted) {
-          localStorage.setItem(cacheKey, data.last_seen);
-          renderLastSeenPill(otherUserName, formatted);
-        }
+        latestPartnerIso = data.last_seen;
+        localStorage.setItem(cacheKey, data.last_seen);
+        renderPresenceFromIso(latestPartnerIso);
       }
     }
 
     syncPresence();
     setInterval(syncPresence, 15000);
+
+    setInterval(() => {
+      if (latestPartnerIso) {
+        renderPresenceFromIso(latestPartnerIso);
+      }
+    }, 1000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        syncPresence();
+      }
+    });
 
     // ================= SEARCH BAR =================
     const SEARCH_ITEMS = [
