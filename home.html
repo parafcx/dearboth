@@ -88,6 +88,36 @@
       }
     }
 
+    @keyframes buPopupPopIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.92);
+      }
+      65% {
+        opacity: 1;
+        transform: translate3d(0, -1.5px, 0) scale(1.016);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes buPopupPopOut {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      30% {
+        opacity: 1;
+        transform: translate3d(0, -1px, 0) scale(1.012);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.92);
+      }
+    }
+
     .navbar {
       animation: gentleBarDrop 0.65s cubic-bezier(0.25, 0.8, 0.25, 1) both;
     }
@@ -107,6 +137,8 @@
       .bu-bubble-label,
       .bu-bubble-icon,
       .bu-popup,
+      .bu-popup.open,
+      .bu-popup.closing,
       .bu-popup-close,
       .bu-popup-send,
       .bu-popup-send svg,
@@ -268,24 +300,6 @@
       color: #222222;
       white-space: nowrap;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-    }
-
-    .online-status-pill .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      margin-right: 8px;
-      flex-shrink: 0;
-    }
-
-    .online-status-pill .status-dot.online {
-      background-color: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
-    }
-
-    .online-status-pill .status-dot.offline {
-      background-color: #f47c7c;
-      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.18);
     }
 
     .online-status-pill .accent {
@@ -697,19 +711,22 @@
       flex-direction: column;
       overflow: hidden;
       opacity: 0;
-      transform: translate3d(0, 14px, 0);
+      transform: translate3d(0, 10px, 0) scale(0.92);
       pointer-events: none;
+      transform-origin: bottom right;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transition: opacity 0.22s ease,
-                  transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 55;
     }
 
     .bu-popup.open {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
       pointer-events: auto;
+      animation: buPopupPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .bu-popup.closing {
+      pointer-events: none;
+      animation: buPopupPopOut 0.28s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
     }
 
     .bu-popup-header {
@@ -1518,9 +1535,9 @@
       onlineStatusPill.style.visibility = 'visible';
 
       if (diffSec < ONLINE_THRESHOLD_SEC) {
-        onlineStatusPill.innerHTML = `<span class="status-dot online" aria-hidden="true"></span>${otherUserName} is<span class="accent">online</span>now`;
+        onlineStatusPill.innerHTML = `${otherUserName} is<span class="accent">online</span>now`;
       } else {
-        onlineStatusPill.innerHTML = `<span class="status-dot offline" aria-hidden="true"></span>${otherUserName} was online<span class="accent">${formatDuration(diffSec)}</span>ago`;
+        onlineStatusPill.innerHTML = `${otherUserName} was online<span class="accent">${formatDuration(diffSec)}</span>ago`;
       }
     }
 
@@ -1590,6 +1607,11 @@
     let unreadCount = 0;
     let highestMessageId = 0;
     let lastReadMessageId = Number(localStorage.getItem(lastReadStorageKey) || 0);
+    let buPopupCloseTimer = null;
+
+    function isBuPopupCurrentlyOpen() {
+      return Boolean(buPopup && buPopup.classList.contains('open') && !buPopup.classList.contains('closing'));
+    }
 
     function saveLastReadMessageId(id) {
       const numericId = Number(id || 0);
@@ -1667,7 +1689,7 @@
 
       const isSelf =
         (msg.sender || '').trim().toLowerCase() === activeUserName.toLowerCase();
-      const isPopupOpen = buPopup && buPopup.classList.contains('open');
+      const isPopupOpen = isBuPopupCurrentlyOpen();
 
       if (!isSelf) {
         setPartnerTypingVisible(false);
@@ -1753,23 +1775,42 @@
 
     function setBuPopupOpen(open) {
       if (!buPopup || !buBubbleBtn) return;
-      buPopup.classList.toggle('open', open);
-      buPopup.setAttribute('aria-hidden', String(!open));
-      buBubbleBtn.setAttribute('aria-expanded', String(open));
+      clearTimeout(buPopupCloseTimer);
+
       if (open) {
+        buPopup.classList.remove('closing');
+        buPopup.classList.remove('open');
+        void buPopup.offsetWidth;
+        buPopup.classList.add('open');
+        buPopup.setAttribute('aria-hidden', 'false');
+        buBubbleBtn.setAttribute('aria-expanded', 'true');
+
         unreadCount = 0;
         renderUnreadBadge();
         saveLastReadMessageId(highestMessageId);
         if (buPopupBody) buPopupBody.scrollTop = buPopupBody.scrollHeight;
         if (buPopupInput) buPopupInput.focus({ preventScroll: true });
       } else {
+        if (!buPopup.classList.contains('open') && !buPopup.classList.contains('closing')) {
+          buPopup.setAttribute('aria-hidden', 'true');
+          buBubbleBtn.setAttribute('aria-expanded', 'false');
+          return;
+        }
         sendTypingSignal(false);
+        buBubbleBtn.setAttribute('aria-expanded', 'false');
+        buPopup.classList.remove('open');
+        buPopup.classList.remove('closing');
+        void buPopup.offsetWidth;
+        buPopup.classList.add('closing');
+        buPopupCloseTimer = setTimeout(() => {
+          buPopup.classList.remove('closing');
+          buPopup.setAttribute('aria-hidden', 'true');
+        }, 280);
       }
     }
 
     buBubbleBtn.addEventListener('click', () => {
-      const isOpen = buPopup.classList.contains('open');
-      setBuPopupOpen(!isOpen);
+      setBuPopupOpen(!isBuPopupCurrentlyOpen());
     });
 
     buPopupClose.addEventListener('click', () => {
@@ -1777,7 +1818,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && buPopup.classList.contains('open')) {
+      if (e.key === 'Escape' && isBuPopupCurrentlyOpen()) {
         setBuPopupOpen(false);
       }
     });
