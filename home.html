@@ -128,9 +128,22 @@
       animation-delay: var(--enter-delay, 0s);
     }
 
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.75s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  transform 0.75s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .navbar,
       .hero-stagger,
+      .reveal-on-scroll,
       .scroll-explore-row,
       .scroll-explore-line.bottom,
       .bu-bubble-btn,
@@ -362,7 +375,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 72px 24px 520px;
+      padding: 72px 24px 140px;
     }
 
     .hero-section {
@@ -680,6 +693,154 @@
       stroke-width: 3.2;
       stroke-linecap: round;
       stroke-linejoin: round;
+    }
+
+    /* ================= OUR SPECIAL DAY SECTION ================= */
+    .special-day-section {
+      width: 100%;
+      max-width: 840px;
+      margin-top: 120px;
+      scroll-margin-top: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .special-day-title {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: #111111;
+      letter-spacing: -0.025em;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .special-day-title .accent {
+      color: #f47c7c;
+    }
+
+    .special-day-subtitle {
+      font-size: 15.5px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: #5f6368;
+      text-align: center;
+      max-width: 780px;
+      margin-bottom: 36px;
+    }
+
+    .special-day-subtitle .accent {
+      color: #f47c7c;
+      font-weight: 500;
+    }
+
+    .special-day-card {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid #e2e2e2;
+      border-radius: 4px;
+      padding: 44px 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .special-day-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .special-countdown-timer {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #f47c7c;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      margin-bottom: 14px;
+    }
+
+    .special-countdown-until {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #111111;
+      letter-spacing: -0.015em;
+    }
+
+    .special-day-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .special-gift-icon {
+      width: 60px;
+      height: 60px;
+      color: #f47c7c;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .special-gift-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .special-surprise-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #111111;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+
+    .special-coming-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 28px;
+      border: none;
+      border-radius: 999px;
+      background-color: #f47c7c;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: background-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .special-coming-btn:hover {
+      background-color: #df5454;
+      box-shadow: 0 4px 12px rgba(223, 84, 84, 0.22);
+    }
+
+    .special-coming-btn:active {
+      background-color: #cf4646;
+      box-shadow: none;
+    }
+
+    .special-surprise-note {
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #5f6368;
     }
 
     /* ================= FLOATING ACTION DOCK ================= */
@@ -1160,6 +1321,14 @@
         padding: 0 14px;
         font-size: 11.5px;
       }
+
+      .special-countdown-timer {
+        font-size: 30px;
+      }
+
+      .special-countdown-until {
+        font-size: 19px;
+      }
     }
 
     @media (max-width: 820px) {
@@ -1180,7 +1349,7 @@
       }
 
       .main-wrapper {
-        padding: 56px 20px 360px;
+        padding: 56px 20px 100px;
       }
 
       .hero-title {
@@ -1221,6 +1390,41 @@
       .scroll-explore-btn {
         width: 32px;
         height: 32px;
+      }
+
+      .special-day-section {
+        margin-top: 90px;
+      }
+
+      .special-day-title {
+        font-size: 30px;
+      }
+
+      .special-day-subtitle {
+        font-size: 14px;
+      }
+
+      .special-day-card {
+        padding: 32px 22px 28px;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .special-countdown-timer {
+        font-size: 25px;
+      }
+
+      .special-countdown-until {
+        font-size: 18px;
+      }
+
+      .special-gift-icon {
+        width: 54px;
+        height: 54px;
+      }
+
+      .special-surprise-title {
+        font-size: 16.5px;
       }
 
       .bu-popup {
@@ -1356,7 +1560,60 @@
       </div>
     </section>
 
-    <!-- Extra space reserved below for future sections -->
+    <!-- Our Special Day Countdown Section -->
+    <section
+      id="specialDaySection"
+      class="special-day-section reveal-on-scroll"
+      aria-labelledby="specialDayHeading"
+    >
+      <h2 id="specialDayHeading" class="special-day-title">
+        Our <span class="accent">Special</span> Day
+      </h2>
+
+      <p class="special-day-subtitle">
+        This space is dedicated to our anniversary. Make sure to check this place
+        out when the countdown hits <span class="accent">zero.</span>
+      </p>
+
+      <div class="special-day-card">
+        <div class="special-day-left">
+          <div id="specialCountdownTimer" class="special-countdown-timer" aria-live="off">
+            142d : 13h : 42m : 08s
+          </div>
+          <div class="special-countdown-until">Until 27 April 2027</div>
+        </div>
+
+        <div class="special-day-right">
+          <span class="special-gift-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <!-- Ribbon Bow -->
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M32 18c-3.5-6.5-11.5-8.5-14-4.5-2.2 3.5 3.5 6.5 14 4.5Zm0 0c3.5-6.5 11.5-8.5 14-4.5 2.2 3.5-3.5 6.5-14 4.5Z"
+              />
+              <!-- Box Lid Left & Right -->
+              <rect x="12" y="19" width="17.5" height="9" rx="1.2" fill="currentColor" />
+              <rect x="34.5" y="19" width="17.5" height="9" rx="1.2" fill="currentColor" />
+              <!-- Box Body Left & Right -->
+              <rect x="15" y="31.5" width="14.5" height="21.5" rx="1.2" fill="currentColor" />
+              <rect x="34.5" y="31.5" width="14.5" height="21.5" rx="1.2" fill="currentColor" />
+            </svg>
+          </span>
+
+          <h3 class="special-surprise-title">The Anniversary Surprise</h3>
+
+          <button type="button" id="specialComingBtn" class="special-coming-btn">Coming Soon</button>
+
+          <p id="specialSurpriseNote" class="special-surprise-note">
+            Revealed when the countdown reaches zero.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Bu Bubble Popup -->
@@ -1471,6 +1728,7 @@
     const SUPABASE_KEY = 'sb_publishable_9sG_hagzVDZMi-ARLCM7Ow_KIEAkNiP';
     const ONLINE_THRESHOLD_SEC = 45;
     const BU_TABLE = 'bu_bubble_messages';
+    const ANNIVERSARY_TARGET_MS = new Date('2027-04-27T00:00:00').getTime();
 
     const supabaseClient =
       window.supabase && typeof window.supabase.createClient === 'function'
@@ -1588,6 +1846,64 @@
         syncPresence();
       }
     });
+
+    // ================= OUR SPECIAL DAY COUNTDOWN =================
+    const specialCountdownTimerEl = document.getElementById('specialCountdownTimer');
+    const specialComingBtnEl = document.getElementById('specialComingBtn');
+    const specialSurpriseNoteEl = document.getElementById('specialSurpriseNote');
+
+    function padTwoDigits(value) {
+      return String(value).padStart(2, '0');
+    }
+
+    function updateAnniversaryCountdown() {
+      if (!specialCountdownTimerEl) return;
+      const diffMs = Math.max(0, ANNIVERSARY_TARGET_MS - Date.now());
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      specialCountdownTimerEl.textContent =
+        `${days}d : ${padTwoDigits(hours)}h : ${padTwoDigits(minutes)}m : ${padTwoDigits(seconds)}s`;
+
+      if (diffMs === 0 && specialComingBtnEl && specialComingBtnEl.textContent === 'Coming Soon') {
+        specialComingBtnEl.textContent = 'Open Surprise';
+        if (specialSurpriseNoteEl) {
+          specialSurpriseNoteEl.textContent = 'Happy Anniversary! Your surprise is ready.';
+        }
+      }
+    }
+
+    updateAnniversaryCountdown();
+    setInterval(updateAnniversaryCountdown, 1000);
+
+    if (specialComingBtnEl) {
+      specialComingBtnEl.addEventListener('click', () => {
+        // Placeholder click handler — no action yet
+      });
+    }
+
+    // ================= SCROLL REVEAL =================
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    if ('IntersectionObserver' in window && revealElements.length > 0) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      revealElements.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('revealed'));
+    }
 
     // ================= BU BUBBLE POPUP =================
     const buBubbleBtn = document.getElementById('buBubbleBtn');
@@ -1870,6 +2186,12 @@
     // ================= SEARCH BAR =================
     const SEARCH_ITEMS = [
       {
+        title: 'Our Special Day',
+        tag: 'Section',
+        url: '#specialDaySection',
+        keywords: 'anniversary countdown surprise special day 27 april 2027'
+      },
+      {
         title: 'Scrapbook',
         tag: 'Page',
         url: 'scrapbook.html',
@@ -1983,9 +2305,28 @@
       const target =
         activeResultIndex >= 0 ? items[activeResultIndex] : items[0];
       if (target) {
-        window.location.href = target.getAttribute('href');
+        const href = target.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          searchResults.classList.remove('open');
+          const section = document.querySelector(href);
+          if (section) section.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.location.href = href;
+        }
       } else {
         renderSearchResults(homeSearchInput.value);
+      }
+    });
+
+    searchResults.addEventListener('click', (e) => {
+      const item = e.target.closest('.search-result-item');
+      if (!item) return;
+      const href = item.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        searchResults.classList.remove('open');
+        const section = document.querySelector(href);
+        if (section) section.scrollIntoView({ behavior: 'smooth' });
       }
     });
 
@@ -2034,7 +2375,12 @@
     });
 
     document.getElementById('scrollExploreBtn').addEventListener('click', () => {
-      window.scrollBy({ top: 420, behavior: 'smooth' });
+      const specialSection = document.getElementById('specialDaySection');
+      if (specialSection) {
+        specialSection.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollBy({ top: 420, behavior: 'smooth' });
+      }
     });
 
     // ================= HOME & LOGO CLICK =================
