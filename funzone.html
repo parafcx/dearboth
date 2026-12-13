@@ -34,7 +34,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* ================= OPENING ENTRANCE ================= */
+    /* ================= OPENING ENTRANCE & ANIMATIONS ================= */
     @keyframes gentleFadeUp {
       from {
         opacity: 0;
@@ -55,6 +55,12 @@
         opacity: 1;
         transform: translateY(0);
       }
+    }
+
+    @keyframes inputShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
     }
 
     @keyframes buTypingBounce {
@@ -476,12 +482,13 @@
       background-color: #fffafa;
     }
 
-    /* Three Highlight Stats */
+    /* Three Highlight Stats with Equal Spacing */
     .fz-highlights {
-      display: flex;
-      align-items: flex-start;
-      gap: 40px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      max-width: 500px;
+      align-items: start;
     }
 
     .fz-highlight-item {
@@ -503,54 +510,17 @@
       font-weight: 400;
       line-height: 1.4;
       color: #222222;
+      white-space: nowrap;
     }
 
-    /* Expandable Features Strip */
-    .features-strip {
-      display: none;
-      width: 100%;
-      margin-top: 28px;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .features-strip.open {
-      display: grid;
-    }
-
-    .feature-mini-card {
-      border: 1px solid #e6e6e6;
-      border-radius: 10px;
-      padding: 16px 18px;
-      background-color: #ffffff;
-      text-align: left;
-    }
-
-    .feature-mini-card h4 {
-      font-size: 13px;
-      font-weight: 600;
-      color: #111111;
-      margin-bottom: 4px;
-    }
-
-    .feature-mini-card h4 .accent {
-      color: #f47c7c;
-    }
-
-    .feature-mini-card p {
-      font-size: 12px;
-      line-height: 1.5;
-      color: #5f6368;
-    }
-
-    /* ================= RIGHT CARD: INITIALIZE ROOM ================= */
+    /* ================= RIGHT CARD: INITIALIZE ROOM (INDEX INPUT STYLE) ================= */
     .room-card {
       width: 100%;
       max-width: 430px;
       justify-self: end;
       background-color: #ffffff;
-      border: 1px solid #d4d4d4;
-      border-radius: 16px;
+      border: 1px solid #e2e2e2;
+      border-radius: 6px;
       padding: 46px 40px 44px;
       display: flex;
       flex-direction: column;
@@ -621,69 +591,99 @@
       width: 100%;
     }
 
+    /* Styled like index.html password input */
     .room-input {
       width: 100%;
-      height: 38px;
+      height: 44px;
       padding: 0 14px;
-      border: 1px solid #d4d4d4;
-      border-radius: 5px;
-      background-color: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 3px;
+      background-color: #fafafa;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 400;
       color: #111111;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.22s ease,
+                  background-color 0.22s ease,
+                  box-shadow 0.22s ease;
     }
 
-    .room-input.has-gen {
-      padding-right: 76px;
+    .room-input.has-dice {
+      padding-right: 42px;
     }
 
     .room-input::placeholder {
-      color: #7a7e85;
+      color: #8c9096;
+    }
+
+    .room-input:hover {
+      border-color: #c6c6c6;
     }
 
     .room-input:focus {
+      background-color: #ffffff;
       border-color: #f47c7c;
-      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.12);
+      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.14);
     }
 
-    .room-gen-btn {
+    .room-input.input-error {
+      border-color: #df5454;
+      background-color: #fff8f8;
+      box-shadow: 0 0 0 3px rgba(223, 84, 84, 0.14);
+      animation: inputShake 0.34s ease;
+    }
+
+    /* Randomize Dice Button */
+    .room-dice-btn {
       position: absolute;
-      right: 5px;
-      height: 26px;
-      padding: 0 9px;
-      border: 1px solid #f4c2c2;
-      border-radius: 4px;
-      background-color: #fff6f6;
-      color: #f47c7c;
-      font-family: inherit;
-      font-size: 10.5px;
-      font-weight: 600;
+      right: 6px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 3px;
+      background-color: transparent;
+      color: #777777;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.25s ease;
     }
 
-    .room-gen-btn:hover {
-      background-color: #f47c7c;
-      color: #ffffff;
+    .room-dice-btn:hover {
+      color: #f47c7c;
+      background-color: #fff2f2;
     }
 
-    .room-gen-btn.hidden {
+    .room-dice-btn:active {
+      transform: rotate(24deg) scale(0.94);
+    }
+
+    .room-dice-btn.hidden {
       display: none;
+    }
+
+    .room-dice-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .room-submit-btn {
       width: 100%;
-      height: 40px;
-      margin-top: 12px;
+      height: 42px;
+      margin-top: 10px;
       border: none;
-      border-radius: 5px;
+      border-radius: 3px;
       background-color: #f47c7c;
       color: #ffffff;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -721,7 +721,7 @@
 
     .room-status-line {
       min-height: 18px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: #5f6368;
       margin-top: 2px;
       line-height: 1.45;
@@ -794,6 +794,7 @@
       letter-spacing: 0.04em;
     }
 
+    /* Copy Code Button (never turns green) */
     .copy-code-btn {
       display: inline-flex;
       align-items: center;
@@ -817,12 +818,6 @@
       background-color: #fffafa;
     }
 
-    .copy-code-btn.copied {
-      border-color: #22c55e;
-      color: #16a34a;
-      background-color: #f0fdf4;
-    }
-
     .copy-code-btn svg {
       width: 13px;
       height: 13px;
@@ -833,25 +828,18 @@
       stroke-linejoin: round;
     }
 
+    /* Room Occupants Pill (no green dot, no waiting text) */
     .theater-members-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
       height: 36px;
       padding: 0 14px;
       border-radius: 999px;
       border: 1px solid #e2e2e2;
       background-color: #ffffff;
       font-size: 12px;
-      color: #5f6368;
-    }
-
-    .theater-members-pill .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
+      font-weight: 500;
+      color: #222222;
     }
 
     .theater-controls-row {
@@ -1458,18 +1446,18 @@
         margin-right: auto;
       }
 
-      .fz-cta-row,
-      .fz-highlights {
+      .fz-cta-row {
         justify-content: center;
+      }
+
+      .fz-highlights {
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .room-card {
         max-width: 440px;
         justify-self: center;
-      }
-
-      .features-strip {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -1499,7 +1487,11 @@
       }
 
       .fz-highlights {
-        gap: 24px;
+        gap: 16px;
+      }
+
+      .fz-highlight-bottom {
+        font-size: 13px;
       }
 
       .room-card {
@@ -1608,21 +1600,6 @@
             <span class="fz-highlight-bottom">For Us Two</span>
           </div>
         </div>
-
-        <div id="featuresStrip" class="features-strip" aria-label="Watch Party Features">
-          <div class="feature-mini-card">
-            <h4><span class="accent">Instant</span> Sync</h4>
-            <p>Play, pause, and timeline jumps mirror automatically on both screens.</p>
-          </div>
-          <div class="feature-mini-card">
-            <h4><span class="accent">YouTube</span> &amp; Direct</h4>
-            <p>Supports YouTube links, direct .mp4 streams, and local movie files.</p>
-          </div>
-          <div class="feature-mini-card">
-            <h4><span class="accent">Live</span> Reactions</h4>
-            <p>Send floating reactions and chat in Bu Bubble while watching.</p>
-          </div>
-        </div>
       </div>
 
       <!-- Right Column: Initialize Room Card -->
@@ -1639,19 +1616,25 @@
           </button>
         </div>
 
-        <form id="roomInitForm" class="room-form" autocomplete="off">
+        <form id="roomInitForm" class="room-form" autocomplete="off" novalidate>
           <div class="room-field-wrap">
             <input
               type="text"
               id="theaterCodeInput"
-              class="room-input has-gen"
+              class="room-input has-dice"
               placeholder="Create a Room Code"
               aria-label="Room Code"
               maxlength="24"
-              required
             />
-            <button type="button" id="generateCodeBtn" class="room-gen-btn" title="Generate random code">
-              Generate
+            <button type="button" id="generateCodeBtn" class="room-dice-btn" aria-label="Randomize room code" title="Randomize room code">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3.5" ry="3.5" />
+                <circle cx="8.5" cy="8.5" r="1.15" fill="currentColor" stroke="none" />
+                <circle cx="15.5" cy="8.5" r="1.15" fill="currentColor" stroke="none" />
+                <circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none" />
+                <circle cx="8.5" cy="15.5" r="1.15" fill="currentColor" stroke="none" />
+                <circle cx="15.5" cy="15.5" r="1.15" fill="currentColor" stroke="none" />
+              </svg>
             </button>
           </div>
 
@@ -1663,7 +1646,6 @@
               placeholder="Your Screen Name"
               aria-label="Your Screen Name"
               maxlength="24"
-              required
             />
           </div>
 
@@ -1699,8 +1681,7 @@
             </button>
 
             <div class="theater-members-pill">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span id="roomMembersText">Waiting for partner...</span>
+              <span id="roomMembersText">—</span>
             </div>
           </div>
 
@@ -1710,16 +1691,15 @@
         </div>
 
         <div class="theater-controls-row">
-          <form id="theaterSourceForm" class="theater-source-form" autocomplete="off">
+          <form id="theaterSourceForm" class="theater-source-form" autocomplete="off" novalidate>
             <input
               type="url"
               id="theaterSourceInput"
               class="theater-source-input"
               placeholder="Paste YouTube link or direct .mp4 video URL..."
               aria-label="Movie URL"
-              required
             />
-            <button type="submit" class="theater-source-btn">Load Movie</button>
+            <button type="submit" class="theater-source-btn">Load</button>
           </form>
 
           <label class="local-file-label" title="Load a local .mp4 file from your device">
@@ -1992,11 +1972,9 @@
     const screenNameInput = document.getElementById('screenNameInput');
     const generateCodeBtn = document.getElementById('generateCodeBtn');
     const startStreamingBtn = document.getElementById('startStreamingBtn');
-    const startStreamingBtnLabel = document.getElementById('startStreamingBtnLabel');
     const roomStatusLine = document.getElementById('roomStatusLine');
     const enterTheaterBtn = document.getElementById('enterTheaterBtn');
     const exploreFeaturesBtn = document.getElementById('exploreFeaturesBtn');
-    const featuresStrip = document.getElementById('featuresStrip');
 
     const theaterStageSection = document.getElementById('theaterStageSection');
     const activeRoomCodeDisplay = document.getElementById('activeRoomCodeDisplay');
@@ -2014,18 +1992,35 @@
     const leaveRoomBtn = document.getElementById('leaveRoomBtn');
     const reactionOverlay = document.getElementById('reactionOverlay');
 
-    screenNameInput.value = activeUserName;
-
     let roomMode = 'create';
     let watchChannel = null;
     let activeRoomCode = '';
-    let activeScreenName = activeUserName;
+    let activeScreenName = '';
     let currentVideoUrl = '';
     let activePlayerType = 'none'; // 'none' | 'yt' | 'html5'
     let ytPlayerInstance = null;
     let ytSeekPollTimer = null;
     let lastKnownYtTime = 0;
     let isRemoteVideoSync = false;
+
+    function triggerInputError(inputEl, message) {
+      if (!inputEl) return;
+      inputEl.classList.remove('input-error');
+      void inputEl.offsetWidth;
+      inputEl.classList.add('input-error');
+      inputEl.focus();
+      setRoomLobbyStatus(message, true);
+    }
+
+    theaterCodeInput.addEventListener('input', () => {
+      theaterCodeInput.classList.remove('input-error');
+      if (roomStatusLine.classList.contains('error')) setRoomLobbyStatus('');
+    });
+
+    screenNameInput.addEventListener('input', () => {
+      screenNameInput.classList.remove('input-error');
+      if (roomStatusLine.classList.contains('error')) setRoomLobbyStatus('');
+    });
 
     function setTheaterStatus(text, isError = false) {
       theaterSyncStatus.textContent = text;
@@ -2054,9 +2049,10 @@
       joinModeBtn.classList.toggle('active', !isCreate);
       joinModeBtn.setAttribute('aria-selected', String(!isCreate));
       generateCodeBtn.classList.toggle('hidden', !isCreate);
-      theaterCodeInput.classList.toggle('has-gen', isCreate);
+      theaterCodeInput.classList.toggle('has-dice', isCreate);
       theaterCodeInput.placeholder = isCreate ? 'Create a Room Code' : 'Enter Room Code';
-      startStreamingBtnLabel.textContent = isCreate ? 'Start Streaming Together' : 'Join Room';
+      theaterCodeInput.classList.remove('input-error');
+      screenNameInput.classList.remove('input-error');
       setRoomLobbyStatus('');
     }
 
@@ -2065,6 +2061,7 @@
 
     generateCodeBtn.addEventListener('click', () => {
       theaterCodeInput.value = generateRandomRoomCode();
+      theaterCodeInput.classList.remove('input-error');
       theaterCodeInput.focus();
       setRoomLobbyStatus('');
     });
@@ -2074,9 +2071,8 @@
       theaterCodeInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
-    exploreFeaturesBtn.addEventListener('click', () => {
-      featuresStrip.classList.toggle('open');
-    });
+    // Clickable button with no action as requested
+    exploreFeaturesBtn.addEventListener('click', () => {});
 
     copyRoomCodeBtn.addEventListener('click', async () => {
       if (!activeRoomCode) return;
@@ -2090,10 +2086,8 @@
         document.execCommand('copy');
         tempInput.remove();
       }
-      copyRoomCodeBtn.classList.add('copied');
-      copyRoomCodeLabel.textContent = 'Copied!';
+      copyRoomCodeLabel.textContent = 'Copied';
       setTimeout(() => {
-        copyRoomCodeBtn.classList.remove('copied');
         copyRoomCodeLabel.textContent = 'Copy Code';
       }, 1800);
     });
@@ -2206,7 +2200,7 @@
       if (ytId) {
         if (window.location.protocol === 'file:') {
           setTheaterStatus(
-            'YouTube embeds require http://localhost (e.g., VS Code Live Server) instead of opening the HTML file directly via file://.',
+            'YouTube embeds require http://localhost or HTTPS hosting rather than opening the HTML file directly via file://.',
             true
           );
         }
@@ -2281,7 +2275,7 @@
               const code = e && e.data;
               if (code === 153) {
                 setTheaterStatus(
-                  'YouTube Error 153: Run this page on http://localhost (VS Code Live Server) so a valid Referer header is sent.',
+                  'YouTube Error 153: Run this page on http://localhost or HTTPS so a valid Referer header is sent.',
                   true
                 );
               } else if (code === 101 || code === 150) {
@@ -2428,7 +2422,11 @@
     }
 
     function updateRoomMembersUI(channel) {
-      if (!channel || !roomMembersText) return;
+      if (!roomMembersText) return;
+      if (!channel) {
+        roomMembersText.textContent = activeScreenName ? `${activeScreenName} in room` : '';
+        return;
+      }
       const state = channel.presenceState();
       const names = Array.from(
         new Set(
@@ -2439,18 +2437,27 @@
         )
       );
       if (names.length >= 2) {
-        roomMembersText.textContent = `${names.join(' & ')} watching`;
+        roomMembersText.textContent = `${names[0]} and ${names[1]} in room`;
       } else if (names.length === 1) {
-        roomMembersText.textContent = `${names[0]} in room · Waiting for ${otherUserName}...`;
-      } else {
-        roomMembersText.textContent = 'Connected to room';
+        roomMembersText.textContent = `${names[0]} in room`;
+      } else if (activeScreenName) {
+        roomMembersText.textContent = `${activeScreenName} in room`;
       }
     }
 
     async function connectWatchRoom(rawCode, rawScreenName) {
       const cleanCode = rawCode.trim().toUpperCase();
-      const cleanName = (rawScreenName || activeUserName).trim();
-      if (!cleanCode || !cleanName) return;
+      const cleanName = rawScreenName.trim();
+
+      if (!cleanCode) {
+        triggerInputError(theaterCodeInput, 'Please enter a room code.');
+        return;
+      }
+
+      if (!cleanName) {
+        triggerInputError(screenNameInput, 'Please enter your screen name.');
+        return;
+      }
 
       startStreamingBtn.disabled = true;
       setRoomLobbyStatus(roomMode === 'create' ? 'Creating room...' : 'Verifying room code...');
@@ -2461,7 +2468,7 @@
         const check = await verifyRoomExists(cleanCode);
         if (!check.exists) {
           startStreamingBtn.disabled = false;
-          setRoomLobbyStatus(`Room "${cleanCode}" was not found. Check the code or create one first.`, true);
+          triggerInputError(theaterCodeInput, `Room "${cleanCode}" was not found. Check the code or create one first.`);
           return;
         }
         initialSnapshot = check.snapshot;
@@ -2475,14 +2482,15 @@
       activeRoomCode = cleanCode;
       activeScreenName = cleanName;
       activeRoomCodeDisplay.textContent = cleanCode;
+      roomMembersText.textContent = `${cleanName} in room`;
       theaterStageSection.classList.add('active');
       startStreamingBtn.disabled = false;
 
       if (roomMode === 'create') {
         await persistRoomState({ url: '', state: 'pause', currentTime: 0 });
-        setRoomLobbyStatus(`Room <span class="accent">${cleanCode}</span> created. Share the code to watch together.`);
+        setRoomLobbyStatus(`Room <span class="accent">${cleanCode}</span> created.`);
       } else {
-        setRoomLobbyStatus(`Joined room <span class="accent">${cleanCode}</span> as <span class="accent">${cleanName}</span>.`);
+        setRoomLobbyStatus(`Joined room <span class="accent">${cleanCode}</span>.`);
       }
 
       if (!supabaseClient) {
@@ -2562,10 +2570,14 @@
     theaterSourceForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const url = theaterSourceInput.value.trim();
-      if (!url) return;
+      if (!url) {
+        theaterSourceInput.focus();
+        setTheaterStatus('Please paste a YouTube link or direct .mp4 URL.', true);
+        return;
+      }
       await applyVideoSource(url, { autoplay: false, startTime: 0 });
       if (!theaterSyncStatus.classList.contains('error')) {
-        setTheaterStatus('Movie loaded for your room.');
+        setTheaterStatus('Loaded for your room.');
       }
       broadcastRoomEvent('load_video', { url });
       persistRoomState({ url, state: 'pause', currentTime: 0 });
