@@ -240,7 +240,6 @@
       transition: color 0.35s ease;
     }
 
-    /* Reserves exact bold width so layout never shifts */
     .nav-links a::before,
     .nav-right a.nav-text-link::before {
       content: attr(data-text);
@@ -251,7 +250,6 @@
       pointer-events: none;
     }
 
-    /* Visible smooth cross-fade layer */
     .nav-links a::after,
     .nav-right a.nav-text-link::after {
       content: attr(data-text);
@@ -482,7 +480,6 @@
       background-color: #fffafa;
     }
 
-    /* Three Highlight Stats with Equal Spacing */
     .fz-highlights {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -513,7 +510,7 @@
       white-space: nowrap;
     }
 
-    /* ================= RIGHT CARD: INITIALIZE ROOM (INDEX INPUT STYLE) ================= */
+    /* ================= RIGHT CARD: INITIALIZE ROOM ================= */
     .room-card {
       width: 100%;
       max-width: 430px;
@@ -544,7 +541,6 @@
       margin-bottom: 26px;
     }
 
-    /* Pill Segmented Toggle */
     .room-pill-toggle {
       display: inline-grid;
       grid-template-columns: 1fr 1fr;
@@ -591,7 +587,6 @@
       width: 100%;
     }
 
-    /* Styled like index.html password input */
     .room-input {
       width: 100%;
       height: 44px;
@@ -634,7 +629,6 @@
       animation: inputShake 0.34s ease;
     }
 
-    /* Randomize Dice Button */
     .room-dice-btn {
       position: absolute;
       right: 6px;
@@ -794,7 +788,6 @@
       letter-spacing: 0.04em;
     }
 
-    /* Copy Code Button */
     .copy-code-btn {
       display: inline-flex;
       align-items: center;
@@ -828,7 +821,6 @@
       stroke-linejoin: round;
     }
 
-    /* Room Occupants Pill */
     .theater-members-pill {
       display: inline-flex;
       align-items: center;
@@ -840,6 +832,127 @@
       font-size: 12px;
       font-weight: 500;
       color: #222222;
+    }
+
+    /* ================= SUPABASE MOVIE MENU SHELF ================= */
+    .movie-menu-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border: 1px solid #eeeeee;
+      border-radius: 12px;
+      background-color: #fafafa;
+      flex-wrap: wrap;
+    }
+
+    .movie-menu-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #111111;
+      white-space: nowrap;
+      margin-right: 2px;
+    }
+
+    .movie-menu-label svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: #f47c7c;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .movie-menu-list {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-height: 32px;
+    }
+
+    .movie-menu-empty {
+      font-size: 12px;
+      color: #777777;
+    }
+
+    .movie-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 14px;
+      border: 1px solid #dcdcdc;
+      border-radius: 999px;
+      background-color: #ffffff;
+      color: #111111;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease,
+                  background-color 0.2s ease,
+                  color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .movie-chip-btn:hover {
+      border-color: #f47c7c;
+      background-color: #fffafa;
+      color: #f47c7c;
+    }
+
+    .movie-chip-btn.active {
+      border-color: #f47c7c;
+      background-color: #f47c7c;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(244, 124, 124, 0.24);
+    }
+
+    .movie-chip-btn svg {
+      width: 11px;
+      height: 11px;
+      fill: currentColor;
+    }
+
+    .movie-menu-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 12px;
+      border: 1px solid #dcdcdc;
+      border-radius: 999px;
+      background-color: #ffffff;
+      color: #5f6368;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .movie-menu-refresh:hover {
+      border-color: #f47c7c;
+      color: #f47c7c;
+      background-color: #fffafa;
+    }
+
+    .movie-menu-refresh svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .theater-controls-row {
@@ -1690,13 +1803,36 @@
           </button>
         </div>
 
+        <!-- Movie Menu Shelf (Loaded from Supabase `movies` table) -->
+        <div class="movie-menu-bar" aria-label="Movie Menu">
+          <span class="movie-menu-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="18" rx="2.5" />
+              <line x1="7" y1="3" x2="7" y2="21" />
+              <line x1="17" y1="3" x2="17" y2="21" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+            </svg>
+            <span>Movie Menu</span>
+          </span>
+          <div id="movieMenuList" class="movie-menu-list">
+            <span class="movie-menu-empty">Loading movies...</span>
+          </div>
+          <button type="button" id="refreshMoviesBtn" class="movie-menu-refresh" title="Refresh movie list from Supabase">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+
         <div class="theater-controls-row">
           <form id="theaterSourceForm" class="theater-source-form" autocomplete="off" novalidate>
             <input
               type="url"
               id="theaterSourceInput"
               class="theater-source-input"
-              placeholder="Paste YouTube link or direct .mp4 video URL..."
+              placeholder="Pick from Movie Menu above, or paste YouTube / .mp4 link..."
               aria-label="Movie URL"
             />
             <button type="submit" class="theater-source-btn">Load</button>
@@ -1711,9 +1847,9 @@
         <div class="theater-screen-wrap">
           <div id="theaterEmptyState" class="theater-empty-state">
             <strong>Private Theater Ready</strong>
-            <p>Paste a YouTube link or direct .mp4 video link above — it will load on both screens in sync.</p>
+            <p>Choose a movie from the Movie Menu above or paste a link — it will load on both screens in sync.</p>
           </div>
-          <video id="theaterVideo" controls playsinline></video>
+          <video id="theaterVideo" controls playsinline preload="metadata"></video>
           <div id="theaterYtPlayerHost"></div>
           <div id="reactionOverlay" class="reaction-overlay" aria-hidden="true"></div>
         </div>
@@ -1850,6 +1986,7 @@
     const ONLINE_THRESHOLD_SEC = 45;
     const BU_TABLE = 'bu_bubble_messages';
     const ROOMS_TABLE = 'watch_party_rooms';
+    const MOVIES_TABLE = 'movies';
 
     const supabaseClient =
       window.supabase && typeof window.supabase.createClient === 'function'
@@ -1982,6 +2119,8 @@
     const copyRoomCodeBtn = document.getElementById('copyRoomCodeBtn');
     const copyRoomCodeLabel = document.getElementById('copyRoomCodeLabel');
     const roomMembersText = document.getElementById('roomMembersText');
+    const movieMenuList = document.getElementById('movieMenuList');
+    const refreshMoviesBtn = document.getElementById('refreshMoviesBtn');
     const theaterSourceForm = document.getElementById('theaterSourceForm');
     const theaterSourceInput = document.getElementById('theaterSourceInput');
     const localVideoFileInput = document.getElementById('localVideoFileInput');
@@ -2072,7 +2211,6 @@
       theaterCodeInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
-    // Clickable button with no action as requested
     exploreFeaturesBtn.addEventListener('click', () => {});
 
     copyRoomCodeBtn.addEventListener('click', async () => {
@@ -2092,6 +2230,75 @@
         copyRoomCodeLabel.textContent = 'Copy Code';
       }, 1800);
     });
+
+    // ================= MOVIE MENU FROM SUPABASE =================
+    function updateActiveMovieChip(activeUrl) {
+      if (!movieMenuList) return;
+      movieMenuList.querySelectorAll('.movie-chip-btn').forEach((chip) => {
+        chip.classList.toggle('active', chip.dataset.videoUrl === activeUrl);
+      });
+    }
+
+    async function selectMovieFromMenu(movie) {
+      if (!movie || !movie.video_url) return;
+      theaterSourceInput.value = movie.video_url;
+      updateActiveMovieChip(movie.video_url);
+      await applyVideoSource(movie.video_url, { autoplay: false, startTime: 0 });
+      if (!theaterSyncStatus.classList.contains('error')) {
+        setTheaterStatus(`Loaded "${movie.title}" for your room.`);
+      }
+      broadcastRoomEvent('load_video', { url: movie.video_url });
+      persistRoomState({ url: movie.video_url, state: 'pause', currentTime: 0 });
+    }
+
+    async function loadMovieMenu() {
+      if (!movieMenuList) return;
+      if (!supabaseClient) {
+        movieMenuList.innerHTML = '<span class="movie-menu-empty">Movie menu unavailable offline.</span>';
+        return;
+      }
+
+      movieMenuList.innerHTML = '<span class="movie-menu-empty">Loading movies...</span>';
+
+      const { data, error } = await supabaseClient
+        .from(MOVIES_TABLE)
+        .select('id, title, video_url')
+        .order('id', { ascending: true });
+
+      if (error) {
+        movieMenuList.innerHTML = '<span class="movie-menu-empty">Could not load movies.</span>';
+        return;
+      }
+
+      if (!Array.isArray(data) || data.length === 0) {
+        movieMenuList.innerHTML = '<span class="movie-menu-empty">No saved movies yet.</span>';
+        return;
+      }
+
+      movieMenuList.innerHTML = '';
+      data.forEach((movie) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'movie-chip-btn';
+        chip.dataset.videoUrl = movie.video_url;
+        if (currentVideoUrl && currentVideoUrl === movie.video_url) {
+          chip.classList.add('active');
+        }
+        chip.innerHTML = `
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+          <span></span>
+        `;
+        chip.querySelector('span').textContent = movie.title;
+        chip.addEventListener('click', () => selectMovieFromMenu(movie));
+        movieMenuList.appendChild(chip);
+      });
+    }
+
+    if (refreshMoviesBtn) {
+      refreshMoviesBtn.addEventListener('click', loadMovieMenu);
+    }
+
+    loadMovieMenu();
 
     function parseYouTubeId(rawUrl) {
       const trimmed = (rawUrl || '').trim();
@@ -2195,6 +2402,7 @@
       const { autoplay = false, startTime = 0 } = options;
       if (!url) return;
       currentVideoUrl = url;
+      updateActiveMovieChip(url);
       theaterEmptyState.style.display = 'none';
 
       const ytId = parseYouTubeId(url);
@@ -2486,6 +2694,7 @@
       roomMembersText.textContent = `${cleanName} in room`;
       theaterStageSection.classList.add('active');
       startStreamingBtn.disabled = false;
+      loadMovieMenu();
 
       if (roomMode === 'create') {
         await persistRoomState({ url: '', state: 'pause', currentTime: 0 });
@@ -2653,6 +2862,7 @@
       activePlayerType = 'none';
       activeRoomCode = '';
       currentVideoUrl = '';
+      updateActiveMovieChip('');
       theaterVideo.pause();
       theaterVideo.removeAttribute('src');
       theaterVideo.load();
