@@ -814,10 +814,6 @@
       background-color: #fff0f0;
     }
 
-    .copy-code-btn.copied {
-      color: #1f9d55;
-    }
-
     .copy-code-btn svg {
       width: 13px;
       height: 13px;
@@ -1780,7 +1776,7 @@
       <div class="theater-box">
         <div class="theater-top-bar">
           <div class="theater-meta-group">
-            <!-- Combined Room Code + Copy Pill -->
+            <!-- Unified Room Code + Copy Pill -->
             <div class="theater-room-pill">
               <span>Room:</span>
               <span id="activeRoomCodeDisplay" class="accent">—</span>
@@ -2224,10 +2220,8 @@
         document.execCommand('copy');
         tempInput.remove();
       }
-      copyRoomCodeBtn.classList.add('copied');
       copyRoomCodeLabel.textContent = 'Copied';
       setTimeout(() => {
-        copyRoomCodeBtn.classList.remove('copied');
         copyRoomCodeLabel.textContent = 'Copy';
       }, 1800);
     });
@@ -2250,7 +2244,6 @@
     async function selectMovieFromMenu(movie) {
       if (!movie || !movie.video_url) return;
       const cleanTitle = formatMovieTitle(movie.title);
-      theaterSourceInput.value = movie.video_url;
       updateActiveMovieChip(movie.video_url);
       await applyVideoSource(movie.video_url, { autoplay: false, startTime: 0 });
       if (!theaterSyncStatus.classList.contains('error')) {
@@ -2728,7 +2721,6 @@
         .on('broadcast', { event: 'load_video' }, async ({ payload }) => {
           if (!payload || payload.sender === activeScreenName) return;
           isRemoteVideoSync = true;
-          theaterSourceInput.value = payload.url || '';
           await applyVideoSource(payload.url, { autoplay: false, startTime: 0 });
           setTheaterStatus(`${payload.sender} loaded a movie.`);
           setTimeout(() => { isRemoteVideoSync = false; }, 500);
@@ -2752,7 +2744,6 @@
         .on('broadcast', { event: 'sync_snapshot' }, async ({ payload }) => {
           if (!payload || payload.sender === activeScreenName || !payload.url) return;
           isRemoteVideoSync = true;
-          theaterSourceInput.value = payload.url;
           await applyVideoSource(payload.url, {
             autoplay: payload.state === 'play',
             startTime: payload.currentTime || 0
@@ -2769,7 +2760,6 @@
             await watchChannel.track({ username: activeScreenName, joinedAt: Date.now() });
             setTheaterStatus(`Connected to room ${cleanCode}.`);
             if (initialSnapshot && initialSnapshot.video_url && !initialSnapshot.video_url.startsWith('blob:')) {
-              theaterSourceInput.value = initialSnapshot.video_url;
               await applyVideoSource(initialSnapshot.video_url, {
                 autoplay: initialSnapshot.playback_state === 'play',
                 startTime: Number(initialSnapshot.current_time_sec || 0)
