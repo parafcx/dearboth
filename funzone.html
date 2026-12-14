@@ -147,7 +147,8 @@
       .bu-typing-dot,
       .floating-reaction,
       .reaction-btn,
-      .theater-title-splash {
+      .theater-title-splash,
+      .lights-dim-backdrop {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -1155,10 +1156,37 @@
       animation: reactionFloatUp 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* ================= LIGHTS OFF OVERLAY ================= */
+    .lights-dim-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: #000000;
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .lights-dim-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.lights-off .theater-screen-wrap,
+    body.lights-off .theater-bottom-bar {
+      position: relative;
+      z-index: 48;
+    }
+
+    body.lights-off .scroll-top-btn {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
     .theater-bottom-bar {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       gap: 12px;
       margin-top: 14px;
       flex-wrap: wrap;
@@ -1966,6 +1994,10 @@
         </div>
 
         <div class="theater-bottom-bar">
+          <button type="button" id="toggleLightsBtn" class="btn-secondary-outline" style="height: 32px; padding: 0 14px; font-size: 11.5px;">
+            Lights Off
+          </button>
+
           <div class="theater-actions-right">
             <div class="reaction-bar" aria-label="Send reaction">
               <button type="button" class="reaction-btn" data-emoji="😭" data-tooltip="Crying" aria-label="Crying">😭</button>
@@ -2082,6 +2114,9 @@
       <span class="bu-bubble-label">Bu Bubble</span>
     </button>
   </div>
+
+  <!-- Lights Off Backdrop -->
+  <div id="lightsDimBackdrop" class="lights-dim-backdrop" aria-hidden="true"></div>
 
   <!-- Footer -->
   <footer class="footer">
@@ -2240,6 +2275,8 @@
     const theaterEmptyState = document.getElementById('theaterEmptyState');
     const theaterVideo = document.getElementById('theaterVideo');
     const theaterYtPlayerHost = document.getElementById('theaterYtPlayerHost');
+    const toggleLightsBtn = document.getElementById('toggleLightsBtn');
+    const lightsDimBackdrop = document.getElementById('lightsDimBackdrop');
     const syncRoomNowBtn = document.getElementById('syncRoomNowBtn');
     const leaveRoomBtn = document.getElementById('leaveRoomBtn');
     const reactionOverlay = document.getElementById('reactionOverlay');
@@ -2259,6 +2296,31 @@
     let titleSplashTimer = null;
     let lobbyStatusFadeTimer = null;
     let lobbyStatusClearTimer = null;
+    let isLightsOff = false;
+
+    function setLightsOff(off) {
+      isLightsOff = Boolean(off);
+      document.body.classList.toggle('lights-off', isLightsOff);
+      if (lightsDimBackdrop) {
+        lightsDimBackdrop.classList.toggle('active', isLightsOff);
+        lightsDimBackdrop.setAttribute('aria-hidden', String(!isLightsOff));
+      }
+      if (toggleLightsBtn) {
+        toggleLightsBtn.textContent = isLightsOff ? 'Lights On' : 'Lights Off';
+      }
+    }
+
+    if (toggleLightsBtn) {
+      toggleLightsBtn.addEventListener('click', () => {
+        setLightsOff(!isLightsOff);
+      });
+    }
+
+    if (lightsDimBackdrop) {
+      lightsDimBackdrop.addEventListener('click', () => {
+        if (isLightsOff) setLightsOff(false);
+      });
+    }
 
     function setPlayingGlow(isPlaying) {
       if (!theaterBox) return;
@@ -3097,6 +3159,7 @@
 
     leaveRoomBtn.addEventListener('click', async () => {
       const closingCode = activeRoomCode;
+      setLightsOff(false);
       if (watchChannel && supabaseClient) {
         await supabaseClient.removeChannel(watchChannel);
         watchChannel = null;
