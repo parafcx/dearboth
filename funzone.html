@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#18181b" />
   <title>Dear Both. — Fun Zone</title>
   <link rel="icon" type="image/png" href="images/dearbothfavicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,6 +22,7 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -28,10 +30,18 @@
       background-color: #121214;
       color: #f3f4f6;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+    }
+
+    button,
+    input,
+    label {
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* ================= OPENING ENTRANCE & ANIMATIONS ================= */
@@ -148,7 +158,8 @@
       .floating-reaction,
       .reaction-btn,
       .theater-title-splash,
-      .lights-dim-backdrop {
+      .lights-dim-backdrop,
+      .mobile-nav-drawer {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -358,6 +369,93 @@
       stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
+    }
+
+    /* Mobile Hamburger Button & Slide-Down Menu */
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border: 1px solid #2e2e34;
+      border-radius: 6px;
+      background-color: #1f1f23;
+      color: #f4f4f5;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mobile-menu-btn:hover,
+    .mobile-menu-btn[aria-expanded="true"] {
+      border-color: #f47c7c;
+      color: #f47c7c;
+      background-color: #272224;
+    }
+
+    .mobile-menu-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background-color: rgba(24, 24, 27, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid #2b2b30;
+      padding: 14px 20px 18px;
+      z-index: 39;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .mobile-nav-drawer.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid #2b2b31;
+      background-color: #1f1f23;
+      color: #d4d4d8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .mobile-nav-list a.active {
+      border-color: #f47c7c;
+      background-color: rgba(244, 124, 124, 0.14);
+      color: #f47c7c;
+      font-weight: 600;
     }
 
     /* ================= HERO / WATCH PARTY LOBBY ================= */
@@ -770,7 +868,7 @@
       display: none;
       width: 100%;
       margin-top: 72px;
-      scroll-margin-top: 100px;
+      scroll-margin-top: 90px;
     }
 
     .theater-stage-section.active {
@@ -883,6 +981,12 @@
       white-space: nowrap;
     }
 
+    .leave-room-btn {
+      height: 36px;
+      padding: 0 14px;
+      font-size: 12px;
+    }
+
     /* ================= SUPABASE MOVIE MENU SHELF ================= */
     .movie-menu-bar {
       display: flex;
@@ -944,6 +1048,8 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: border-color 0.2s ease,
                   background-color 0.2s ease,
@@ -1117,11 +1223,11 @@
     }
 
     .theater-splash-title {
-      font-size: clamp(22px, 3.6vw, 38px);
+      font-size: clamp(20px, 3.6vw, 38px);
       font-weight: 700;
       line-height: 1.25;
       color: #ffffff;
-      max-width: 82%;
+      max-width: 86%;
       text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
     }
 
@@ -1199,6 +1305,12 @@
       flex-wrap: wrap;
     }
 
+    .theater-bottom-btn {
+      height: 32px;
+      padding: 0 14px;
+      font-size: 11.5px;
+    }
+
     /* ================= SUBTLE REACTION BAR & TOOLTIPS ================= */
     .reaction-bar {
       display: inline-flex;
@@ -1226,13 +1338,21 @@
                   transform 0.18s ease;
     }
 
-    .reaction-btn:hover {
-      background-color: rgba(244, 124, 124, 0.14);
-      transform: translateY(-1.5px) scale(1.07);
+    @media (hover: hover) {
+      .reaction-btn:hover {
+        background-color: rgba(244, 124, 124, 0.14);
+        transform: translateY(-1.5px) scale(1.07);
+      }
+
+      .reaction-btn:hover::after {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
     }
 
     .reaction-btn:active {
-      transform: translateY(0) scale(0.96);
+      background-color: rgba(244, 124, 124, 0.2);
+      transform: scale(0.94);
     }
 
     .reaction-btn::after {
@@ -1258,16 +1378,11 @@
       z-index: 20;
     }
 
-    .reaction-btn:hover::after {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
     /* ================= FLOATING ACTION DOCKS ================= */
     .scroll-top-btn {
       position: fixed;
       left: 28px;
-      bottom: 28px;
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -1313,7 +1428,7 @@
     .floating-actions {
       position: fixed;
       right: 28px;
-      bottom: 28px;
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
       display: inline-flex;
       align-items: center;
       gap: 12px;
@@ -1324,11 +1439,11 @@
     .bu-popup {
       position: fixed;
       right: 28px;
-      bottom: 94px;
+      bottom: calc(94px + env(safe-area-inset-bottom, 0px));
       width: 390px;
       max-width: calc(100vw - 56px);
       height: 500px;
-      max-height: calc(100vh - 122px);
+      max-height: calc(100dvh - 122px);
       background-color: #18181b;
       border: 1px solid #2e2e34;
       border-radius: 22px;
@@ -1530,6 +1645,7 @@
       font-size: 13px;
       color: #f4f4f5;
       outline: none;
+      min-width: 0;
     }
 
     .bu-popup-input::placeholder {
@@ -1660,12 +1776,12 @@
     .footer {
       width: 100%;
       text-align: center;
-      padding: 22px 16px 28px;
+      padding: 22px 16px calc(28px + env(safe-area-inset-bottom, 0px));
       font-size: 11px;
       color: #71717a;
     }
 
-    /* ================= RESPONSIVE ================= */
+    /* ================= RESPONSIVE (TABLET & PHONE) ================= */
     @media (max-width: 960px) {
       .fz-hero-grid {
         grid-template-columns: 1fr;
@@ -1697,9 +1813,24 @@
     }
 
     @media (max-width: 820px) {
+      .navbar {
+        height: 68px;
+      }
+
       .nav-container {
         display: flex;
-        padding: 0 20px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+        gap: 10px;
+      }
+
+      .nav-left {
+        gap: 10px;
+      }
+
+      .brand-logo img {
+        height: 38px;
       }
 
       .nav-links,
@@ -1707,72 +1838,287 @@
         display: none;
       }
 
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .mobile-nav-drawer {
+        display: block;
+      }
+
       .online-status-pill {
-        height: 32px;
-        padding: 0 12px;
+        height: 30px;
+        padding: 0 11px;
         font-size: 11px;
       }
 
+      .nav-right {
+        gap: 8px;
+      }
+
+      .btn-logout {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
       .main-wrapper {
-        padding: 44px 20px 100px;
+        padding: 36px 16px 96px;
       }
 
       .fz-title {
-        font-size: 34px;
+        font-size: 32px;
+      }
+
+      .fz-subtitle {
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+
+      .fz-cta-row {
+        margin-bottom: 32px;
+        gap: 10px;
       }
 
       .fz-highlights {
-        gap: 16px;
+        gap: 12px;
+      }
+
+      .fz-highlight-top {
+        font-size: 18px;
       }
 
       .fz-highlight-bottom {
-        font-size: 13px;
+        font-size: 12px;
       }
 
       .room-card {
-        padding: 32px 22px;
+        padding: 30px 20px 26px;
+      }
+
+      /* Prevent iOS Safari / Mobile Chrome auto-zoom on input focus */
+      .room-input,
+      .theater-source-input,
+      .bu-popup-input {
+        font-size: 16px;
+      }
+
+      .room-input {
+        height: 46px;
+      }
+
+      .room-submit-btn {
+        height: 46px;
+        font-size: 14px;
+      }
+
+      /* Mobile Theater Stage */
+      .theater-stage-section {
+        margin-top: 44px;
+      }
+
+      .theater-box {
+        padding: 14px;
+        border-radius: 14px;
       }
 
       .theater-top-bar {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .theater-room-pill {
+        height: 34px;
+        padding: 0 6px 0 12px;
+        font-size: 11.5px;
+      }
+
+      .leave-room-btn {
+        height: 34px;
+        padding: 0 12px;
+        font-size: 11.5px;
       }
 
       .theater-members-text {
         order: 3;
         width: 100%;
         text-align: center;
-        margin-top: 2px;
+        font-size: 12px;
+        padding-top: 2px;
       }
 
+      /* Horizontal swipeable Movie Menu shelf on mobile */
+      .movie-menu-bar {
+        padding: 8px 10px;
+        gap: 8px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .movie-menu-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .movie-menu-list {
+        flex-wrap: nowrap;
+      }
+
+      .theater-controls-row {
+        margin-bottom: 12px;
+      }
+
+      .theater-source-form {
+        height: 44px;
+        padding: 0 5px 0 14px;
+      }
+
+      .theater-source-btn {
+        height: 34px;
+        padding: 0 14px;
+      }
+
+      .theater-screen-wrap {
+        border-radius: 10px;
+      }
+
+      .theater-title-splash {
+        padding: 18px;
+      }
+
+      .theater-splash-eyebrow {
+        font-size: 10px;
+        margin-bottom: 6px;
+      }
+
+      .theater-bottom-bar {
+        margin-top: 12px;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .theater-actions-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .reaction-bar {
+        padding: 3px 6px;
+        gap: 2px;
+      }
+
+      .reaction-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+      }
+
+      .theater-bottom-btn {
+        height: 36px;
+        padding: 0 13px;
+        font-size: 12px;
+      }
+
+      /* Mobile Bu Bubble & Floating Docks */
       .bu-popup {
-        right: 18px;
-        bottom: 80px;
-        width: calc(100vw - 36px);
+        right: 12px;
+        left: 12px;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        width: auto;
+        max-width: none;
+        height: 62dvh;
+        max-height: calc(100dvh - 150px);
+        border-radius: 18px;
       }
 
       .scroll-top-btn {
-        left: 18px;
-        bottom: 18px;
+        left: 14px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        width: 42px;
+        height: 42px;
       }
 
       .floating-actions {
-        right: 18px;
-        bottom: 18px;
+        right: 14px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
         gap: 10px;
       }
 
       .bu-bubble-btn {
-        height: 48px;
-        padding: 0 19px;
+        height: 46px;
+        padding: 0 18px;
         font-size: 13.5px;
-        gap: 10px;
+        gap: 9px;
       }
 
       .bu-bubble-icon svg {
-        width: 22px;
-        height: 22px;
+        width: 21px;
+        height: 21px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-container {
+        padding: 0 12px;
+        gap: 6px;
+      }
+
+      .brand-logo img {
+        height: 32px;
+      }
+
+      .online-status-pill {
+        padding: 0 9px;
+        font-size: 10.5px;
+        max-width: 155px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .btn-logout span {
+        display: none;
+      }
+
+      .btn-logout {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+      }
+
+      .fz-title {
+        font-size: 28px;
+      }
+
+      .fz-cta-row {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .fz-cta-row button {
+        width: 100%;
+      }
+
+      .fz-highlights {
+        gap: 8px;
+      }
+
+      .fz-highlight-top {
+        font-size: 16px;
+      }
+
+      .fz-highlight-bottom {
+        font-size: 11px;
+      }
+
+      #toggleLightsBtn {
+        order: 2;
+      }
+
+      .theater-actions-right {
+        order: 1;
       }
     }
   </style>
@@ -1801,7 +2147,7 @@
       <div class="nav-right">
         <a href="openwhen.html" class="nav-text-link" data-text="Open When">Open When</a>
         <a href="index.html#aboutSection" class="nav-text-link" data-text="About">About</a>
-        <button type="button" id="logoutBtn" class="btn-logout">
+        <button type="button" id="logoutBtn" class="btn-logout" aria-label="Logout" title="Logout">
           <span>Logout</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -1809,9 +2155,35 @@
             <line x1="21" y1="12" x2="9" y2="12" />
           </svg>
         </button>
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          class="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="scrapbook.html">Scrapbook</a></li>
+      <li><a href="funzone.html" class="active" aria-current="page">Fun Zone</a></li>
+      <li><a href="openwhen.html">Open When</a></li>
+      <li><a href="index.html#changelogSection">Changelog</a></li>
+      <li><a href="index.html#aboutSection">About</a></li>
+    </ul>
+  </nav>
 
   <!-- Main Content -->
   <main class="main-wrapper">
@@ -1878,6 +2250,7 @@
               placeholder="Create a Room Code"
               aria-label="Room Code"
               maxlength="24"
+              autocapitalize="characters"
             />
             <button type="button" id="generateCodeBtn" class="room-dice-btn" aria-label="Randomize room code" title="Randomize room code">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1937,7 +2310,7 @@
           <span id="roomMembersText" class="theater-members-text">—</span>
 
           <div class="theater-top-actions">
-            <button type="button" id="leaveRoomBtn" class="btn-secondary-outline" style="height: 36px; padding: 0 14px; font-size: 12px;">
+            <button type="button" id="leaveRoomBtn" class="btn-secondary-outline leave-room-btn">
               Leave Room
             </button>
           </div>
@@ -1994,7 +2367,7 @@
         </div>
 
         <div class="theater-bottom-bar">
-          <button type="button" id="toggleLightsBtn" class="btn-secondary-outline" style="height: 32px; padding: 0 14px; font-size: 11.5px;">
+          <button type="button" id="toggleLightsBtn" class="btn-secondary-outline theater-bottom-btn">
             Lights Off
           </button>
 
@@ -2006,7 +2379,7 @@
               <button type="button" class="reaction-btn" data-emoji="😆" data-tooltip="Laughing" aria-label="Laughing">😆</button>
               <button type="button" class="reaction-btn" data-emoji="🥹" data-tooltip="Emotional" aria-label="Emotional">🥹</button>
             </div>
-            <button type="button" id="syncRoomNowBtn" class="btn-secondary-outline" style="height: 32px; padding: 0 14px; font-size: 11.5px;">
+            <button type="button" id="syncRoomNowBtn" class="btn-secondary-outline theater-bottom-btn">
               Sync Now
             </button>
           </div>
@@ -2158,6 +2531,39 @@
         ? rawStoredUser.charAt(0).toUpperCase() + rawStoredUser.slice(1)
         : 'Aadarsh';
     const otherUserName = activeUserName.toLowerCase() === 'aarti' ? 'Aadarsh' : 'Aarti';
+
+    // ================= MOBILE NAV DRAWER =================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+
+    function setMobileMenuOpen(open) {
+      if (!mobileMenuBtn || !mobileNavDrawer) return;
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileNavDrawer.setAttribute('aria-hidden', String(!open));
+      mobileNavDrawer.classList.toggle('open', open);
+    }
+
+    if (mobileMenuBtn && mobileNavDrawer) {
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = mobileNavDrawer.classList.contains('open');
+        setMobileMenuOpen(!isOpen);
+      });
+
+      mobileNavDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (
+          mobileNavDrawer.classList.contains('open') &&
+          !mobileNavDrawer.contains(e.target) &&
+          !mobileMenuBtn.contains(e.target)
+        ) {
+          setMobileMenuOpen(false);
+        }
+      });
+    }
 
     // ================= NAVBAR PRESENCE =================
     const onlineStatusPill = document.getElementById('onlineStatusPill');
@@ -3354,6 +3760,7 @@
       clearTimeout(buPopupCloseTimer);
 
       if (open) {
+        setMobileMenuOpen(false);
         buPopup.classList.remove('closing', 'open');
         void buPopup.offsetWidth;
         buPopup.classList.add('open');
@@ -3385,7 +3792,10 @@
     buBubbleBtn.addEventListener('click', () => setBuPopupOpen(!isBuPopupCurrentlyOpen()));
     buPopupClose.addEventListener('click', () => setBuPopupOpen(false));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isBuPopupCurrentlyOpen()) setBuPopupOpen(false);
+      if (e.key === 'Escape') {
+        if (isBuPopupCurrentlyOpen()) setBuPopupOpen(false);
+        if (mobileNavDrawer && mobileNavDrawer.classList.contains('open')) setMobileMenuOpen(false);
+      }
     });
     buPopupInput.addEventListener('input', () => sendTypingSignal(buPopupInput.value.trim().length > 0));
     buPopupInput.addEventListener('blur', () => sendTypingSignal(false));
