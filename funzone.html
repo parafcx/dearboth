@@ -768,12 +768,13 @@
       flex-wrap: wrap;
     }
 
+    /* Unified Room Code + Copy Pill */
     .theater-room-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       height: 36px;
-      padding: 0 14px;
+      padding: 0 6px 0 14px;
       border-radius: 999px;
       border: 1px solid #e2e2e2;
       background-color: #fffafa;
@@ -791,24 +792,30 @@
     .copy-code-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      height: 36px;
-      padding: 0 13px;
-      border: 1px solid #dcdcdc;
-      border-radius: 999px;
-      background-color: #ffffff;
-      color: #111111;
+      justify-content: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 9px;
+      margin-left: 2px;
+      border: none;
+      border-left: 1px solid #ececec;
+      border-radius: 0 999px 999px 0;
+      background-color: transparent;
+      color: #777777;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      transition: color 0.2s ease, background-color 0.2s ease;
     }
 
     .copy-code-btn:hover {
-      border-color: #f47c7c;
       color: #f47c7c;
-      background-color: #fffafa;
+      background-color: #fff0f0;
+    }
+
+    .copy-code-btn.copied {
+      color: #1f9d55;
     }
 
     .copy-code-btn svg {
@@ -1047,19 +1054,12 @@
       text-align: center;
       color: #ffffff;
       padding: 24px;
-      max-width: 460px;
     }
 
     .theater-empty-state strong {
       font-size: 16px;
       font-weight: 600;
-    }
-
-    .theater-empty-state p {
-      font-size: 13px;
-      color: #b0b4bc;
-      margin-top: 8px;
-      line-height: 1.55;
+      letter-spacing: -0.01em;
     }
 
     #theaterVideo,
@@ -1780,18 +1780,18 @@
       <div class="theater-box">
         <div class="theater-top-bar">
           <div class="theater-meta-group">
+            <!-- Combined Room Code + Copy Pill -->
             <div class="theater-room-pill">
               <span>Room:</span>
               <span id="activeRoomCodeDisplay" class="accent">—</span>
+              <button type="button" id="copyRoomCodeBtn" class="copy-code-btn" title="Copy room code" aria-label="Copy room code">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="copyRoomCodeLabel">Copy</span>
+              </button>
             </div>
-
-            <button type="button" id="copyRoomCodeBtn" class="copy-code-btn" title="Copy room code">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-              </svg>
-              <span id="copyRoomCodeLabel">Copy Code</span>
-            </button>
 
             <div class="theater-members-pill">
               <span id="roomMembersText">—</span>
@@ -1817,7 +1817,7 @@
           <div id="movieMenuList" class="movie-menu-list">
             <span class="movie-menu-empty">Loading movies...</span>
           </div>
-          <button type="button" id="refreshMoviesBtn" class="movie-menu-refresh" title="Refresh movie list from Supabase">
+          <button type="button" id="refreshMoviesBtn" class="movie-menu-refresh" title="Refresh movie list">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <polyline points="23 4 23 10 17 10" />
               <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
@@ -1832,13 +1832,13 @@
               type="url"
               id="theaterSourceInput"
               class="theater-source-input"
-              placeholder="Pick from Movie Menu above, or paste YouTube / .mp4 link..."
-              aria-label="Movie URL"
+              placeholder="Enter YouTube or direct video URL"
+              aria-label="Video URL"
             />
             <button type="submit" class="theater-source-btn">Load</button>
           </form>
 
-          <label class="local-file-label" title="Load a local .mp4 file from your device">
+          <label class="local-file-label" title="Load a local video file from your device">
             <input type="file" id="localVideoFileInput" accept="video/*" hidden />
             <span>Local File</span>
           </label>
@@ -1847,7 +1847,6 @@
         <div class="theater-screen-wrap">
           <div id="theaterEmptyState" class="theater-empty-state">
             <strong>Private Theater Ready</strong>
-            <p>Choose a movie from the Movie Menu above or paste a link — it will load on both screens in sync.</p>
           </div>
           <video id="theaterVideo" controls playsinline preload="metadata"></video>
           <div id="theaterYtPlayerHost"></div>
@@ -2225,13 +2224,22 @@
         document.execCommand('copy');
         tempInput.remove();
       }
+      copyRoomCodeBtn.classList.add('copied');
       copyRoomCodeLabel.textContent = 'Copied';
       setTimeout(() => {
-        copyRoomCodeLabel.textContent = 'Copy Code';
+        copyRoomCodeBtn.classList.remove('copied');
+        copyRoomCodeLabel.textContent = 'Copy';
       }, 1800);
     });
 
     // ================= MOVIE MENU FROM SUPABASE =================
+    function formatMovieTitle(rawTitle) {
+      return (rawTitle || '')
+        .replace(/\s*\(EP\s*1\)\s*/gi, '')
+        .replace(/\s*EP\s*1\s*/gi, ' ')
+        .trim() || 'Untitled Movie';
+    }
+
     function updateActiveMovieChip(activeUrl) {
       if (!movieMenuList) return;
       movieMenuList.querySelectorAll('.movie-chip-btn').forEach((chip) => {
@@ -2241,11 +2249,12 @@
 
     async function selectMovieFromMenu(movie) {
       if (!movie || !movie.video_url) return;
+      const cleanTitle = formatMovieTitle(movie.title);
       theaterSourceInput.value = movie.video_url;
       updateActiveMovieChip(movie.video_url);
       await applyVideoSource(movie.video_url, { autoplay: false, startTime: 0 });
       if (!theaterSyncStatus.classList.contains('error')) {
-        setTheaterStatus(`Loaded "${movie.title}" for your room.`);
+        setTheaterStatus(`Loaded "${cleanTitle}" for your room.`);
       }
       broadcastRoomEvent('load_video', { url: movie.video_url });
       persistRoomState({ url: movie.video_url, state: 'pause', currentTime: 0 });
@@ -2277,6 +2286,7 @@
 
       movieMenuList.innerHTML = '';
       data.forEach((movie) => {
+        const cleanTitle = formatMovieTitle(movie.title);
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'movie-chip-btn';
@@ -2288,7 +2298,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
           <span></span>
         `;
-        chip.querySelector('span').textContent = movie.title;
+        chip.querySelector('span').textContent = cleanTitle;
         chip.addEventListener('click', () => selectMovieFromMenu(movie));
         movieMenuList.appendChild(chip);
       });
@@ -2633,7 +2643,7 @@
     function updateRoomMembersUI(channel) {
       if (!roomMembersText) return;
       if (!channel) {
-        roomMembersText.textContent = activeScreenName ? `${activeScreenName} in room` : '';
+        roomMembersText.textContent = activeScreenName ? `${activeScreenName} is watching` : '';
         return;
       }
       const state = channel.presenceState();
@@ -2646,11 +2656,11 @@
         )
       );
       if (names.length >= 2) {
-        roomMembersText.textContent = `${names[0]} and ${names[1]} in room`;
+        roomMembersText.textContent = `${names[0]} and ${names[1]} are watching`;
       } else if (names.length === 1) {
-        roomMembersText.textContent = `${names[0]} in room`;
+        roomMembersText.textContent = `${names[0]} is watching`;
       } else if (activeScreenName) {
-        roomMembersText.textContent = `${activeScreenName} in room`;
+        roomMembersText.textContent = `${activeScreenName} is watching`;
       }
     }
 
@@ -2691,7 +2701,7 @@
       activeRoomCode = cleanCode;
       activeScreenName = cleanName;
       activeRoomCodeDisplay.textContent = cleanCode;
-      roomMembersText.textContent = `${cleanName} in room`;
+      roomMembersText.textContent = `${cleanName} is watching`;
       theaterStageSection.classList.add('active');
       startStreamingBtn.disabled = false;
       loadMovieMenu();
@@ -2782,7 +2792,7 @@
       const url = theaterSourceInput.value.trim();
       if (!url) {
         theaterSourceInput.focus();
-        setTheaterStatus('Please paste a YouTube link or direct .mp4 URL.', true);
+        setTheaterStatus('Please enter a YouTube or direct video URL.', true);
         return;
       }
       await applyVideoSource(url, { autoplay: false, startTime: 0 });
