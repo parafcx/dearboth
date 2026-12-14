@@ -25,8 +25,8 @@
 
     body {
       font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #ffffff;
-      color: #111111;
+      background-color: #121214;
+      color: #f3f4f6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -145,7 +145,8 @@
       .bu-popup-send,
       .bu-popup-send svg,
       .bu-typing-dot,
-      .floating-reaction {
+      .floating-reaction,
+      .reaction-btn {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -160,11 +161,11 @@
       z-index: 40;
       width: 100%;
       height: 76px;
-      border-bottom: 1px solid #eeeeee;
+      border-bottom: 1px solid #27272a;
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #ffffff;
+      background-color: #18181b;
       transition: background-color 0.45s ease,
                   backdrop-filter 0.45s ease,
                   -webkit-backdrop-filter 0.45s ease,
@@ -173,11 +174,11 @@
     }
 
     .navbar.scrolled {
-      background-color: rgba(255, 255, 255, 0.8);
+      background-color: rgba(24, 24, 27, 0.86);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom-color: transparent;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     }
 
     .nav-container {
@@ -259,7 +260,7 @@
       top: 50%;
       transform: translateY(-50%);
       text-align: center;
-      color: #222222;
+      color: #d4d4d8;
       font-weight: 400;
       text-shadow: 0 0 0 transparent;
       transition: text-shadow 0.35s ease,
@@ -270,8 +271,8 @@
     .nav-links a:hover::after,
     .nav-right a.nav-text-link:hover::after,
     .nav-links a.active::after {
-      color: #111111;
-      text-shadow: 0.55px 0 0 #111111, -0.55px 0 0 #111111;
+      color: #ffffff;
+      text-shadow: 0.55px 0 0 #ffffff, -0.55px 0 0 #ffffff;
     }
 
     .nav-links a.active::after {
@@ -292,15 +293,15 @@
       justify-content: center;
       height: 36px;
       padding: 0 22px;
-      background-color: #ffffff;
-      border: 1px solid #e2e2e2;
+      background-color: #1f1f23;
+      border: 1px solid #2e2e34;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 400;
       line-height: 1;
-      color: #222222;
+      color: #e4e4e7;
       white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
 
     .online-status-pill .accent {
@@ -339,7 +340,7 @@
 
     .btn-logout:hover {
       background-color: #df5454;
-      box-shadow: 0 4px 12px rgba(223, 84, 84, 0.22);
+      box-shadow: 0 4px 12px rgba(223, 84, 84, 0.28);
     }
 
     .btn-logout:active {
@@ -385,7 +386,7 @@
       font-size: 46px;
       font-weight: 700;
       line-height: 1.18;
-      color: #111111;
+      color: #f4f4f5;
       letter-spacing: -0.025em;
       margin-bottom: 16px;
     }
@@ -398,7 +399,7 @@
       font-size: 15.5px;
       font-weight: 400;
       line-height: 1.65;
-      color: #4f545c;
+      color: #a1a1aa;
       max-width: 500px;
       margin-bottom: 28px;
     }
@@ -433,7 +434,7 @@
 
     .btn-primary-coral:hover:not(:disabled) {
       background-color: #df5454;
-      box-shadow: 0 6px 16px rgba(223, 84, 84, 0.28);
+      box-shadow: 0 6px 16px rgba(223, 84, 84, 0.3);
     }
 
     .btn-primary-coral:active:not(:disabled) {
@@ -463,10 +464,10 @@
       gap: 6px;
       height: 40px;
       padding: 0 22px;
-      border: 1px solid #d4d4d4;
+      border: 1px solid #323238;
       border-radius: 5px;
-      background-color: #ffffff;
-      color: #111111;
+      background-color: #1f1f23;
+      color: #f4f4f5;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 500;
@@ -477,7 +478,7 @@
 
     .btn-secondary-outline:hover {
       border-color: #f47c7c;
-      background-color: #fffafa;
+      background-color: #272224;
     }
 
     .fz-highlights {
@@ -506,7 +507,7 @@
       font-size: 14.5px;
       font-weight: 400;
       line-height: 1.4;
-      color: #222222;
+      color: #d4d4d8;
       white-space: nowrap;
     }
 
@@ -515,21 +516,21 @@
       width: 100%;
       max-width: 430px;
       justify-self: end;
-      background-color: #ffffff;
-      border: 1px solid #e2e2e2;
+      background-color: #18181b;
+      border: 1px solid #27272a;
       border-radius: 6px;
       padding: 46px 40px 44px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.025);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
     }
 
     .room-card-title {
       font-size: 19px;
       font-weight: 700;
-      color: #111111;
+      color: #f4f4f5;
       letter-spacing: -0.015em;
       margin-bottom: 6px;
     }
@@ -537,7 +538,7 @@
     .room-card-subtitle {
       font-size: 12px;
       font-weight: 400;
-      color: #5f6368;
+      color: #a1a1aa;
       margin-bottom: 26px;
     }
 
@@ -547,10 +548,10 @@
       width: 100%;
       max-width: 310px;
       height: 36px;
-      border: 1px solid #d4d4d4;
+      border: 1px solid #323238;
       border-radius: 999px;
       overflow: hidden;
-      background-color: #ffffff;
+      background-color: #1f1f23;
       margin-bottom: 34px;
     }
 
@@ -558,7 +559,7 @@
       height: 100%;
       border: none;
       background-color: transparent;
-      color: #111111;
+      color: #e4e4e7;
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
@@ -591,17 +592,18 @@
       width: 100%;
       height: 44px;
       padding: 0 14px;
-      border: 1px solid #dcdcdc;
+      border: 1px solid #323238;
       border-radius: 3px;
-      background-color: #fafafa;
+      background-color: #1f1f23;
       font-family: inherit;
       font-size: 13px;
       font-weight: 400;
-      color: #111111;
+      color: #f4f4f5;
       outline: none;
       transition: border-color 0.22s ease,
                   background-color 0.22s ease,
-                  box-shadow 0.22s ease;
+                  box-shadow 0.22s ease,
+                  color 0.22s ease;
     }
 
     .room-input.has-dice {
@@ -609,23 +611,23 @@
     }
 
     .room-input::placeholder {
-      color: #8c9096;
+      color: #71717a;
     }
 
     .room-input:hover {
-      border-color: #c6c6c6;
+      border-color: #45454e;
     }
 
     .room-input:focus {
-      background-color: #ffffff;
+      background-color: #232328;
       border-color: #f47c7c;
-      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.14);
+      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.16);
     }
 
     .room-input.input-error {
       border-color: #df5454;
-      background-color: #fff8f8;
-      box-shadow: 0 0 0 3px rgba(223, 84, 84, 0.14);
+      background-color: #2a1d20;
+      box-shadow: 0 0 0 3px rgba(223, 84, 84, 0.18);
       animation: inputShake 0.34s ease;
     }
 
@@ -637,7 +639,7 @@
       border: none;
       border-radius: 3px;
       background-color: transparent;
-      color: #777777;
+      color: #a1a1aa;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -647,7 +649,7 @@
 
     .room-dice-btn:hover {
       color: #f47c7c;
-      background-color: #fff2f2;
+      background-color: rgba(244, 124, 124, 0.12);
     }
 
     .room-dice-btn:active {
@@ -690,7 +692,7 @@
 
     .room-submit-btn:hover:not(:disabled) {
       background-color: #df5454;
-      box-shadow: 0 6px 16px rgba(223, 84, 84, 0.28);
+      box-shadow: 0 6px 16px rgba(223, 84, 84, 0.3);
     }
 
     .room-submit-btn:active:not(:disabled) {
@@ -716,13 +718,13 @@
     .room-status-line {
       min-height: 18px;
       font-size: 12px;
-      color: #5f6368;
+      color: #a1a1aa;
       margin-top: 2px;
       line-height: 1.45;
     }
 
     .room-status-line.error {
-      color: #df5454;
+      color: #f87171;
       font-weight: 500;
     }
 
@@ -731,7 +733,7 @@
       font-weight: 600;
     }
 
-    /* ================= PRIVATE THEATER STAGE ================= */
+    /* ================= PRIVATE THEATER STAGE (ELEVATED + GLOW) ================= */
     .theater-stage-section {
       display: none;
       width: 100%;
@@ -745,11 +747,20 @@
 
     .theater-box {
       width: 100%;
-      background-color: #ffffff;
-      border: 1px solid #d4d4d4;
-      border-radius: 16px;
+      background-color: #18181b;
+      border: 1px solid #2b2b30;
+      border-radius: 18px;
       padding: 24px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.4s ease,
+                  box-shadow 0.45s ease;
+    }
+
+    .theater-box.is-playing {
+      border-color: rgba(244, 124, 124, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65),
+                  0 0 0 1px rgba(244, 124, 124, 0.18),
+                  0 10px 36px rgba(244, 124, 124, 0.12);
     }
 
     .theater-top-bar {
@@ -768,6 +779,12 @@
       flex-wrap: wrap;
     }
 
+    .theater-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     /* Unified Room Code + Copy Pill */
     .theater-room-pill {
       display: inline-flex;
@@ -776,11 +793,11 @@
       height: 36px;
       padding: 0 6px 0 14px;
       border-radius: 999px;
-      border: 1px solid #e2e2e2;
-      background-color: #fffafa;
+      border: 1px solid #3a292d;
+      background-color: #241d1f;
       font-size: 12px;
       font-weight: 500;
-      color: #111111;
+      color: #f4f4f5;
     }
 
     .theater-room-pill .accent {
@@ -798,10 +815,10 @@
       padding: 0 9px;
       margin-left: 2px;
       border: none;
-      border-left: 1px solid #ececec;
+      border-left: 1px solid #3a292d;
       border-radius: 0 999px 999px 0;
       background-color: transparent;
-      color: #777777;
+      color: #a1a1aa;
       font-family: inherit;
       font-size: 11px;
       font-weight: 600;
@@ -811,7 +828,7 @@
 
     .copy-code-btn:hover {
       color: #f47c7c;
-      background-color: #fff0f0;
+      background-color: rgba(244, 124, 124, 0.12);
     }
 
     .copy-code-btn svg {
@@ -830,11 +847,45 @@
       height: 36px;
       padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid #e2e2e2;
-      background-color: #ffffff;
+      border: 1px solid #323238;
+      background-color: #1f1f23;
       font-size: 12px;
       font-weight: 500;
-      color: #222222;
+      color: #e4e4e7;
+    }
+
+    /* Now Playing Header Pill */
+    .now-playing-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid #323238;
+      background-color: #1f1f23;
+      font-size: 12px;
+      font-weight: 500;
+      color: #e4e4e7;
+      max-width: 280px;
+    }
+
+    .now-playing-pill.visible {
+      display: inline-flex;
+    }
+
+    .now-playing-pill .np-label {
+      color: #8c9096;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .now-playing-pill .np-title {
+      color: #f47c7c;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* ================= SUPABASE MOVIE MENU SHELF ================= */
@@ -844,9 +895,9 @@
       gap: 10px;
       margin-bottom: 14px;
       padding: 10px 14px;
-      border: 1px solid #eeeeee;
+      border: 1px solid #2c2c32;
       border-radius: 12px;
-      background-color: #fafafa;
+      background-color: #1f1f23;
       flex-wrap: wrap;
     }
 
@@ -856,7 +907,7 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: #111111;
+      color: #f4f4f5;
       white-space: nowrap;
       margin-right: 2px;
     }
@@ -882,7 +933,7 @@
 
     .movie-menu-empty {
       font-size: 12px;
-      color: #777777;
+      color: #8c9096;
     }
 
     .movie-chip-btn {
@@ -891,10 +942,10 @@
       gap: 6px;
       height: 32px;
       padding: 0 14px;
-      border: 1px solid #dcdcdc;
+      border: 1px solid #36363d;
       border-radius: 999px;
-      background-color: #ffffff;
-      color: #111111;
+      background-color: #26262b;
+      color: #e4e4e7;
       font-family: inherit;
       font-size: 12px;
       font-weight: 500;
@@ -907,7 +958,7 @@
 
     .movie-chip-btn:hover {
       border-color: #f47c7c;
-      background-color: #fffafa;
+      background-color: #2b2224;
       color: #f47c7c;
     }
 
@@ -931,10 +982,10 @@
       gap: 5px;
       height: 30px;
       padding: 0 12px;
-      border: 1px solid #dcdcdc;
+      border: 1px solid #36363d;
       border-radius: 999px;
-      background-color: #ffffff;
-      color: #5f6368;
+      background-color: #26262b;
+      color: #a1a1aa;
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 500;
@@ -945,7 +996,7 @@
     .movie-menu-refresh:hover {
       border-color: #f47c7c;
       color: #f47c7c;
-      background-color: #fffafa;
+      background-color: #2b2224;
     }
 
     .movie-menu-refresh svg {
@@ -958,29 +1009,28 @@
       stroke-linejoin: round;
     }
 
+    /* ================= SLEEKER UNIFIED URL + LOCAL FILE PILL ================= */
     .theater-controls-row {
       display: flex;
       align-items: center;
-      gap: 10px;
       margin-bottom: 16px;
-      flex-wrap: wrap;
     }
 
     .theater-source-form {
-      flex: 1;
-      min-width: 250px;
+      width: 100%;
       height: 42px;
       display: flex;
       align-items: center;
-      border: 1px solid #dcdcdc;
+      border: 1px solid #323238;
       border-radius: 999px;
       padding: 0 6px 0 16px;
-      background-color: #ffffff;
+      background-color: #1f1f23;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .theater-source-form:focus-within {
       border-color: #f47c7c;
-      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.12);
+      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.14);
     }
 
     .theater-source-input {
@@ -991,8 +1041,44 @@
       background: transparent;
       font-family: inherit;
       font-size: 12.5px;
-      color: #111111;
+      color: #f4f4f5;
       padding-right: 8px;
+      min-width: 0;
+    }
+
+    .theater-source-input::placeholder {
+      color: #71717a;
+    }
+
+    .inline-local-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 26px;
+      margin-right: 6px;
+      border: none;
+      border-left: 1px solid #323238;
+      background-color: transparent;
+      color: #a1a1aa;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .inline-local-btn:hover {
+      color: #f47c7c;
+      background-color: rgba(244, 124, 124, 0.12);
+    }
+
+    .inline-local-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .theater-source-btn {
@@ -1006,40 +1092,20 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
     }
 
     .theater-source-btn:hover {
       background-color: #df5454;
     }
 
-    .local-file-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 42px;
-      padding: 0 16px;
-      border: 1px solid #dcdcdc;
-      border-radius: 999px;
-      background-color: #ffffff;
-      color: #111111;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .local-file-label:hover {
-      border-color: #f47c7c;
-      background-color: #fffafa;
-    }
-
     .theater-screen-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background-color: #111111;
-      border-radius: 10px;
+      background-color: #09090b;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -1048,7 +1114,7 @@
 
     .theater-empty-state {
       text-align: center;
-      color: #ffffff;
+      color: #e4e4e7;
       padding: 24px;
     }
 
@@ -1096,17 +1162,17 @@
       gap: 12px;
       margin-top: 14px;
       font-size: 12px;
-      color: #5f6368;
+      color: #a1a1aa;
       flex-wrap: wrap;
     }
 
     .theater-status-msg {
       font-size: 12px;
-      color: #5f6368;
+      color: #a1a1aa;
     }
 
     .theater-status-msg.error {
-      color: #df5454;
+      color: #f87171;
       font-weight: 500;
     }
 
@@ -1117,32 +1183,68 @@
       flex-wrap: wrap;
     }
 
+    /* ================= REFINED REACTION BAR & TOOLTIPS ================= */
     .reaction-bar {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 2px 6px;
-      border: 1px solid #e6e6e6;
+      padding: 3px 7px;
+      border: 1px solid #323238;
       border-radius: 999px;
-      background-color: #fafafa;
+      background-color: #1f1f23;
     }
 
     .reaction-btn {
-      width: 28px;
-      height: 28px;
+      position: relative;
+      width: 30px;
+      height: 30px;
       border: none;
       border-radius: 50%;
       background: transparent;
-      font-size: 15px;
+      font-size: 15.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.18s ease,
+                  transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .reaction-btn:hover {
-      background-color: #ffeaea;
+      background-color: rgba(244, 124, 124, 0.18);
+      transform: translateY(-3px) scale(1.2);
+    }
+
+    .reaction-btn:active {
+      transform: translateY(0) scale(0.95);
+    }
+
+    .reaction-btn::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 4px 9px;
+      border-radius: 999px;
+      background-color: #27272a;
+      border: 1px solid #3f3f46;
+      color: #f4f4f5;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 20;
+    }
+
+    .reaction-btn:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* ================= FLOATING ACTION DOCK ================= */
@@ -1156,7 +1258,7 @@
       z-index: 50;
     }
 
-    /* ================= BU BUBBLE POPUP ================= */
+    /* ================= BU BUBBLE POPUP (DARK THEME) ================= */
     .bu-popup {
       position: fixed;
       right: 28px;
@@ -1165,11 +1267,11 @@
       max-width: calc(100vw - 56px);
       height: 500px;
       max-height: calc(100vh - 122px);
-      background-color: #ffffff;
-      border: 1px solid #d8dce0;
+      background-color: #18181b;
+      border: 1px solid #2e2e34;
       border-radius: 22px;
-      box-shadow: 0 18px 46px rgba(17, 17, 17, 0.12),
-                  0 4px 14px rgba(17, 17, 17, 0.05);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55),
+                  0 4px 14px rgba(0, 0, 0, 0.3);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -1198,14 +1300,14 @@
       align-items: center;
       justify-content: center;
       padding: 20px 48px 14px;
-      background-color: #ffffff;
+      background-color: #18181b;
       flex-shrink: 0;
     }
 
     .bu-popup-title {
       font-size: 13.5px;
       font-weight: 500;
-      color: #111111;
+      color: #f4f4f5;
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
@@ -1218,7 +1320,7 @@
       height: 30px;
       border: none;
       border-radius: 50%;
-      background-color: #fff3f3;
+      background-color: rgba(244, 124, 124, 0.14);
       color: #f47c7c;
       display: inline-flex;
       align-items: center;
@@ -1229,11 +1331,11 @@
     }
 
     .bu-popup-close:hover {
-      opacity: 0.72;
+      opacity: 0.78;
     }
 
     .bu-popup-close:active {
-      opacity: 0.52;
+      opacity: 0.56;
     }
 
     .bu-popup-close svg {
@@ -1253,7 +1355,7 @@
       flex-direction: column;
       gap: 14px;
       scrollbar-width: thin;
-      scrollbar-color: #f6b2b2 transparent;
+      scrollbar-color: rgba(244, 124, 124, 0.45) transparent;
     }
 
     .bu-popup-body::-webkit-scrollbar {
@@ -1261,7 +1363,7 @@
     }
 
     .bu-popup-body::-webkit-scrollbar-thumb {
-      background-color: #f6b2b2;
+      background-color: rgba(244, 124, 124, 0.45);
       border-radius: 999px;
       border: 1px solid transparent;
       background-clip: content-box;
@@ -1299,8 +1401,8 @@
     }
 
     .bu-msg-row.partner .bu-msg-item {
-      background-color: #f5f5f7;
-      color: #111111;
+      background-color: #27272a;
+      color: #f4f4f5;
       border-bottom-left-radius: 5px;
     }
 
@@ -1308,7 +1410,7 @@
       margin-top: 4px;
       padding: 0 4px;
       font-size: 11px;
-      color: #8a8f98;
+      color: #71717a;
     }
 
     .bu-typing-row {
@@ -1331,7 +1433,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: #8a8f98;
+      background-color: #a1a1aa;
       animation: buTypingBounce 1.25s infinite ease-in-out;
     }
 
@@ -1345,7 +1447,7 @@
 
     .bu-popup-footer {
       padding: 12px 16px 16px;
-      background-color: #ffffff;
+      background-color: #18181b;
       flex-shrink: 0;
     }
 
@@ -1359,18 +1461,22 @@
       flex: 1;
       height: 44px;
       padding: 0 18px;
-      border: 1px solid #d4d7dc;
+      border: 1px solid #323238;
       border-radius: 999px;
-      background-color: #ffffff;
+      background-color: #1f1f23;
       font-family: inherit;
       font-size: 13px;
-      color: #111111;
+      color: #f4f4f5;
       outline: none;
+    }
+
+    .bu-popup-input::placeholder {
+      color: #71717a;
     }
 
     .bu-popup-input:focus {
       border-color: #f47c7c;
-      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.12);
+      box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.14);
     }
 
     .bu-popup-send {
@@ -1394,7 +1500,7 @@
     .bu-popup-send:hover {
       background-color: #df5454;
       transform: translate3d(0, -1px, 0) scale(1.018);
-      box-shadow: 0 7px 18px rgba(223, 84, 84, 0.3);
+      box-shadow: 0 7px 18px rgba(223, 84, 84, 0.34);
     }
 
     .bu-popup-send:active {
@@ -1423,16 +1529,16 @@
       height: 54px;
       padding: 0 25px;
       border-radius: 999px;
-      border: 1px solid #d8dce0;
-      background-color: #ffffff;
-      color: #111111;
+      border: 1px solid #323238;
+      background-color: #1f1f23;
+      color: #f4f4f5;
       font-family: inherit;
       font-size: 14.5px;
       font-weight: 400;
       white-space: nowrap;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.08),
-                  0 2px 6px rgba(17, 17, 17, 0.04);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45),
+                  0 2px 6px rgba(0, 0, 0, 0.25);
       transition: border-color 0.22s ease,
                   box-shadow 0.22s ease,
                   background-color 0.22s ease,
@@ -1441,14 +1547,14 @@
 
     .bu-bubble-btn:hover {
       border-color: #f47c7c;
-      background-color: #fffafa;
+      background-color: #272224;
       transform: translate3d(0, -1px, 0) scale(1.03);
-      box-shadow: 0 10px 26px rgba(244, 124, 124, 0.16),
-                  0 3px 8px rgba(17, 17, 17, 0.04);
+      box-shadow: 0 12px 30px rgba(244, 124, 124, 0.18),
+                  0 3px 8px rgba(0, 0, 0, 0.35);
     }
 
     .bu-bubble-btn:active {
-      background-color: #fff2f2;
+      background-color: #2e2326;
       transform: translate3d(0, 0, 0) scale(0.97);
     }
 
@@ -1467,7 +1573,7 @@
       font-weight: 600;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 8px rgba(244, 124, 124, 0.35);
+      box-shadow: 0 3px 8px rgba(244, 124, 124, 0.4);
       pointer-events: none;
     }
 
@@ -1536,7 +1642,7 @@
       text-align: center;
       padding: 22px 16px 28px;
       font-size: 11px;
-      color: #777777;
+      color: #71717a;
     }
 
     /* ================= RESPONSIVE ================= */
@@ -1607,6 +1713,10 @@
         padding: 32px 22px;
       }
 
+      .now-playing-pill {
+        max-width: 200px;
+      }
+
       .bu-popup {
         right: 18px;
         bottom: 80px;
@@ -1640,7 +1750,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="home.html" id="brandLogo" class="brand-logo" aria-label="Dear Both.">
-          <img src="images/dearbothlogo.png" alt="Dear Both." />
+          <img src="images/dearbothlogolight.png" alt="Dear Both." />
         </a>
         <ul class="nav-links">
           <li><a href="home.html" data-text="Home">Home</a></li>
@@ -1773,7 +1883,7 @@
 
     <!-- Private Theater Stage -->
     <section id="theaterStageSection" class="theater-stage-section" aria-label="Private Theater">
-      <div class="theater-box">
+      <div id="theaterBox" class="theater-box">
         <div class="theater-top-bar">
           <div class="theater-meta-group">
             <!-- Unified Room Code + Copy Pill -->
@@ -1792,11 +1902,19 @@
             <div class="theater-members-pill">
               <span id="roomMembersText">—</span>
             </div>
+
+            <!-- Now Playing Header Pill -->
+            <div id="nowPlayingPill" class="now-playing-pill" aria-live="polite">
+              <span class="np-label">Now Playing:</span>
+              <span id="nowPlayingTitle" class="np-title">—</span>
+            </div>
           </div>
 
-          <button type="button" id="leaveRoomBtn" class="btn-secondary-outline" style="height: 36px; padding: 0 14px; font-size: 12px;">
-            Leave Room
-          </button>
+          <div class="theater-top-actions">
+            <button type="button" id="leaveRoomBtn" class="btn-secondary-outline" style="height: 36px; padding: 0 14px; font-size: 12px;">
+              Leave Room
+            </button>
+          </div>
         </div>
 
         <!-- Movie Menu Shelf (Loaded from Supabase `movies` table) -->
@@ -1822,6 +1940,7 @@
           </button>
         </div>
 
+        <!-- Sleek Single-Row Input Bar with Inline Local File Picker -->
         <div class="theater-controls-row">
           <form id="theaterSourceForm" class="theater-source-form" autocomplete="off" novalidate>
             <input
@@ -1831,13 +1950,14 @@
               placeholder="Enter YouTube or direct video URL"
               aria-label="Video URL"
             />
+            <label class="inline-local-btn" title="Load a local video file from your device" aria-label="Load local file">
+              <input type="file" id="localVideoFileInput" accept="video/*" hidden />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+            </label>
             <button type="submit" class="theater-source-btn">Load</button>
           </form>
-
-          <label class="local-file-label" title="Load a local video file from your device">
-            <input type="file" id="localVideoFileInput" accept="video/*" hidden />
-            <span>Local File</span>
-          </label>
         </div>
 
         <div class="theater-screen-wrap">
@@ -1853,11 +1973,11 @@
           <span id="theaterSyncStatus" class="theater-status-msg">Play, pause, and seek stay synced in this room.</span>
           <div class="theater-actions-right">
             <div class="reaction-bar" aria-label="Send reaction">
-              <button type="button" class="reaction-btn" data-emoji="😭" title="Crying">😭</button>
-              <button type="button" class="reaction-btn" data-emoji="😝" title="Playful">😝</button>
-              <button type="button" class="reaction-btn" data-emoji="😔" title="Sad">😔</button>
-              <button type="button" class="reaction-btn" data-emoji="😆" title="Laughing">😆</button>
-              <button type="button" class="reaction-btn" data-emoji="🥹" title="Emotional">🥹</button>
+              <button type="button" class="reaction-btn" data-emoji="😭" data-tooltip="Crying" aria-label="Crying">😭</button>
+              <button type="button" class="reaction-btn" data-emoji="😝" data-tooltip="Playful" aria-label="Playful">😝</button>
+              <button type="button" class="reaction-btn" data-emoji="😔" data-tooltip="Sad" aria-label="Sad">😔</button>
+              <button type="button" class="reaction-btn" data-emoji="😆" data-tooltip="Laughing" aria-label="Laughing">😆</button>
+              <button type="button" class="reaction-btn" data-emoji="🥹" data-tooltip="Emotional" aria-label="Emotional">🥹</button>
             </div>
             <button type="button" id="syncRoomNowBtn" class="btn-secondary-outline" style="height: 32px; padding: 0 14px; font-size: 11.5px;">
               Sync Now
@@ -1958,9 +2078,9 @@
             fill="currentColor"
             d="M12 2.75c-5.38 0-9.75 3.92-9.75 8.75 0 2.09.82 4.01 2.2 5.52-.23 1.32-.85 2.55-1.76 3.51a.65.65 0 0 0 .56 1.09c1.95-.26 3.74-.96 5.18-2.01 1.13.34 2.33.52 3.57.52 5.38 0 9.75-3.92 9.75-8.75S17.38 2.75 12 2.75Z"
           />
-          <circle cx="8.25" cy="11.5" r="1.2" fill="#ffffff" />
-          <circle cx="12" cy="11.5" r="1.2" fill="#ffffff" />
-          <circle cx="15.75" cy="11.5" r="1.2" fill="#ffffff" />
+          <circle cx="8.25" cy="11.5" r="1.2" fill="#1f1f23" />
+          <circle cx="12" cy="11.5" r="1.2" fill="#1f1f23" />
+          <circle cx="15.75" cy="11.5" r="1.2" fill="#1f1f23" />
         </svg>
       </span>
       <span class="bu-bubble-label">Bu Bubble</span>
@@ -2110,10 +2230,13 @@
     const exploreFeaturesBtn = document.getElementById('exploreFeaturesBtn');
 
     const theaterStageSection = document.getElementById('theaterStageSection');
+    const theaterBox = document.getElementById('theaterBox');
     const activeRoomCodeDisplay = document.getElementById('activeRoomCodeDisplay');
     const copyRoomCodeBtn = document.getElementById('copyRoomCodeBtn');
     const copyRoomCodeLabel = document.getElementById('copyRoomCodeLabel');
     const roomMembersText = document.getElementById('roomMembersText');
+    const nowPlayingPill = document.getElementById('nowPlayingPill');
+    const nowPlayingTitle = document.getElementById('nowPlayingTitle');
     const movieMenuList = document.getElementById('movieMenuList');
     const refreshMoviesBtn = document.getElementById('refreshMoviesBtn');
     const theaterSourceForm = document.getElementById('theaterSourceForm');
@@ -2137,6 +2260,43 @@
     let ytSeekPollTimer = null;
     let lastKnownYtTime = 0;
     let isRemoteVideoSync = false;
+    let loadedMoviesCatalog = [];
+
+    function setPlayingGlow(isPlaying) {
+      if (!theaterBox) return;
+      theaterBox.classList.toggle('is-playing', Boolean(isPlaying));
+    }
+
+    function updateNowPlayingBanner(titleText) {
+      if (!nowPlayingPill || !nowPlayingTitle) return;
+      const clean = (titleText || '').trim();
+      if (!clean) {
+        nowPlayingTitle.textContent = '—';
+        nowPlayingPill.classList.remove('visible');
+        return;
+      }
+      nowPlayingTitle.textContent = clean;
+      nowPlayingPill.classList.add('visible');
+    }
+
+    function resolveTitleFromUrl(url) {
+      if (!url) return '';
+      const matched = loadedMoviesCatalog.find((m) => m.video_url === url);
+      if (matched) return formatMovieTitle(matched.title);
+      if (parseYouTubeId(url)) return 'YouTube Video';
+      try {
+        const pathname = new URL(url).pathname;
+        const lastSeg = decodeURIComponent(pathname.split('/').filter(Boolean).pop() || '');
+        if (lastSeg) {
+          return lastSeg
+            .replace(/\.(mp4|mkv|webm|mov)$/i, '')
+            .replace(/\.(1080p|720p|480p|HSUB|EP1)/gi, '')
+            .replace(/[._]+/g, ' ')
+            .trim();
+        }
+      } catch (_) {}
+      return 'Custom Video';
+    }
 
     function triggerInputError(inputEl, message) {
       if (!inputEl) return;
@@ -2245,11 +2405,11 @@
       if (!movie || !movie.video_url) return;
       const cleanTitle = formatMovieTitle(movie.title);
       updateActiveMovieChip(movie.video_url);
-      await applyVideoSource(movie.video_url, { autoplay: false, startTime: 0 });
+      await applyVideoSource(movie.video_url, { autoplay: false, startTime: 0, displayTitle: cleanTitle });
       if (!theaterSyncStatus.classList.contains('error')) {
         setTheaterStatus(`Loaded "${cleanTitle}" for your room.`);
       }
-      broadcastRoomEvent('load_video', { url: movie.video_url });
+      broadcastRoomEvent('load_video', { url: movie.video_url, title: cleanTitle });
       persistRoomState({ url: movie.video_url, state: 'pause', currentTime: 0 });
     }
 
@@ -2273,10 +2433,12 @@
       }
 
       if (!Array.isArray(data) || data.length === 0) {
+        loadedMoviesCatalog = [];
         movieMenuList.innerHTML = '<span class="movie-menu-empty">No saved movies yet.</span>';
         return;
       }
 
+      loadedMoviesCatalog = data;
       movieMenuList.innerHTML = '';
       data.forEach((movie) => {
         const cleanTitle = formatMovieTitle(movie.title);
@@ -2286,6 +2448,7 @@
         chip.dataset.videoUrl = movie.video_url;
         if (currentVideoUrl && currentVideoUrl === movie.video_url) {
           chip.classList.add('active');
+          updateNowPlayingBanner(cleanTitle);
         }
         chip.innerHTML = `
           <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
@@ -2387,6 +2550,7 @@
         const ytState = typeof ytPlayerInstance.getPlayerState === 'function' ? ytPlayerInstance.getPlayerState() : 2;
         return {
           url: currentVideoUrl,
+          title: nowPlayingTitle ? nowPlayingTitle.textContent : '',
           state: ytState === 1 ? 'play' : 'pause',
           currentTime: ytPlayerInstance.getCurrentTime() || 0
         };
@@ -2394,6 +2558,7 @@
       if (activePlayerType === 'html5') {
         return {
           url: currentVideoUrl,
+          title: nowPlayingTitle ? nowPlayingTitle.textContent : '',
           state: theaterVideo.paused ? 'pause' : 'play',
           currentTime: theaterVideo.currentTime || 0
         };
@@ -2402,11 +2567,13 @@
     }
 
     async function applyVideoSource(url, options = {}) {
-      const { autoplay = false, startTime = 0 } = options;
+      const { autoplay = false, startTime = 0, displayTitle = '' } = options;
       if (!url) return;
       currentVideoUrl = url;
       updateActiveMovieChip(url);
+      updateNowPlayingBanner(displayTitle || resolveTitleFromUrl(url));
       theaterEmptyState.style.display = 'none';
+      setPlayingGlow(autoplay);
 
       const ytId = parseYouTubeId(url);
       if (ytId) {
@@ -2470,7 +2637,13 @@
               startYtSeekPoller();
             },
             onStateChange: (event) => {
-              if (isRemoteVideoSync || !ytPlayerInstance) return;
+              if (!ytPlayerInstance) return;
+              if (event.data === YT.PlayerState.PLAYING) {
+                setPlayingGlow(true);
+              } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                setPlayingGlow(false);
+              }
+              if (isRemoteVideoSync) return;
               const t = ytPlayerInstance.getCurrentTime() || 0;
               lastKnownYtTime = t;
               if (event.data === YT.PlayerState.PLAYING) {
@@ -2484,6 +2657,7 @@
               }
             },
             onError: (e) => {
+              setPlayingGlow(false);
               const code = e && e.data;
               if (code === 153) {
                 setTheaterStatus(
@@ -2520,6 +2694,7 @@
 
     function applyRemotePlaybackState(state, currentTime) {
       isRemoteVideoSync = true;
+      setPlayingGlow(state === 'play');
       if (activePlayerType === 'yt' && ytPlayerInstance && typeof ytPlayerInstance.seekTo === 'function') {
         const nowYt = ytPlayerInstance.getCurrentTime ? ytPlayerInstance.getCurrentTime() : 0;
         if (typeof currentTime === 'number' && Math.abs(nowYt - currentTime) > 1.4) {
@@ -2721,7 +2896,11 @@
         .on('broadcast', { event: 'load_video' }, async ({ payload }) => {
           if (!payload || payload.sender === activeScreenName) return;
           isRemoteVideoSync = true;
-          await applyVideoSource(payload.url, { autoplay: false, startTime: 0 });
+          await applyVideoSource(payload.url, {
+            autoplay: false,
+            startTime: 0,
+            displayTitle: payload.title || ''
+          });
           setTheaterStatus(`${payload.sender} loaded a movie.`);
           setTimeout(() => { isRemoteVideoSync = false; }, 500);
         })
@@ -2746,7 +2925,8 @@
           isRemoteVideoSync = true;
           await applyVideoSource(payload.url, {
             autoplay: payload.state === 'play',
-            startTime: payload.currentTime || 0
+            startTime: payload.currentTime || 0,
+            displayTitle: payload.title || ''
           });
           setTheaterStatus(`Synced with ${payload.sender}.`);
           setTimeout(() => { isRemoteVideoSync = false; }, 500);
@@ -2785,11 +2965,12 @@
         setTheaterStatus('Please enter a YouTube or direct video URL.', true);
         return;
       }
-      await applyVideoSource(url, { autoplay: false, startTime: 0 });
+      const title = resolveTitleFromUrl(url);
+      await applyVideoSource(url, { autoplay: false, startTime: 0, displayTitle: title });
       if (!theaterSyncStatus.classList.contains('error')) {
         setTheaterStatus('Loaded for your room.');
       }
-      broadcastRoomEvent('load_video', { url });
+      broadcastRoomEvent('load_video', { url, title });
       persistRoomState({ url, state: 'pause', currentTime: 0 });
     });
 
@@ -2797,12 +2978,13 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const objectUrl = URL.createObjectURL(file);
-      theaterSourceInput.value = '';
-      await applyVideoSource(objectUrl, { autoplay: false, startTime: 0 });
+      const cleanLocalTitle = file.name.replace(/\.(mp4|mkv|webm|mov)$/i, '');
+      await applyVideoSource(objectUrl, { autoplay: false, startTime: 0, displayTitle: cleanLocalTitle });
       setTheaterStatus(`Loaded "${file.name}". Have ${otherUserName} select the same file to sync.`);
     });
 
     theaterVideo.addEventListener('play', () => {
+      setPlayingGlow(true);
       if (isRemoteVideoSync) return;
       setTheaterStatus('Playing in sync.');
       const t = theaterVideo.currentTime || 0;
@@ -2811,11 +2993,16 @@
     });
 
     theaterVideo.addEventListener('pause', () => {
+      setPlayingGlow(false);
       if (isRemoteVideoSync) return;
       setTheaterStatus('Paused in sync.');
       const t = theaterVideo.currentTime || 0;
       broadcastRoomEvent('playback_state', { state: 'pause', currentTime: t });
       persistRoomState({ state: 'pause', currentTime: t });
+    });
+
+    theaterVideo.addEventListener('ended', () => {
+      setPlayingGlow(false);
     });
 
     theaterVideo.addEventListener('seeked', () => {
@@ -2863,6 +3050,8 @@
       activeRoomCode = '';
       currentVideoUrl = '';
       updateActiveMovieChip('');
+      updateNowPlayingBanner('');
+      setPlayingGlow(false);
       theaterVideo.pause();
       theaterVideo.removeAttribute('src');
       theaterVideo.load();
