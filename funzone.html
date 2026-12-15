@@ -44,6 +44,12 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
     /* ================= OPENING ENTRANCE & ANIMATIONS ================= */
     @keyframes gentleFadeUp {
       from {
@@ -65,12 +71,6 @@
         opacity: 1;
         transform: translateY(0);
       }
-    }
-
-    @keyframes inputShake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-5px); }
-      40%, 80% { transform: translateX(5px); }
     }
 
     @keyframes buTypingBounce {
@@ -576,7 +576,7 @@
       transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
     }
 
-    .btn-secondary-outline:hover {
+    .btn-secondary-outline:hover:not(:disabled) {
       border-color: #f47c7c;
       background-color: #272224;
     }
@@ -619,7 +619,7 @@
       background-color: #18181b;
       border: 1px solid #27272a;
       border-radius: 6px;
-      padding: 28px 30px 22px;
+      padding: 28px 30px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -730,13 +730,6 @@
       box-shadow: 0 0 0 3px rgba(244, 124, 124, 0.16);
     }
 
-    .room-input.input-error {
-      border-color: #df5454;
-      background-color: #2a1d20;
-      box-shadow: 0 0 0 3px rgba(223, 84, 84, 0.18);
-      animation: inputShake 0.34s ease;
-    }
-
     .room-input.room-locked {
       opacity: 0.62;
       cursor: not-allowed;
@@ -836,14 +829,24 @@
       stroke-linejoin: round;
     }
 
+    /* Fixed vertical space reserved in ALL cases; centered evenly without clipping */
     .room-status-line {
-      min-height: 26px;
-      display: block;
+      width: 100%;
+      height: 34px;
+      min-height: 34px;
+      max-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      font-size: 11.5px;
+      font-size: 11px;
       color: #a1a1aa;
-      margin-top: 1px;
-      line-height: 1.4;
+      margin-top: 2px;
+      padding: 0 2px;
+      line-height: 1.28;
+      white-space: normal;
+      word-break: break-word;
+      overflow: hidden;
       opacity: 1;
       transition: opacity 0.35s ease;
     }
@@ -863,16 +866,12 @@
       white-space: nowrap;
     }
 
-    /* ================= PRIVATE THEATER STAGE (ELEVATED + GLOW) ================= */
+    /* ================= PRIVATE THEATER STAGE (ALWAYS VISIBLE + STANDBY LOCK) ================= */
     .theater-stage-section {
-      display: none;
+      display: block;
       width: 100%;
       margin-top: 72px;
       scroll-margin-top: 90px;
-    }
-
-    .theater-stage-section.active {
-      display: block;
     }
 
     .theater-box {
@@ -929,12 +928,25 @@
       font-size: 12px;
       font-weight: 500;
       color: #f4f4f5;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .theater-room-pill.is-empty {
+      border-color: #2c2c32;
+      background-color: #1f1f23;
+      color: #a1a1aa;
     }
 
     .theater-room-pill .accent {
       color: #f47c7c;
       font-weight: 700;
       letter-spacing: 0.04em;
+    }
+
+    .theater-room-pill.is-empty .accent {
+      color: #71717a;
+      font-weight: 500;
+      letter-spacing: 0;
     }
 
     .copy-code-btn {
@@ -957,7 +969,11 @@
       transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .copy-code-btn:hover {
+    .theater-room-pill.is-empty .copy-code-btn {
+      border-left-color: #2c2c32;
+    }
+
+    .copy-code-btn:hover:not(:disabled) {
       color: #f47c7c;
       background-color: rgba(244, 124, 124, 0.12);
     }
@@ -981,53 +997,54 @@
       white-space: nowrap;
     }
 
+    .theater-members-text.is-empty {
+      color: #71717a;
+      font-weight: 400;
+    }
+
     .leave-room-btn {
       height: 36px;
       padding: 0 14px;
       font-size: 12px;
     }
 
-    /* ================= SUPABASE MOVIE MENU SHELF ================= */
+    /* ================= ICON-FREE SCREENING MOVIE MENU ================= */
     .movie-menu-bar {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 14px;
       margin-bottom: 14px;
-      padding: 10px 14px;
+      padding: 12px 16px;
       border: 1px solid #2c2c32;
       border-radius: 12px;
       background-color: #1f1f23;
-      flex-wrap: wrap;
+    }
+
+    .movie-menu-header {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      line-height: 34px;
+      flex-shrink: 0;
     }
 
     .movie-menu-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: #f4f4f5;
       white-space: nowrap;
-      margin-right: 2px;
-    }
-
-    .movie-menu-label svg {
-      width: 14px;
-      height: 14px;
-      fill: none;
-      stroke: #f47c7c;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
 
     .movie-menu-list {
       flex: 1;
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       gap: 8px;
       flex-wrap: wrap;
-      min-height: 32px;
+      min-height: 34px;
     }
 
     .movie-menu-empty {
@@ -1038,12 +1055,11 @@
     .movie-chip-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      height: 32px;
-      padding: 0 14px;
-      border: 1px solid #36363d;
-      border-radius: 999px;
-      background-color: #26262b;
+      height: 34px;
+      padding: 0 15px;
+      border: 1px solid #35353c;
+      border-radius: 9px;
+      background-color: #18181b;
       color: #e4e4e7;
       font-family: inherit;
       font-size: 12px;
@@ -1051,30 +1067,32 @@
       white-space: nowrap;
       flex-shrink: 0;
       cursor: pointer;
-      transition: border-color 0.2s ease,
+      transition: transform 0.16s ease,
+                  border-color 0.2s ease,
                   background-color 0.2s ease,
                   color 0.2s ease,
-                  box-shadow 0.2s ease;
+                  box-shadow 0.2s ease,
+                  opacity 0.2s ease;
     }
 
-    .movie-chip-btn:hover {
-      border-color: #f47c7c;
-      background-color: #2b2224;
-      color: #f47c7c;
+    .theater-box.is-standby .movie-chip-btn {
+      opacity: 0.62;
+    }
+
+    .theater-box:not(.is-standby) .movie-chip-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(244, 124, 124, 0.65);
+      background-color: #241e20;
+      color: #ffffff;
     }
 
     .movie-chip-btn.active {
+      opacity: 1;
       border-color: #f47c7c;
-      background-color: #f47c7c;
+      background-color: rgba(244, 124, 124, 0.14);
       color: #ffffff;
       font-weight: 600;
-      box-shadow: 0 3px 10px rgba(244, 124, 124, 0.24);
-    }
-
-    .movie-chip-btn svg {
-      width: 11px;
-      height: 11px;
-      fill: currentColor;
+      box-shadow: 0 0 0 1px rgba(244, 124, 124, 0.22);
     }
 
     /* ================= SLEEKER UNIFIED URL + LOCAL FILE PILL ================= */
@@ -1131,10 +1149,14 @@
       color: #a1a1aa;
       cursor: pointer;
       flex-shrink: 0;
-      transition: color 0.2s ease, background-color 0.2s ease;
+      transition: color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
     }
 
-    .inline-local-btn:hover {
+    .theater-box.is-standby .inline-local-btn {
+      opacity: 0.55;
+    }
+
+    .theater-box:not(.is-standby) .inline-local-btn:hover {
       color: #f47c7c;
       background-color: rgba(244, 124, 124, 0.12);
     }
@@ -1161,10 +1183,14 @@
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
     }
 
-    .theater-source-btn:hover {
+    .theater-box.is-standby .theater-source-btn {
+      opacity: 0.72;
+    }
+
+    .theater-box:not(.is-standby) .theater-source-btn:hover {
       background-color: #df5454;
     }
 
@@ -1173,6 +1199,7 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       background-color: #09090b;
+      border: 1px solid #222227;
       border-radius: 12px;
       overflow: hidden;
       display: flex;
@@ -1278,10 +1305,26 @@
       pointer-events: auto;
     }
 
+    body.lights-off .theater-stage-section {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
     body.lights-off .theater-screen-wrap,
-    body.lights-off .theater-bottom-bar {
+    body.lights-off #toggleLightsBtn,
+    body.lights-off .reaction-bar,
+    body.lights-off #syncRoomNowBtn {
       position: relative;
       z-index: 48;
+    }
+
+    body.lights-off .floating-actions {
+      z-index: 48;
+    }
+
+    body.lights-off .bu-popup {
+      z-index: 55;
     }
 
     body.lights-off .scroll-top-btn {
@@ -1320,6 +1363,14 @@
       border: 1px solid #323238;
       border-radius: 999px;
       background-color: #1f1f23;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theater-box.is-standby .reaction-bar {
+      opacity: 1;
+      border-color: #323238;
+      background-color: #1f1f23;
+      pointer-events: none;
     }
 
     .reaction-btn {
@@ -1338,19 +1389,27 @@
                   transform 0.18s ease;
     }
 
+    .theater-box.is-standby .reaction-btn,
+    .theater-box.is-standby .reaction-btn:disabled {
+      opacity: 1;
+      cursor: default;
+      pointer-events: none;
+      transform: none;
+    }
+
     @media (hover: hover) {
-      .reaction-btn:hover {
+      .theater-box:not(.is-standby) .reaction-btn:hover {
         background-color: rgba(244, 124, 124, 0.14);
         transform: translateY(-1.5px) scale(1.07);
       }
 
-      .reaction-btn:hover::after {
+      .theater-box:not(.is-standby) .reaction-btn:hover::after {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
       }
     }
 
-    .reaction-btn:active {
+    .theater-box:not(.is-standby) .reaction-btn:active {
       background-color: rgba(244, 124, 124, 0.2);
       transform: scale(0.94);
     }
@@ -1893,7 +1952,7 @@
 
       .room-card {
         max-width: 372px;
-        padding: 24px 20px 20px;
+        padding: 24px 20px 18px;
       }
 
       /* Prevent iOS Safari / Mobile Chrome auto-zoom on input focus */
@@ -1952,8 +2011,9 @@
 
       /* Horizontal swipeable Movie Menu shelf on mobile */
       .movie-menu-bar {
-        padding: 8px 10px;
-        gap: 8px;
+        align-items: center;
+        padding: 10px 12px;
+        gap: 10px;
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
@@ -1966,6 +2026,7 @@
 
       .movie-menu-list {
         flex-wrap: nowrap;
+        justify-content: flex-start;
       }
 
       .theater-controls-row {
@@ -2289,16 +2350,16 @@
       </div>
     </section>
 
-    <!-- Private Theater Stage -->
+    <!-- Private Theater Stage (Always visible; locked in standby until a room is active) -->
     <section id="theaterStageSection" class="theater-stage-section" aria-label="Private Theater">
-      <div id="theaterBox" class="theater-box">
+      <div id="theaterBox" class="theater-box is-standby">
         <div class="theater-top-bar">
           <div class="theater-meta-group">
             <!-- Unified Room Code + Copy Pill -->
-            <div class="theater-room-pill">
+            <div id="theaterRoomPill" class="theater-room-pill is-empty">
               <span>Room:</span>
-              <span id="activeRoomCodeDisplay" class="accent">—</span>
-              <button type="button" id="copyRoomCodeBtn" class="copy-code-btn" title="Copy room code" aria-label="Copy room code">
+              <span id="activeRoomCodeDisplay" class="accent">No info</span>
+              <button type="button" id="copyRoomCodeBtn" class="copy-code-btn" title="Copy room code" aria-label="Copy room code" disabled>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -2308,10 +2369,10 @@
             </div>
           </div>
 
-          <span id="roomMembersText" class="theater-members-text">—</span>
+          <span id="roomMembersText" class="theater-members-text is-empty">No one is watching</span>
 
           <div class="theater-top-actions">
-            <button type="button" id="leaveRoomBtn" class="btn-secondary-outline leave-room-btn">
+            <button type="button" id="leaveRoomBtn" class="btn-secondary-outline leave-room-btn" disabled>
               Leave Room
             </button>
           </div>
@@ -2319,15 +2380,9 @@
 
         <!-- Movie Menu Shelf (Loaded from Supabase `movies` table) -->
         <div class="movie-menu-bar" aria-label="Movie Menu">
-          <span class="movie-menu-label">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2" y="3" width="20" height="18" rx="2.5" />
-              <line x1="7" y1="3" x2="7" y2="21" />
-              <line x1="17" y1="3" x2="17" y2="21" />
-              <line x1="2" y1="12" x2="22" y2="12" />
-            </svg>
-            <span>Movie Menu</span>
-          </span>
+          <div class="movie-menu-header">
+            <span class="movie-menu-label">Movie Menu</span>
+          </div>
           <div id="movieMenuList" class="movie-menu-list">
             <span class="movie-menu-empty">Loading movies...</span>
           </div>
@@ -2343,19 +2398,19 @@
               placeholder="Enter YouTube or direct video URL"
               aria-label="Video URL"
             />
-            <label class="inline-local-btn" title="Load a local video file from your device" aria-label="Load local file">
+            <label id="localVideoLabel" class="inline-local-btn" title="Load a local video file from your device" aria-label="Load local file">
               <input type="file" id="localVideoFileInput" accept="video/*" hidden />
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
               </svg>
             </label>
-            <button type="submit" class="theater-source-btn">Load</button>
+            <button type="submit" id="theaterLoadBtn" class="theater-source-btn">Load</button>
           </form>
         </div>
 
         <div class="theater-screen-wrap">
           <div id="theaterEmptyState" class="theater-empty-state">
-            <strong>Private Theater Ready</strong>
+            <strong id="theaterEmptyTitle">Private Theater Standby</strong>
           </div>
           <video id="theaterVideo" controls playsinline preload="metadata"></video>
           <div id="theaterYtPlayerHost"></div>
@@ -2368,19 +2423,19 @@
         </div>
 
         <div class="theater-bottom-bar">
-          <button type="button" id="toggleLightsBtn" class="btn-secondary-outline theater-bottom-btn">
+          <button type="button" id="toggleLightsBtn" class="btn-secondary-outline theater-bottom-btn" disabled>
             Lights Off
           </button>
 
           <div class="theater-actions-right">
             <div class="reaction-bar" aria-label="Send reaction">
-              <button type="button" class="reaction-btn" data-emoji="😭" data-tooltip="Crying" aria-label="Crying">😭</button>
-              <button type="button" class="reaction-btn" data-emoji="😝" data-tooltip="Playful" aria-label="Playful">😝</button>
-              <button type="button" class="reaction-btn" data-emoji="😔" data-tooltip="Sad" aria-label="Sad">😔</button>
-              <button type="button" class="reaction-btn" data-emoji="😆" data-tooltip="Laughing" aria-label="Laughing">😆</button>
-              <button type="button" class="reaction-btn" data-emoji="🥹" data-tooltip="Emotional" aria-label="Emotional">🥹</button>
+              <button type="button" class="reaction-btn" data-emoji="😭" data-tooltip="Crying" aria-label="Crying" disabled>😭</button>
+              <button type="button" class="reaction-btn" data-emoji="😝" data-tooltip="Playful" aria-label="Playful" disabled>😝</button>
+              <button type="button" class="reaction-btn" data-emoji="😔" data-tooltip="Sad" aria-label="Sad" disabled>😔</button>
+              <button type="button" class="reaction-btn" data-emoji="😆" data-tooltip="Laughing" aria-label="Laughing" disabled>😆</button>
+              <button type="button" class="reaction-btn" data-emoji="🥹" data-tooltip="Emotional" aria-label="Emotional" disabled>🥹</button>
             </div>
-            <button type="button" id="syncRoomNowBtn" class="btn-secondary-outline theater-bottom-btn">
+            <button type="button" id="syncRoomNowBtn" class="btn-secondary-outline theater-bottom-btn" disabled>
               Sync Now
             </button>
           </div>
@@ -2669,6 +2724,7 @@
 
     const theaterStageSection = document.getElementById('theaterStageSection');
     const theaterBox = document.getElementById('theaterBox');
+    const theaterRoomPill = document.getElementById('theaterRoomPill');
     const activeRoomCodeDisplay = document.getElementById('activeRoomCodeDisplay');
     const copyRoomCodeBtn = document.getElementById('copyRoomCodeBtn');
     const copyRoomCodeLabel = document.getElementById('copyRoomCodeLabel');
@@ -2678,14 +2734,17 @@
     const movieMenuList = document.getElementById('movieMenuList');
     const theaterSourceForm = document.getElementById('theaterSourceForm');
     const theaterSourceInput = document.getElementById('theaterSourceInput');
+    const localVideoLabel = document.getElementById('localVideoLabel');
     const localVideoFileInput = document.getElementById('localVideoFileInput');
     const theaterEmptyState = document.getElementById('theaterEmptyState');
+    const theaterEmptyTitle = document.getElementById('theaterEmptyTitle');
     const theaterVideo = document.getElementById('theaterVideo');
     const theaterYtPlayerHost = document.getElementById('theaterYtPlayerHost');
     const toggleLightsBtn = document.getElementById('toggleLightsBtn');
     const lightsDimBackdrop = document.getElementById('lightsDimBackdrop');
     const syncRoomNowBtn = document.getElementById('syncRoomNowBtn');
     const leaveRoomBtn = document.getElementById('leaveRoomBtn');
+    const reactionBtns = Array.from(document.querySelectorAll('.reaction-btn'));
     const reactionOverlay = document.getElementById('reactionOverlay');
 
     let roomMode = 'create';
@@ -2705,6 +2764,60 @@
     let lobbyStatusClearTimer = null;
     let isLightsOff = false;
 
+    function goToRoomCodePrompt() {
+      if (!theaterCodeInput) return;
+      theaterCodeInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        if (!activeRoomCode && !theaterCodeInput.readOnly) {
+          theaterCodeInput.focus({ preventScroll: true });
+        }
+      }, 360);
+    }
+
+    function setTheaterActiveState(isActive, roomCode = '', screenName = '') {
+      if (theaterBox) {
+        theaterBox.classList.toggle('is-standby', !isActive);
+      }
+      if (theaterRoomPill) {
+        theaterRoomPill.classList.toggle('is-empty', !isActive);
+      }
+      if (activeRoomCodeDisplay) {
+        activeRoomCodeDisplay.textContent = isActive ? roomCode : 'No info';
+      }
+      if (copyRoomCodeBtn) {
+        copyRoomCodeBtn.disabled = !isActive;
+      }
+      if (copyRoomCodeLabel && !isActive) {
+        copyRoomCodeLabel.textContent = 'Copy';
+      }
+      if (roomMembersText) {
+        roomMembersText.classList.toggle('is-empty', !isActive);
+        roomMembersText.textContent = isActive ? `${screenName} is watching` : 'No one is watching';
+      }
+      if (leaveRoomBtn) {
+        leaveRoomBtn.disabled = !isActive;
+      }
+      if (toggleLightsBtn) {
+        toggleLightsBtn.disabled = !isActive;
+      }
+      if (syncRoomNowBtn) {
+        syncRoomNowBtn.disabled = !isActive;
+      }
+      reactionBtns.forEach((btn) => {
+        btn.disabled = !isActive;
+      });
+      if (theaterSourceInput) {
+        theaterSourceInput.placeholder = isActive
+          ? 'Enter YouTube or direct video URL'
+          : 'Create or join a room to enter a video URL';
+      }
+      if (theaterEmptyTitle) {
+        theaterEmptyTitle.textContent = isActive ? 'Private Theater Ready' : 'Private Theater Standby';
+      }
+    }
+
+    setTheaterActiveState(false);
+
     function setLightsOff(off) {
       isLightsOff = Boolean(off);
       document.body.classList.toggle('lights-off', isLightsOff);
@@ -2719,6 +2832,7 @@
 
     if (toggleLightsBtn) {
       toggleLightsBtn.addEventListener('click', () => {
+        if (!activeRoomCode) return;
         setLightsOff(!isLightsOff);
       });
     }
@@ -2734,7 +2848,7 @@
       theaterBox.classList.toggle('is-playing', Boolean(isPlaying));
     }
 
-    function showTitleSplash(titleText, durationMs = 1900) {
+    function showTitleSplash(titleText, durationMs = 5000) {
       if (!theaterTitleSplash || !theaterSplashTitle) return;
       clearTimeout(titleSplashTimer);
       const clean = (titleText || '').trim();
@@ -2777,9 +2891,6 @@
 
     function triggerInputError(inputEl, message, autoDismissMs = 2800) {
       if (!inputEl) return;
-      inputEl.classList.remove('input-error');
-      void inputEl.offsetWidth;
-      inputEl.classList.add('input-error');
       if (!inputEl.readOnly) {
         inputEl.focus();
       }
@@ -2798,7 +2909,7 @@
     }
 
     function warnAlreadyInRoom(targetEl) {
-      const msg = `You're already in room <span class="accent">${activeRoomCode}</span>. Leave the current room first.`;
+      const msg = `Already in <span class="accent">${activeRoomCode}</span>. Leave room first.`;
       if (targetEl) {
         triggerInputError(targetEl, msg, 2800);
       } else {
@@ -2829,12 +2940,10 @@
     });
 
     theaterCodeInput.addEventListener('input', () => {
-      theaterCodeInput.classList.remove('input-error');
       if (roomStatusLine.classList.contains('error')) setRoomLobbyStatus('');
     });
 
     screenNameInput.addEventListener('input', () => {
-      screenNameInput.classList.remove('input-error');
       if (roomStatusLine.classList.contains('error')) setRoomLobbyStatus('');
     });
 
@@ -2842,8 +2951,8 @@
       clearTimeout(lobbyStatusFadeTimer);
       clearTimeout(lobbyStatusClearTimer);
       roomStatusLine.classList.remove('fading');
-      roomStatusLine.innerHTML = htmlOrText;
-      roomStatusLine.classList.toggle('error', isError);
+      roomStatusLine.innerHTML = htmlOrText || '';
+      roomStatusLine.classList.toggle('error', Boolean(htmlOrText && isError));
 
       if (htmlOrText && autoDismissMs > 0) {
         lobbyStatusFadeTimer = setTimeout(() => {
@@ -2875,8 +2984,6 @@
       generateCodeBtn.classList.toggle('hidden', !isCreate);
       theaterCodeInput.classList.toggle('has-dice', isCreate);
       theaterCodeInput.placeholder = isCreate ? 'Create a Room Code' : 'Enter Room Code';
-      theaterCodeInput.classList.remove('input-error');
-      screenNameInput.classList.remove('input-error');
       setRoomLobbyStatus('');
     }
 
@@ -2902,7 +3009,6 @@
         return;
       }
       theaterCodeInput.value = generateRandomRoomCode();
-      theaterCodeInput.classList.remove('input-error');
       theaterCodeInput.focus();
       setRoomLobbyStatus('');
     });
@@ -2912,8 +3018,7 @@
         theaterStageSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
-      theaterCodeInput.focus();
-      theaterCodeInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      goToRoomCodePrompt();
     });
 
     exploreFeaturesBtn.addEventListener('click', () => {});
@@ -2952,6 +3057,10 @@
     }
 
     async function selectMovieFromMenu(movie) {
+      if (!activeRoomCode) {
+        goToRoomCodePrompt();
+        return;
+      }
       if (!movie || !movie.video_url) return;
       const cleanTitle = formatMovieTitle(movie.title);
       updateActiveMovieChip(movie.video_url);
@@ -3002,11 +3111,7 @@
           chip.classList.add('active');
           currentVideoTitle = cleanTitle;
         }
-        chip.innerHTML = `
-          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-          <span></span>
-        `;
-        chip.querySelector('span').textContent = cleanTitle;
+        chip.textContent = cleanTitle;
         chip.addEventListener('click', () => selectMovieFromMenu(movie));
         movieMenuList.appendChild(chip);
       });
@@ -3124,7 +3229,7 @@
       setPlayingGlow(autoplay);
 
       if (showIntroSplash && currentVideoTitle) {
-        showTitleSplash(currentVideoTitle, 1900);
+        showTitleSplash(currentVideoTitle, 5000);
       }
 
       const ytId = parseYouTubeId(url);
@@ -3339,8 +3444,14 @@
 
     function updateRoomMembersUI(channel) {
       if (!roomMembersText) return;
+      if (!activeRoomCode) {
+        roomMembersText.classList.add('is-empty');
+        roomMembersText.textContent = 'No one is watching';
+        return;
+      }
+      roomMembersText.classList.remove('is-empty');
       if (!channel) {
-        roomMembersText.textContent = activeScreenName ? `${activeScreenName} is watching` : '';
+        roomMembersText.textContent = activeScreenName ? `${activeScreenName} is watching` : 'No one is watching';
         return;
       }
       const state = channel.presenceState();
@@ -3403,9 +3514,7 @@
       activeRoomCode = cleanCode;
       activeScreenName = cleanName;
       setLobbyLockedState(true);
-      activeRoomCodeDisplay.textContent = cleanCode;
-      roomMembersText.textContent = `${cleanName} is watching`;
-      theaterStageSection.classList.add('active');
+      setTheaterActiveState(true, cleanCode, cleanName);
       startStreamingBtn.disabled = false;
       loadMovieMenu();
 
@@ -3486,8 +3595,34 @@
       connectWatchRoom(theaterCodeInput.value, screenNameInput.value);
     });
 
+    // Redirect URL input, paste, local file picker, and form submission to room code prompt when no room is active
+    theaterSourceInput.addEventListener('focus', () => {
+      if (!activeRoomCode) {
+        theaterSourceInput.blur();
+        goToRoomCodePrompt();
+      }
+    });
+
+    theaterSourceInput.addEventListener('paste', (e) => {
+      if (!activeRoomCode) {
+        e.preventDefault();
+        goToRoomCodePrompt();
+      }
+    });
+
+    theaterSourceInput.addEventListener('input', () => {
+      if (!activeRoomCode) {
+        theaterSourceInput.value = '';
+        goToRoomCodePrompt();
+      }
+    });
+
     theaterSourceForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!activeRoomCode) {
+        goToRoomCodePrompt();
+        return;
+      }
       const url = theaterSourceInput.value.trim();
       if (!url) {
         theaterSourceInput.focus();
@@ -3504,7 +3639,21 @@
       persistRoomState({ url, state: 'pause', currentTime: 0 });
     });
 
+    if (localVideoLabel) {
+      localVideoLabel.addEventListener('click', (e) => {
+        if (!activeRoomCode) {
+          e.preventDefault();
+          goToRoomCodePrompt();
+        }
+      });
+    }
+
     localVideoFileInput.addEventListener('change', async (e) => {
+      if (!activeRoomCode) {
+        e.target.value = '';
+        goToRoomCodePrompt();
+        return;
+      }
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const objectUrl = URL.createObjectURL(file);
@@ -3545,8 +3694,9 @@
       persistRoomState({ state, currentTime: t });
     });
 
-    document.querySelectorAll('.reaction-btn').forEach((btn) => {
+    reactionBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (!activeRoomCode) return;
         const emoji = btn.getAttribute('data-emoji');
         if (!emoji) return;
         spawnFloatingReaction(emoji);
@@ -3555,6 +3705,7 @@
     });
 
     syncRoomNowBtn.addEventListener('click', () => {
+      if (!activeRoomCode) return;
       const snap = getCurrentPlaybackSnapshot();
       if (snap && snap.url) {
         broadcastRoomEvent('sync_snapshot', snap);
@@ -3565,6 +3716,7 @@
     });
 
     leaveRoomBtn.addEventListener('click', async () => {
+      if (!activeRoomCode) return;
       const closingCode = activeRoomCode;
       setLightsOff(false);
       if (watchChannel && supabaseClient) {
@@ -3579,9 +3731,12 @@
       destroyYtPlayer();
       activePlayerType = 'none';
       activeRoomCode = '';
+      activeScreenName = '';
       setLobbyLockedState(false);
+      setTheaterActiveState(false);
       currentVideoUrl = '';
       currentVideoTitle = '';
+      theaterSourceInput.value = '';
       updateActiveMovieChip('');
       hideTitleSplashImmediate();
       setPlayingGlow(false);
@@ -3590,7 +3745,6 @@
       theaterVideo.load();
       theaterVideo.style.display = 'none';
       theaterEmptyState.style.display = 'block';
-      theaterStageSection.classList.remove('active');
       setRoomLobbyStatus('Left theater room.', false, 2400);
     });
 
