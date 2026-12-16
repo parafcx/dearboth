@@ -1437,6 +1437,552 @@
       z-index: 20;
     }
 
+    /* ================= DOODLE TOGETHER (PRO STUDIO + RECENT CAROUSEL) ================= */
+    .doodle-section {
+      margin-top: 72px;
+      scroll-margin-top: 90px;
+    }
+
+    .doodle-hero-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      gap: 64px;
+      margin-bottom: 64px;
+    }
+
+    .doodle-left {
+      text-align: left;
+    }
+
+    .doodle-title {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.18;
+      color: #f4f4f5;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .doodle-title .accent {
+      color: #f47c7c;
+    }
+
+    .doodle-subtitle {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.68;
+      color: #a1a1aa;
+      max-width: 470px;
+    }
+
+    .recent-doodles-card {
+      width: 100%;
+      max-width: 468px;
+      justify-self: end;
+      background-color: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 6px;
+      padding: 26px 28px 24px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .recent-doodles-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f4f4f5;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+
+    .recent-doodles-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #09090b;
+      border: 1px solid #222227;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .recent-doodle-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    .recent-doodle-img.visible {
+      display: block;
+    }
+
+    .recent-doodle-empty {
+      font-size: 11.5px;
+      color: #71717a;
+    }
+
+    .recent-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: #d4d4d8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+      z-index: 5;
+    }
+
+    .recent-nav-btn:hover:not(:disabled) {
+      color: #f47c7c;
+    }
+
+    .recent-nav-btn.prev {
+      left: 8px;
+    }
+
+    .recent-nav-btn.prev:hover:not(:disabled) {
+      transform: translateY(-50%) translateX(-2px);
+    }
+
+    .recent-nav-btn.next {
+      right: 8px;
+    }
+
+    .recent-nav-btn.next:hover:not(:disabled) {
+      transform: translateY(-50%) translateX(2px);
+    }
+
+    .recent-nav-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .recent-dots {
+      position: absolute;
+      bottom: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 5;
+    }
+
+    .recent-dot {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      border: none;
+      background-color: #52525b;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .recent-dot.active {
+      background-color: #f4f4f5;
+      transform: scale(1.25);
+    }
+
+    .recent-corner-btn {
+      position: absolute;
+      bottom: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: none;
+      background-color: transparent;
+      color: #d4d4d8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease;
+      z-index: 5;
+    }
+
+    .recent-corner-btn.delete {
+      left: 10px;
+    }
+
+    .recent-corner-btn.download {
+      right: 10px;
+    }
+
+    .recent-corner-btn:hover:not(:disabled) {
+      color: #f47c7c;
+      background-color: rgba(244, 124, 124, 0.14);
+    }
+
+    .recent-corner-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ================= PRO MODULAR SKETCH STUDIO ================= */
+    .sketch-box {
+      width: 100%;
+      background-color: #18181b;
+      border: 1px solid #2b2b30;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.35s ease;
+    }
+
+    .sketch-box.is-drawing {
+      border-color: rgba(244, 124, 124, 0.42);
+    }
+
+    .sketch-toolbar-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tool-group-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid #2c2c32;
+      border-radius: 12px;
+      background-color: #1f1f23;
+      flex-shrink: 0;
+    }
+
+    .tool-group-box.colors-box {
+      flex: 1;
+      min-width: 340px;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sketch-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sketch-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background-color: var(--swatch-color, #f47c7c);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sketch-swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .sketch-swatch.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(244, 124, 124, 0.4);
+      transform: scale(1.1);
+    }
+
+    .color-tools-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tool-sub-divider {
+      width: 1px;
+      height: 20px;
+      background-color: #323238;
+      margin-right: 2px;
+    }
+
+    .color-wheel-wrap {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #323238;
+      background: conic-gradient(
+        from 0deg,
+        #ef4444,
+        #f97316,
+        #eab308,
+        #22c55e,
+        #06b6d4,
+        #3b82f6,
+        #a855f7,
+        #ec4899,
+        #ef4444
+      );
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .color-wheel-wrap::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #18181b;
+      border: 1.5px solid #ffffff;
+      pointer-events: none;
+    }
+
+    .color-wheel-wrap:hover,
+    .color-wheel-wrap.active {
+      border-color: #f47c7c;
+      box-shadow: 0 0 0 2px rgba(244, 124, 124, 0.22);
+    }
+
+    .color-wheel-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+    }
+
+    .tool-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #323238;
+      background-color: #18181b;
+      color: #d4d4d8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tool-icon-btn:hover:not(:disabled) {
+      border-color: rgba(244, 124, 124, 0.65);
+      color: #ffffff;
+    }
+
+    .tool-icon-btn.active {
+      border-color: #f47c7c;
+      background-color: rgba(244, 124, 124, 0.16);
+      color: #f47c7c;
+    }
+
+    .tool-icon-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sketch-size-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #323238;
+      background-color: #18181b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sketch-size-btn:hover {
+      border-color: rgba(244, 124, 124, 0.6);
+    }
+
+    .sketch-size-btn.active {
+      border-color: #f47c7c;
+      background-color: rgba(244, 124, 124, 0.14);
+    }
+
+    .sketch-size-dot {
+      border-radius: 50%;
+      background-color: #e4e4e7;
+      display: block;
+    }
+
+    .sketch-size-btn.active .sketch-size-dot {
+      background-color: #f47c7c;
+    }
+
+    .sketch-action-btn {
+      height: 28px;
+      padding: 0 11px;
+      font-size: 11.5px;
+      gap: 6px;
+    }
+
+    .sketch-action-btn svg,
+    .sketch-save-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sketch-save-btn {
+      height: 28px;
+      padding: 0 13px;
+      font-size: 11.5px;
+      gap: 6px;
+      border-radius: 5px;
+      box-shadow: none;
+    }
+
+    .sketch-board-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #09090b;
+      border: 1px solid #222227;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .sketch-board-wrap.is-erasing {
+      cursor: none;
+    }
+
+    .sketch-board-wrap.is-picking {
+      cursor: copy;
+    }
+
+    #sharedSketchCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .local-eraser-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      pointer-events: none;
+      transform: translate3d(-120px, -120px, 0);
+      z-index: 11;
+    }
+
+    .local-eraser-cursor.visible {
+      display: inline-flex;
+    }
+
+    .local-eraser-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background-color: rgba(24, 24, 27, 0.94);
+      border: 1px solid #f47c7c;
+      color: #f4f4f5;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .local-eraser-badge svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: #f47c7c;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .partner-brush-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      transition: opacity 0.22s ease;
+      z-index: 10;
+    }
+
+    .partner-brush-cursor.visible {
+      opacity: 1;
+    }
+
+    .partner-brush-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #f47c7c;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+
+    .partner-brush-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(24, 24, 27, 0.92);
+      border: 1px solid #3f3f46;
+      color: #f4f4f5;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
     /* ================= FLOATING ACTION DOCKS ================= */
     .scroll-top-btn {
       position: fixed;
@@ -1842,16 +2388,19 @@
 
     /* ================= RESPONSIVE (TABLET & PHONE) ================= */
     @media (max-width: 960px) {
-      .fz-hero-grid {
+      .fz-hero-grid,
+      .doodle-hero-grid {
         grid-template-columns: 1fr;
         gap: 38px;
       }
 
-      .fz-left {
+      .fz-left,
+      .doodle-left {
         text-align: center;
       }
 
-      .fz-subtitle {
+      .fz-subtitle,
+      .doodle-subtitle {
         margin-left: auto;
         margin-right: auto;
       }
@@ -1867,6 +2416,11 @@
 
       .room-card {
         max-width: 396px;
+        justify-self: center;
+      }
+
+      .recent-doodles-card {
+        max-width: 440px;
         justify-self: center;
       }
     }
@@ -1924,12 +2478,17 @@
         padding: 36px 16px 96px;
       }
 
-      .fz-title {
+      .fz-title,
+      .doodle-title {
         font-size: 32px;
       }
 
-      .fz-subtitle {
+      .fz-subtitle,
+      .doodle-subtitle {
         font-size: 14px;
+      }
+
+      .fz-subtitle {
         margin-bottom: 24px;
       }
 
@@ -1953,6 +2512,11 @@
       .room-card {
         max-width: 372px;
         padding: 24px 20px 18px;
+      }
+
+      .recent-doodles-card {
+        max-width: 392px;
+        padding: 24px 20px 20px;
       }
 
       /* Prevent iOS Safari / Mobile Chrome auto-zoom on input focus */
@@ -2084,6 +2648,35 @@
         font-size: 12px;
       }
 
+      /* Mobile Doodle Section */
+      .doodle-section {
+        margin-top: 44px;
+      }
+
+      .doodle-hero-grid {
+        margin-bottom: 38px;
+      }
+
+      .sketch-box {
+        padding: 14px;
+        border-radius: 14px;
+      }
+
+      .tool-group-box {
+        height: auto;
+        min-height: 42px;
+        padding: 8px 10px;
+      }
+
+      .tool-group-box.colors-box {
+        min-width: 100%;
+      }
+
+      .sketch-board-wrap {
+        aspect-ratio: 4 / 3;
+        border-radius: 10px;
+      }
+
       /* Mobile Bu Bubble & Floating Docks */
       .bu-popup {
         right: 12px;
@@ -2150,7 +2743,8 @@
         padding: 0;
       }
 
-      .fz-title {
+      .fz-title,
+      .doodle-title {
         font-size: 28px;
       }
 
@@ -2442,6 +3036,176 @@
         </div>
       </div>
     </section>
+
+    <!-- Doodle Together Section (Mirrors Watch Party Lobby + Theater) -->
+    <section id="doodleSection" class="doodle-section" aria-label="Doodle Together">
+      <div class="doodle-hero-grid">
+        <!-- Left Column -->
+        <div class="doodle-left">
+          <h2 class="doodle-title">
+            Let's <span class="accent">Doodle</span> Together
+          </h2>
+          <p class="doodle-subtitle">
+            Here, we can draw together, get creative, and have fun.
+            Just pick a colour and doodle whatever comes to mind.
+            We can even download our artwork when we're done.
+          </p>
+        </div>
+
+        <!-- Right Column: Recent Doodles Carousel Card -->
+        <div class="recent-doodles-card">
+          <h3 class="recent-doodles-title">Recent Doodles</h3>
+          <div class="recent-doodles-stage">
+            <button type="button" id="recentPrevBtn" class="recent-nav-btn prev" aria-label="Previous doodle" title="Previous" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <img id="recentDoodleImg" class="recent-doodle-img" alt="Saved shared doodle" />
+            <span id="recentDoodleEmpty" class="recent-doodle-empty">No saved doodles yet</span>
+
+            <button type="button" id="recentNextBtn" class="recent-nav-btn next" aria-label="Next doodle" title="Next" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+
+            <button type="button" id="recentDeleteBtn" class="recent-corner-btn delete" aria-label="Delete this doodle" title="Delete" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+              </svg>
+            </button>
+
+            <div id="recentDots" class="recent-dots" aria-label="Doodle pages"></div>
+
+            <button type="button" id="recentDownloadBtn" class="recent-corner-btn download" aria-label="Download this doodle" title="Download PNG" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pro Modular Live Drawing Studio -->
+      <div id="sketchBox" class="sketch-box">
+        <div class="sketch-toolbar-grid" aria-label="Drawing tools">
+          <!-- Box 1: Colors, Color Wheel, Color Picker & Eraser -->
+          <div class="tool-group-box colors-box">
+            <div class="sketch-swatches" role="radiogroup" aria-label="Brush color">
+              <button type="button" class="sketch-swatch active" data-color="#f47c7c" style="--swatch-color: #f47c7c;" aria-label="Coral" title="Coral"></button>
+              <button type="button" class="sketch-swatch" data-color="#f4f4f5" style="--swatch-color: #f4f4f5;" aria-label="White" title="White"></button>
+              <button type="button" class="sketch-swatch" data-color="#141417" style="--swatch-color: #141417;" aria-label="Black" title="Black"></button>
+              <button type="button" class="sketch-swatch" data-color="#ef4444" style="--swatch-color: #ef4444;" aria-label="Red" title="Red"></button>
+              <button type="button" class="sketch-swatch" data-color="#f97316" style="--swatch-color: #f97316;" aria-label="Orange" title="Orange"></button>
+              <button type="button" class="sketch-swatch" data-color="#eab308" style="--swatch-color: #eab308;" aria-label="Yellow" title="Yellow"></button>
+              <button type="button" class="sketch-swatch" data-color="#22c55e" style="--swatch-color: #22c55e;" aria-label="Green" title="Green"></button>
+              <button type="button" class="sketch-swatch" data-color="#3b82f6" style="--swatch-color: #3b82f6;" aria-label="Blue" title="Blue"></button>
+            </div>
+
+            <div class="color-tools-cluster">
+              <span class="tool-sub-divider" aria-hidden="true"></span>
+
+              <label id="sketchColorWheelWrap" class="color-wheel-wrap" title="Color Wheel" aria-label="Color Wheel">
+                <input type="color" id="sketchColorWheel" class="color-wheel-input" value="#f47c7c" />
+              </label>
+
+              <button type="button" id="sketchEyedropperBtn" class="tool-icon-btn" title="Color Picker" aria-label="Color Picker">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m2 22 1-1h3l9-9" />
+                  <path d="M3 21v-3l9-9" />
+                  <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+                </svg>
+              </button>
+
+              <button type="button" id="sketchEraserBtn" class="tool-icon-btn" title="Eraser" aria-label="Eraser">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+                  <path d="M22 21H7" />
+                  <path d="m5 11 9 9" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Box 2: Brush Size -->
+          <div class="tool-group-box" role="radiogroup" aria-label="Brush size">
+            <button type="button" class="sketch-size-btn" data-size="2.5" aria-label="Fine brush" title="Fine">
+              <span class="sketch-size-dot" style="width: 4px; height: 4px;"></span>
+            </button>
+            <button type="button" class="sketch-size-btn active" data-size="5" aria-label="Medium brush" title="Medium">
+              <span class="sketch-size-dot" style="width: 7px; height: 7px;"></span>
+            </button>
+            <button type="button" class="sketch-size-btn" data-size="11" aria-label="Bold brush" title="Bold">
+              <span class="sketch-size-dot" style="width: 10px; height: 10px;"></span>
+            </button>
+          </div>
+
+          <!-- Box 3: Undo, Redo & Clear -->
+          <div class="tool-group-box" aria-label="History controls">
+            <button type="button" id="sketchUndoBtn" class="tool-icon-btn" title="Undo" aria-label="Undo" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 7v6h6" />
+                <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+              </svg>
+            </button>
+            <button type="button" id="sketchRedoBtn" class="tool-icon-btn" title="Redo" aria-label="Redo" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 7v6h-6" />
+                <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13" />
+              </svg>
+            </button>
+            <button type="button" id="sketchClearBtn" class="btn-secondary-outline sketch-action-btn">
+              Clear
+            </button>
+          </div>
+
+          <!-- Box 4: Download & Save -->
+          <div class="tool-group-box" aria-label="Export and save">
+            <button type="button" id="sketchDownloadBtn" class="btn-secondary-outline sketch-action-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download</span>
+            </button>
+            <button type="button" id="sketchSaveRecentBtn" class="btn-primary-coral sketch-save-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+              <span id="sketchSaveRecentLabel">Save</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sketchBoardWrap" class="sketch-board-wrap">
+          <canvas id="sharedSketchCanvas"></canvas>
+          <div id="localEraserCursor" class="local-eraser-cursor" aria-hidden="true">
+            <span class="local-eraser-badge">
+              <svg viewBox="0 0 24 24">
+                <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+                <path d="M22 21H7" />
+              </svg>
+              <span>Eraser</span>
+            </span>
+          </div>
+          <div id="partnerBrushCursor" class="partner-brush-cursor" aria-hidden="true">
+            <span id="partnerBrushDot" class="partner-brush-dot"></span>
+            <span id="partnerBrushTag" class="partner-brush-tag">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Bu Bubble Popup -->
@@ -2562,6 +3326,7 @@
     const BU_TABLE = 'bu_bubble_messages';
     const ROOMS_TABLE = 'watch_party_rooms';
     const MOVIES_TABLE = 'movies';
+    const DOODLES_TABLE = 'shared_doodles';
 
     const supabaseClient =
       window.supabase && typeof window.supabase.createClient === 'function'
@@ -3747,6 +4512,695 @@
       theaterEmptyState.style.display = 'block';
       setRoomLobbyStatus('Left theater room.', false, 2400);
     });
+
+    // ================= DOODLE TOGETHER + RECENT DOODLES CAROUSEL =================
+    const sketchBox = document.getElementById('sketchBox');
+    const sketchSwatches = Array.from(document.querySelectorAll('.sketch-swatch'));
+    const sketchColorWheelWrap = document.getElementById('sketchColorWheelWrap');
+    const sketchColorWheel = document.getElementById('sketchColorWheel');
+    const sketchEyedropperBtn = document.getElementById('sketchEyedropperBtn');
+    const sketchEraserBtn = document.getElementById('sketchEraserBtn');
+    const sketchSizeBtns = Array.from(document.querySelectorAll('.sketch-size-btn'));
+    const sketchUndoBtn = document.getElementById('sketchUndoBtn');
+    const sketchRedoBtn = document.getElementById('sketchRedoBtn');
+    const sketchClearBtn = document.getElementById('sketchClearBtn');
+    const sketchDownloadBtn = document.getElementById('sketchDownloadBtn');
+    const sketchSaveRecentBtn = document.getElementById('sketchSaveRecentBtn');
+    const sketchSaveRecentLabel = document.getElementById('sketchSaveRecentLabel');
+    const sketchBoardWrap = document.getElementById('sketchBoardWrap');
+    const sketchCanvas = document.getElementById('sharedSketchCanvas');
+    const sketchCtx = sketchCanvas ? sketchCanvas.getContext('2d') : null;
+    const localEraserCursor = document.getElementById('localEraserCursor');
+    const partnerBrushCursor = document.getElementById('partnerBrushCursor');
+    const partnerBrushDot = document.getElementById('partnerBrushDot');
+    const partnerBrushTag = document.getElementById('partnerBrushTag');
+
+    const recentPrevBtn = document.getElementById('recentPrevBtn');
+    const recentNextBtn = document.getElementById('recentNextBtn');
+    const recentDeleteBtn = document.getElementById('recentDeleteBtn');
+    const recentDoodleImg = document.getElementById('recentDoodleImg');
+    const recentDoodleEmpty = document.getElementById('recentDoodleEmpty');
+    const recentDots = document.getElementById('recentDots');
+    const recentDownloadBtn = document.getElementById('recentDownloadBtn');
+
+    const MAX_RECENT_DOODLES = 5;
+    const LOCAL_DOODLES_KEY = 'dearBothRecentDoodles_v1';
+    let recentDoodles = [];
+    let recentActiveIndex = 0;
+
+    function loadLocalDoodles() {
+      try {
+        const raw = localStorage.getItem(LOCAL_DOODLES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.slice(0, MAX_RECENT_DOODLES) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalDoodles(list) {
+      try {
+        localStorage.setItem(LOCAL_DOODLES_KEY, JSON.stringify(list.slice(0, MAX_RECENT_DOODLES)));
+      } catch (_) {}
+    }
+
+    function renderRecentCarousel() {
+      if (!recentDoodleImg || !recentDoodleEmpty || !recentDots) return;
+      recentDoodles = recentDoodles.slice(0, MAX_RECENT_DOODLES);
+
+      if (recentDoodles.length === 0) {
+        recentDoodleImg.classList.remove('visible');
+        recentDoodleImg.removeAttribute('src');
+        recentDoodleEmpty.style.display = 'block';
+        recentDots.innerHTML = '';
+        if (recentPrevBtn) recentPrevBtn.disabled = true;
+        if (recentNextBtn) recentNextBtn.disabled = true;
+        if (recentDeleteBtn) recentDeleteBtn.disabled = true;
+        if (recentDownloadBtn) recentDownloadBtn.disabled = true;
+        return;
+      }
+
+      if (recentActiveIndex >= recentDoodles.length) recentActiveIndex = 0;
+      if (recentActiveIndex < 0) recentActiveIndex = recentDoodles.length - 1;
+
+      const item = recentDoodles[recentActiveIndex];
+      recentDoodleEmpty.style.display = 'none';
+      recentDoodleImg.src = item.image_data;
+      recentDoodleImg.classList.add('visible');
+
+      const hasMultiple = recentDoodles.length > 1;
+      if (recentPrevBtn) recentPrevBtn.disabled = !hasMultiple;
+      if (recentNextBtn) recentNextBtn.disabled = !hasMultiple;
+      if (recentDeleteBtn) recentDeleteBtn.disabled = false;
+      if (recentDownloadBtn) recentDownloadBtn.disabled = false;
+
+      recentDots.innerHTML = '';
+      recentDoodles.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `recent-dot ${idx === recentActiveIndex ? 'active' : ''}`;
+        dot.setAttribute('aria-label', `Doodle page ${idx + 1}`);
+        dot.addEventListener('click', () => {
+          recentActiveIndex = idx;
+          renderRecentCarousel();
+        });
+        recentDots.appendChild(dot);
+      });
+    }
+
+    async function loadRecentDoodles() {
+      recentDoodles = loadLocalDoodles();
+      renderRecentCarousel();
+
+      if (!supabaseClient) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from(DOODLES_TABLE)
+          .select('id, author, image_data, created_at')
+          .order('created_at', { ascending: false })
+          .limit(MAX_RECENT_DOODLES);
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          recentDoodles = data.slice(0, MAX_RECENT_DOODLES);
+          recentActiveIndex = 0;
+          saveLocalDoodles(recentDoodles);
+          renderRecentCarousel();
+        }
+      } catch (_) {}
+    }
+
+    loadRecentDoodles();
+
+    if (recentPrevBtn) {
+      recentPrevBtn.addEventListener('click', () => {
+        if (recentDoodles.length <= 1) return;
+        recentActiveIndex = (recentActiveIndex - 1 + recentDoodles.length) % recentDoodles.length;
+        renderRecentCarousel();
+      });
+    }
+
+    if (recentNextBtn) {
+      recentNextBtn.addEventListener('click', () => {
+        if (recentDoodles.length <= 1) return;
+        recentActiveIndex = (recentActiveIndex + 1) % recentDoodles.length;
+        renderRecentCarousel();
+      });
+    }
+
+    if (recentDeleteBtn) {
+      recentDeleteBtn.addEventListener('click', async () => {
+        if (recentDoodles.length === 0) return;
+        const removed = recentDoodles.splice(recentActiveIndex, 1)[0];
+        if (recentActiveIndex >= recentDoodles.length) {
+          recentActiveIndex = Math.max(0, recentDoodles.length - 1);
+        }
+        saveLocalDoodles(recentDoodles);
+        renderRecentCarousel();
+        broadcastSketchEvent('delete_recent_doodle', { id: removed?.id ?? null });
+
+        if (supabaseClient && removed && removed.id != null) {
+          try {
+            await supabaseClient.from(DOODLES_TABLE).delete().eq('id', removed.id);
+          } catch (_) {}
+        }
+      });
+    }
+
+    if (recentDownloadBtn) {
+      recentDownloadBtn.addEventListener('click', () => {
+        const current = recentDoodles[recentActiveIndex];
+        if (!current || !current.image_data) return;
+        const link = document.createElement('a');
+        link.download = `dearboth-doodle-${recentActiveIndex + 1}.png`;
+        link.href = current.image_data;
+        link.click();
+      });
+    }
+
+    let selectedBrushColor = '#f47c7c';
+    let activeToolMode = 'brush'; // 'brush' | 'eraser' | 'eyedropper'
+    let brushSize = 5;
+    let isDrawingLocal = false;
+    let lastNormPoint = null;
+    let currentStrokePoints = [];
+    const strokeHistory = [];
+    const redoStack = [];
+    let sketchChannel = null;
+    let partnerCursorHideTimer = null;
+    let lastCursorBroadcastAt = 0;
+
+    function getEffectiveStrokeColor() {
+      return activeToolMode === 'eraser' ? '#09090b' : selectedBrushColor;
+    }
+
+    function updateLocalEraserCursor(clientX, clientY, visible) {
+      if (!localEraserCursor || !sketchBoardWrap) return;
+      if (!visible || activeToolMode !== 'eraser') {
+        localEraserCursor.classList.remove('visible');
+        return;
+      }
+      const rect = sketchBoardWrap.getBoundingClientRect();
+      const px = Math.min(rect.width - 12, Math.max(12, clientX - rect.left));
+      const py = Math.min(rect.height - 12, Math.max(12, clientY - rect.top));
+      localEraserCursor.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+      localEraserCursor.classList.add('visible');
+    }
+
+    function setActiveToolMode(mode) {
+      activeToolMode = mode;
+      if (sketchEraserBtn) {
+        sketchEraserBtn.classList.toggle('active', mode === 'eraser');
+      }
+      if (sketchEyedropperBtn) {
+        sketchEyedropperBtn.classList.toggle('active', mode === 'eyedropper');
+      }
+      if (sketchBoardWrap) {
+        sketchBoardWrap.classList.toggle('is-erasing', mode === 'eraser');
+        sketchBoardWrap.classList.toggle('is-picking', mode === 'eyedropper');
+      }
+      if (mode !== 'eraser' && localEraserCursor) {
+        localEraserCursor.classList.remove('visible');
+      }
+    }
+
+    function applyChosenColor(hexColor, source = 'swatch') {
+      selectedBrushColor = hexColor;
+      if (sketchColorWheel) sketchColorWheel.value = hexColor;
+      sketchSwatches.forEach((s) => {
+        s.classList.toggle('active', s.getAttribute('data-color')?.toLowerCase() === hexColor.toLowerCase());
+      });
+      if (sketchColorWheelWrap) {
+        const matchedPreset = sketchSwatches.some(
+          (s) => s.getAttribute('data-color')?.toLowerCase() === hexColor.toLowerCase()
+        );
+        sketchColorWheelWrap.classList.toggle('active', source === 'wheel' || !matchedPreset);
+      }
+      setActiveToolMode('brush');
+    }
+
+    function updateHistoryButtonsState() {
+      if (sketchUndoBtn) {
+        sketchUndoBtn.disabled = strokeHistory.length === 0;
+      }
+      if (sketchRedoBtn) {
+        sketchRedoBtn.disabled = redoStack.length === 0;
+      }
+    }
+
+    function paintSegmentOnCanvas(p0, p1, color, normSize) {
+      if (!sketchCanvas || !sketchCtx || !p0 || !p1) return;
+      const w = sketchCanvas.width;
+      const h = sketchCanvas.height;
+      const dpr = window.devicePixelRatio || 1;
+      const lineWidth = Math.max(1.5 * dpr, (normSize || 5) * dpr);
+
+      sketchCtx.save();
+      sketchCtx.lineCap = 'round';
+      sketchCtx.lineJoin = 'round';
+      sketchCtx.strokeStyle = color || '#f47c7c';
+      sketchCtx.lineWidth = lineWidth;
+      sketchCtx.beginPath();
+      sketchCtx.moveTo(p0.x * w, p0.y * h);
+      sketchCtx.lineTo(p1.x * w, p1.y * h);
+      sketchCtx.stroke();
+      sketchCtx.restore();
+    }
+
+    function replayAllStrokes() {
+      if (!sketchCanvas || !sketchCtx) return;
+      sketchCtx.clearRect(0, 0, sketchCanvas.width, sketchCanvas.height);
+      for (const stroke of strokeHistory) {
+        const pts = stroke.points || [];
+        if (pts.length === 1) {
+          paintSegmentOnCanvas(pts[0], pts[0], stroke.color, stroke.size);
+        } else {
+          for (let i = 1; i < pts.length; i++) {
+            paintSegmentOnCanvas(pts[i - 1], pts[i], stroke.color, stroke.size);
+          }
+        }
+      }
+    }
+
+    function resizeSketchCanvas() {
+      if (!sketchCanvas || !sketchBoardWrap) return;
+      const rect = sketchBoardWrap.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = window.devicePixelRatio || 1;
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
+      if (sketchCanvas.width === targetW && sketchCanvas.height === targetH) return;
+      sketchCanvas.width = targetW;
+      sketchCanvas.height = targetH;
+      replayAllStrokes();
+    }
+
+    if (sketchBoardWrap && window.ResizeObserver) {
+      new ResizeObserver(() => resizeSketchCanvas()).observe(sketchBoardWrap);
+    }
+    window.addEventListener('resize', resizeSketchCanvas);
+    resizeSketchCanvas();
+
+    function getNormalizedPointerPos(e) {
+      const rect = sketchBoardWrap.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      const y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+      return { x: Number(x.toFixed(4)), y: Number(y.toFixed(4)) };
+    }
+
+    function sampleCanvasColorAt(normPos) {
+      if (!sketchCanvas || !sketchCtx || !normPos) return '#09090b';
+      const px = Math.min(sketchCanvas.width - 1, Math.max(0, Math.round(normPos.x * sketchCanvas.width)));
+      const py = Math.min(sketchCanvas.height - 1, Math.max(0, Math.round(normPos.y * sketchCanvas.height)));
+      const data = sketchCtx.getImageData(px, py, 1, 1).data;
+      if (!data || data[3] === 0) return '#09090b';
+      const toHex = (n) => n.toString(16).padStart(2, '0');
+      return `#${toHex(data[0])}${toHex(data[1])}${toHex(data[2])}`;
+    }
+
+    function setPartnerCursorPosition(senderName, isActive, normPos, color) {
+      clearTimeout(partnerCursorHideTimer);
+      if (!partnerBrushCursor) return;
+
+      if (isActive && normPos && sketchBoardWrap) {
+        const rect = sketchBoardWrap.getBoundingClientRect();
+        const px = normPos.x * rect.width;
+        const py = normPos.y * rect.height;
+        partnerBrushCursor.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        partnerBrushCursor.classList.add('visible');
+        if (partnerBrushDot) {
+          partnerBrushDot.style.backgroundColor = color === '#09090b' ? '#71717a' : (color || '#f47c7c');
+        }
+        if (partnerBrushTag) {
+          partnerBrushTag.textContent = senderName;
+        }
+        partnerCursorHideTimer = setTimeout(() => {
+          partnerBrushCursor.classList.remove('visible');
+        }, 1600);
+      } else {
+        partnerBrushCursor.classList.remove('visible');
+      }
+    }
+
+    function broadcastSketchEvent(eventName, payload) {
+      if (!sketchChannel) return;
+      sketchChannel.send({
+        type: 'broadcast',
+        event: eventName,
+        payload: {
+          ...payload,
+          sender: activeUserName
+        }
+      });
+    }
+
+    function exportSketchDataUrl(mime = 'image/png', quality = 0.92) {
+      if (!sketchCanvas) return '';
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = sketchCanvas.width;
+      exportCanvas.height = sketchCanvas.height;
+      const exportCtx = exportCanvas.getContext('2d');
+      exportCtx.fillStyle = '#09090b';
+      exportCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+      exportCtx.drawImage(sketchCanvas, 0, 0);
+      return exportCanvas.toDataURL(mime, quality);
+    }
+
+    if (sketchBoardWrap && sketchCanvas) {
+      sketchBoardWrap.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        resizeSketchCanvas();
+        const pos = getNormalizedPointerPos(e);
+
+        if (activeToolMode === 'eyedropper') {
+          const sampled = sampleCanvasColorAt(pos);
+          applyChosenColor(sampled, 'picker');
+          return;
+        }
+
+        if (activeToolMode === 'eraser') {
+          updateLocalEraserCursor(e.clientX, e.clientY, true);
+        }
+
+        isDrawingLocal = true;
+        if (sketchBox) sketchBox.classList.add('is-drawing');
+        try {
+          sketchBoardWrap.setPointerCapture(e.pointerId);
+        } catch (_) {}
+
+        const strokeColor = getEffectiveStrokeColor();
+        lastNormPoint = pos;
+        currentStrokePoints = [pos];
+        paintSegmentOnCanvas(pos, pos, strokeColor, brushSize);
+        broadcastSketchEvent('draw_segment', {
+          p0: pos,
+          p1: pos,
+          color: strokeColor,
+          size: brushSize
+        });
+      });
+
+      sketchBoardWrap.addEventListener('pointermove', (e) => {
+        if (activeToolMode === 'eraser') {
+          updateLocalEraserCursor(e.clientX, e.clientY, true);
+        }
+        const pos = getNormalizedPointerPos(e);
+        if (!isDrawingLocal) {
+          const now = Date.now();
+          if (now - lastCursorBroadcastAt > 75) {
+            lastCursorBroadcastAt = now;
+            broadcastSketchEvent('cursor_move', { pos, color: getEffectiveStrokeColor() });
+          }
+          return;
+        }
+
+        if (lastNormPoint) {
+          const strokeColor = getEffectiveStrokeColor();
+          paintSegmentOnCanvas(lastNormPoint, pos, strokeColor, brushSize);
+          currentStrokePoints.push(pos);
+          broadcastSketchEvent('draw_segment', {
+            p0: lastNormPoint,
+            p1: pos,
+            color: strokeColor,
+            size: brushSize
+          });
+          lastNormPoint = pos;
+        }
+      });
+
+      sketchBoardWrap.addEventListener('pointerleave', () => {
+        updateLocalEraserCursor(0, 0, false);
+      });
+
+      const finishLocalStroke = (e) => {
+        if (!isDrawingLocal) return;
+        isDrawingLocal = false;
+        if (sketchBox) sketchBox.classList.remove('is-drawing');
+        try {
+          if (e && e.pointerId !== undefined) sketchBoardWrap.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+
+        if (currentStrokePoints.length > 0) {
+          const completedStroke = {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            color: getEffectiveStrokeColor(),
+            size: brushSize,
+            points: currentStrokePoints
+          };
+          strokeHistory.push(completedStroke);
+          redoStack.length = 0;
+          if (strokeHistory.length > 150) strokeHistory.shift();
+          updateHistoryButtonsState();
+          broadcastSketchEvent('commit_stroke', { stroke: completedStroke });
+        }
+        currentStrokePoints = [];
+        lastNormPoint = null;
+      };
+
+      sketchBoardWrap.addEventListener('pointerup', finishLocalStroke);
+      sketchBoardWrap.addEventListener('pointercancel', finishLocalStroke);
+    }
+
+    sketchSwatches.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const color = btn.getAttribute('data-color') || '#f47c7c';
+        applyChosenColor(color, 'swatch');
+      });
+    });
+
+    if (sketchColorWheel) {
+      sketchColorWheel.addEventListener('input', (e) => {
+        applyChosenColor(e.target.value, 'wheel');
+      });
+      sketchColorWheel.addEventListener('click', () => {
+        applyChosenColor(sketchColorWheel.value, 'wheel');
+      });
+    }
+
+    if (sketchEyedropperBtn) {
+      sketchEyedropperBtn.addEventListener('click', async () => {
+        if (typeof window.EyeDropper === 'function') {
+          try {
+            const dropper = new window.EyeDropper();
+            const result = await dropper.open();
+            if (result && result.sRGBHex) {
+              applyChosenColor(result.sRGBHex, 'picker');
+            }
+            return;
+          } catch (_) {
+            setActiveToolMode('brush');
+            return;
+          }
+        }
+        setActiveToolMode(activeToolMode === 'eyedropper' ? 'brush' : 'eyedropper');
+      });
+    }
+
+    if (sketchEraserBtn) {
+      sketchEraserBtn.addEventListener('click', () => {
+        if (activeToolMode === 'eraser') {
+          applyChosenColor(selectedBrushColor, 'swatch');
+        } else {
+          sketchSwatches.forEach((s) => s.classList.remove('active'));
+          if (sketchColorWheelWrap) sketchColorWheelWrap.classList.remove('active');
+          setActiveToolMode('eraser');
+        }
+      });
+    }
+
+    sketchSizeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sketchSizeBtns.forEach((s) => s.classList.remove('active'));
+        btn.classList.add('active');
+        brushSize = Number(btn.getAttribute('data-size') || 5);
+      });
+    });
+
+    if (sketchUndoBtn) {
+      sketchUndoBtn.addEventListener('click', () => {
+        if (strokeHistory.length === 0) return;
+        const removed = strokeHistory.pop();
+        if (removed) redoStack.push(removed);
+        updateHistoryButtonsState();
+        replayAllStrokes();
+        broadcastSketchEvent('undo_stroke', { strokeId: removed?.id || '' });
+      });
+    }
+
+    if (sketchRedoBtn) {
+      sketchRedoBtn.addEventListener('click', () => {
+        if (redoStack.length === 0) return;
+        const restored = redoStack.pop();
+        if (!restored) return;
+        strokeHistory.push(restored);
+        updateHistoryButtonsState();
+        replayAllStrokes();
+        broadcastSketchEvent('redo_stroke', { stroke: restored });
+      });
+    }
+
+    if (sketchClearBtn) {
+      sketchClearBtn.addEventListener('click', () => {
+        strokeHistory.length = 0;
+        redoStack.length = 0;
+        updateHistoryButtonsState();
+        replayAllStrokes();
+        broadcastSketchEvent('clear_board', {});
+      });
+    }
+
+    if (sketchDownloadBtn) {
+      sketchDownloadBtn.addEventListener('click', () => {
+        const dataUrl = exportSketchDataUrl('image/png');
+        if (!dataUrl) return;
+        const link = document.createElement('a');
+        link.download = `dearboth-doodle-${Date.now()}.png`;
+        link.href = dataUrl;
+        link.click();
+      });
+    }
+
+    if (sketchSaveRecentBtn) {
+      sketchSaveRecentBtn.addEventListener('click', async () => {
+        if (strokeHistory.length === 0) return;
+        const dataUrl = exportSketchDataUrl('image/webp', 0.86) || exportSketchDataUrl('image/png');
+        if (!dataUrl) return;
+
+        const newEntry = {
+          id: Date.now(),
+          author: activeUserName,
+          image_data: dataUrl,
+          created_at: new Date().toISOString()
+        };
+
+        const evicted = recentDoodles.length >= MAX_RECENT_DOODLES
+          ? recentDoodles.slice(MAX_RECENT_DOODLES - 1)
+          : [];
+        recentDoodles = [newEntry, ...recentDoodles].slice(0, MAX_RECENT_DOODLES);
+        recentActiveIndex = 0;
+        saveLocalDoodles(recentDoodles);
+        renderRecentCarousel();
+        broadcastSketchEvent('new_recent_doodle', { entry: newEntry });
+
+        if (sketchSaveRecentLabel) {
+          sketchSaveRecentLabel.textContent = 'Saved';
+          setTimeout(() => {
+            sketchSaveRecentLabel.textContent = 'Save';
+          }, 1600);
+        }
+
+        if (supabaseClient) {
+          try {
+            await supabaseClient.from(DOODLES_TABLE).insert({
+              author: activeUserName,
+              image_data: dataUrl
+            });
+            for (const oldItem of evicted) {
+              if (oldItem && oldItem.id != null) {
+                await supabaseClient.from(DOODLES_TABLE).delete().eq('id', oldItem.id);
+              }
+            }
+          } catch (_) {}
+        }
+      });
+    }
+
+    function initSketchRealtime() {
+      if (!supabaseClient) return;
+      sketchChannel = supabaseClient
+        .channel('dearboth-sketch-pad')
+        .on('broadcast', { event: 'draw_segment' }, ({ payload }) => {
+          if (!payload || payload.sender === activeUserName) return;
+          resizeSketchCanvas();
+          paintSegmentOnCanvas(payload.p0, payload.p1, payload.color, payload.size);
+          setPartnerCursorPosition(payload.sender || otherUserName, true, payload.p1, payload.color);
+        })
+        .on('broadcast', { event: 'cursor_move' }, ({ payload }) => {
+          if (!payload || payload.sender === activeUserName) return;
+          setPartnerCursorPosition(payload.sender || otherUserName, true, payload.pos, payload.color);
+        })
+        .on('broadcast', { event: 'commit_stroke' }, ({ payload }) => {
+          if (!payload || payload.sender === activeUserName || !payload.stroke) return;
+          if (!strokeHistory.some((s) => s.id === payload.stroke.id)) {
+            strokeHistory.push(payload.stroke);
+            redoStack.length = 0;
+            if (strokeHistory.length > 150) strokeHistory.shift();
+            updateHistoryButtonsState();
+          }
+        })
+        .on('broadcast', { event: 'undo_stroke' }, ({ payload }) => {
+          if (!payload || payload.sender === activeUserName) return;
+          let popped = null;
+          if (payload.strokeId) {
+            const idx = strokeHistory.findIndex((s) => s.id === payload.strokeId);
+            if (idx !== -1) popped = strokeHistory.splice(idx, 1)[0];
+            else popped = strokeHistory.pop();
+          } else {
+            popped = strokeHistory.pop();
+          }
+          if (popped) redoStack.push(popped);
+          updateHistoryButtonsState();
+          replayAllStrokes();
+        })
+        .on('broadcast', { event: 'redo_stroke' }, ({ payload }) => {
+          if (!payload || payload.sender === activeUserName || !payload.stroke) return;
+          const idx = redoStack.findIndex((s) => s.id === payload.stroke.id);
+          if (idx !== -1) redoStack.splice(idx, 1);
+          if (!strokeHistory.some((s) => s.id === payload.stroke.id)) {
+            strokeHistory.push(payload.stroke);
+          }
+          updateHistoryButtonsState();
+          replayAllStrokes();
+        })
+        .on('broadcast', { event: 'clear_board' }, ({ payload }) => {
+          if (!payload || payload.sender === activeUserName) return;
+          strokeHistory.length = 0;
+          redoStack.length = 0;
+          updateHistoryButtonsState();
+          replayAllStrokes();
+        })
+        .on('broadcast', { event: 'new_recent_doodle' }, ({ payload }) => {
+          if (!payload || payload.sender === activeUserName || !payload.entry) return;
+          recentDoodles = [payload.entry, ...recentDoodles].slice(0, MAX_RECENT_DOODLES);
+          recentActiveIndex = 0;
+          saveLocalDoodles(recentDoodles);
+          renderRecentCarousel();
+        })
+        .on('broadcast', { event: 'delete_recent_doodle' }, ({ payload }) => {
+          if (!payload || payload.sender === activeUserName) return;
+          if (payload.id != null) {
+            recentDoodles = recentDoodles.filter((d) => d.id !== payload.id);
+          } else {
+            recentDoodles.splice(recentActiveIndex, 1);
+          }
+          if (recentActiveIndex >= recentDoodles.length) {
+            recentActiveIndex = Math.max(0, recentDoodles.length - 1);
+          }
+          saveLocalDoodles(recentDoodles);
+          renderRecentCarousel();
+        })
+        .on('broadcast', { event: 'request_canvas' }, ({ payload }) => {
+          if (!payload || payload.sender === activeUserName) return;
+          if (strokeHistory.length > 0) {
+            broadcastSketchEvent('sync_strokes', { strokes: strokeHistory });
+          }
+        })
+        .on('broadcast', { event: 'sync_strokes' }, ({ payload }) => {
+          if (!payload || payload.sender === activeUserName || !Array.isArray(payload.strokes)) return;
+          if (strokeHistory.length === 0 && payload.strokes.length > 0) {
+            strokeHistory.push(...payload.strokes);
+            updateHistoryButtonsState();
+            resizeSketchCanvas();
+            replayAllStrokes();
+          }
+        })
+        .subscribe((status) => {
+          if (status === 'SUBSCRIBED') {
+            broadcastSketchEvent('request_canvas', {});
+          }
+        });
+    }
+
+    initSketchRealtime();
 
     // ================= BU BUBBLE POPUP =================
     const buBubbleBtn = document.getElementById('buBubbleBtn');
