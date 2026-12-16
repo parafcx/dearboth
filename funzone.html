@@ -1476,6 +1476,14 @@
       line-height: 1.68;
       color: #a1a1aa;
       max-width: 470px;
+      margin-bottom: 26px;
+    }
+
+    .doodle-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .recent-doodles-card {
@@ -1825,11 +1833,17 @@
       border-radius: 18px;
       padding: 22px;
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      scroll-margin-top: 90px;
       transition: border-color 0.35s ease;
     }
 
     .sketch-box.is-drawing {
       border-color: rgba(244, 124, 124, 0.42);
+    }
+
+    .sketch-box.is-standby .sketch-toolbar-grid {
+      opacity: 0.55;
+      pointer-events: none;
     }
 
     .sketch-toolbar-grid {
@@ -1839,14 +1853,15 @@
       gap: 10px;
       margin-bottom: 16px;
       flex-wrap: wrap;
+      transition: opacity 0.25s ease;
     }
 
     .tool-group-box {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       height: 44px;
-      padding: 0 12px;
+      padding: 0 11px;
       border: 1px solid #2c2c32;
       border-radius: 12px;
       background-color: #1f1f23;
@@ -1855,9 +1870,9 @@
 
     .tool-group-box.colors-box {
       flex: 1;
-      min-width: 340px;
+      min-width: 310px;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .sketch-swatches {
@@ -2062,6 +2077,10 @@
       -webkit-user-select: none;
     }
 
+    .sketch-box.is-standby .sketch-board-wrap {
+      cursor: default;
+    }
+
     .sketch-board-wrap.is-erasing {
       cursor: none;
     }
@@ -2140,26 +2159,43 @@
       opacity: 1;
     }
 
-    .partner-brush-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: #f47c7c;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    .partner-cursor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 7px;
+      border-radius: 999px;
+      background-color: rgba(24, 24, 27, 0.95);
+      border: 1.5px solid var(--cursor-accent, #f47c7c);
+      color: #f4f4f5;
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52);
+    }
+
+    .partner-cursor-icon {
+      width: 15px;
+      height: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cursor-accent, #f47c7c);
       flex-shrink: 0;
     }
 
+    .partner-cursor-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .partner-brush-tag {
-      padding: 2px 8px;
-      border-radius: 999px;
-      background-color: rgba(24, 24, 27, 0.92);
-      border: 1px solid #3f3f46;
-      color: #f4f4f5;
-      font-size: 10px;
-      font-weight: 600;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      line-height: 1;
     }
 
     /* ================= FLOATING ACTION DOCKS ================= */
@@ -2584,7 +2620,8 @@
         margin-right: auto;
       }
 
-      .fz-cta-row {
+      .fz-cta-row,
+      .doodle-cta-row {
         justify-content: center;
       }
 
@@ -2927,12 +2964,14 @@
         font-size: 28px;
       }
 
-      .fz-cta-row {
+      .fz-cta-row,
+      .doodle-cta-row {
         flex-direction: column;
         width: 100%;
       }
 
-      .fz-cta-row button {
+      .fz-cta-row button,
+      .doodle-cta-row button {
         width: 100%;
       }
 
@@ -3229,6 +3268,15 @@
             Just pick a colour and doodle whatever comes to mind.
             We can even download our artwork when we're done.
           </p>
+          <div class="doodle-cta-row">
+            <button type="button" id="startDoodlingBtn" class="btn-primary-coral">
+              <span id="startDoodlingBtnLabel">Start Doodling</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="13 6 19 12 13 18" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <!-- Right Column: Recent Doodles Carousel Card -->
@@ -3290,7 +3338,7 @@
       </div>
 
       <!-- Pro Modular Live Drawing Studio -->
-      <div id="sketchBox" class="sketch-box">
+      <div id="sketchBox" class="sketch-box is-standby">
         <div class="sketch-toolbar-grid" aria-label="Drawing tools">
           <!-- Box 1: Colors, Color Wheel, Color Picker, Bucket Fill & Eraser -->
           <div class="tool-group-box colors-box">
@@ -3339,7 +3387,38 @@
             </div>
           </div>
 
-          <!-- Box 2: Brush Size -->
+          <!-- Box 2: Brush Textures (Pen, Pencil, Marker, Paintbrush) -->
+          <div class="tool-group-box" role="radiogroup" aria-label="Brush style">
+            <button type="button" class="tool-icon-btn sketch-texture-btn active" data-texture="pen" title="Pen (Smooth Ink)" aria-label="Pen">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                <path d="M2 2l7.586 7.586" />
+                <circle cx="11" cy="11" r="2" />
+              </svg>
+            </button>
+            <button type="button" class="tool-icon-btn sketch-texture-btn" data-texture="pencil" title="Pencil (Graphite Grain)" aria-label="Pencil">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                <path d="m15 5 4 4" />
+              </svg>
+            </button>
+            <button type="button" class="tool-icon-btn sketch-texture-btn" data-texture="marker" title="Marker (Translucent Tip)" aria-label="Marker">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 11-6 6v3h9l3-3" />
+                <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+              </svg>
+            </button>
+            <button type="button" class="tool-icon-btn sketch-texture-btn" data-texture="paintbrush" title="Paintbrush (Soft Bristle)" aria-label="Paintbrush">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m14.622 17.897-10.68-2.913" />
+                <path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z" />
+                <path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Box 3: Brush Size -->
           <div class="tool-group-box" role="radiogroup" aria-label="Brush size">
             <button type="button" class="sketch-size-btn" data-size="2.5" aria-label="Fine brush" title="Fine">
               <span class="sketch-size-dot" style="width: 4px; height: 4px;"></span>
@@ -3352,7 +3431,7 @@
             </button>
           </div>
 
-          <!-- Box 3: Undo, Redo & Clear -->
+          <!-- Box 4: Undo, Redo & Clear -->
           <div class="tool-group-box" aria-label="History controls">
             <button type="button" id="sketchUndoBtn" class="tool-icon-btn" title="Undo" aria-label="Undo" disabled>
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -3371,7 +3450,7 @@
             </button>
           </div>
 
-          <!-- Box 4: Download & Save -->
+          <!-- Box 5: Download & Save -->
           <div class="tool-group-box" aria-label="Export and save">
             <button type="button" id="sketchDownloadBtn" class="btn-secondary-outline sketch-action-btn">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -3404,8 +3483,10 @@
             </span>
           </div>
           <div id="partnerBrushCursor" class="partner-brush-cursor" aria-hidden="true">
-            <span id="partnerBrushDot" class="partner-brush-dot"></span>
-            <span id="partnerBrushTag" class="partner-brush-tag">—</span>
+            <span id="partnerCursorBadge" class="partner-cursor-badge">
+              <span id="partnerCursorIcon" class="partner-cursor-icon"></span>
+              <span id="partnerBrushTag" class="partner-brush-tag">—</span>
+            </span>
           </div>
         </div>
       </div>
@@ -4752,6 +4833,7 @@
     });
 
     // ================= DOODLE TOGETHER + RECENT DOODLES CAROUSEL =================
+    const startDoodlingBtn = document.getElementById('startDoodlingBtn');
     const sketchBox = document.getElementById('sketchBox');
     const sketchSwatches = Array.from(document.querySelectorAll('.sketch-swatch'));
     const sketchColorWheelWrap = document.getElementById('sketchColorWheelWrap');
@@ -4759,6 +4841,7 @@
     const sketchEyedropperBtn = document.getElementById('sketchEyedropperBtn');
     const sketchBucketBtn = document.getElementById('sketchBucketBtn');
     const sketchEraserBtn = document.getElementById('sketchEraserBtn');
+    const sketchTextureBtns = Array.from(document.querySelectorAll('.sketch-texture-btn'));
     const sketchSizeBtns = Array.from(document.querySelectorAll('.sketch-size-btn'));
     const sketchUndoBtn = document.getElementById('sketchUndoBtn');
     const sketchRedoBtn = document.getElementById('sketchRedoBtn');
@@ -4771,7 +4854,8 @@
     const sketchCtx = sketchCanvas ? sketchCanvas.getContext('2d') : null;
     const localEraserCursor = document.getElementById('localEraserCursor');
     const partnerBrushCursor = document.getElementById('partnerBrushCursor');
-    const partnerBrushDot = document.getElementById('partnerBrushDot');
+    const partnerCursorBadge = document.getElementById('partnerCursorBadge');
+    const partnerCursorIcon = document.getElementById('partnerCursorIcon');
     const partnerBrushTag = document.getElementById('partnerBrushTag');
 
     const recentExpandBtn = document.getElementById('recentExpandBtn');
@@ -4790,6 +4874,25 @@
     const lightboxLoadCanvasBtn = document.getElementById('lightboxLoadCanvasBtn');
     const lightboxDownloadBtn = document.getElementById('lightboxDownloadBtn');
     const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+
+    let isDoodleSessionActive = false;
+
+    function enableDoodleSession(scrollToBoard = true) {
+      isDoodleSessionActive = true;
+      if (sketchBox) {
+        sketchBox.classList.remove('is-standby');
+      }
+      resizeSketchCanvas();
+      if (scrollToBoard && sketchBox) {
+        sketchBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    if (startDoodlingBtn) {
+      startDoodlingBtn.addEventListener('click', () => {
+        enableDoodleSession(true);
+      });
+    }
 
     const MAX_RECENT_DOODLES = 5;
     const LOCAL_DOODLES_KEY = 'dearBothRecentDoodles_v1';
@@ -4943,6 +5046,8 @@
       const current = recentDoodles[recentActiveIndex];
       if (!current || !current.image_data) return;
 
+      enableDoodleSession(false);
+
       const bgAction = {
         id: `bg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         type: 'image',
@@ -5031,24 +5136,46 @@
     }
 
     let selectedBrushColor = '#f47c7c';
+    let selectedBrushTexture = 'pen'; // 'pen' | 'pencil' | 'marker' | 'paintbrush'
     let activeToolMode = 'brush'; // 'brush' | 'eraser' | 'eyedropper' | 'bucket'
     let brushSize = 5;
     let isDrawingLocal = false;
-    let lastNormPoint = null;
     let currentStrokePoints = [];
     const strokeHistory = [];
     const redoStack = [];
+    const remoteLiveStrokes = new Map();
     let sketchChannel = null;
     let partnerCursorHideTimer = null;
     let lastCursorBroadcastAt = 0;
+
+    const CURSOR_TOOL_SVGS = {
+      pen: '<svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>',
+      pencil: '<svg viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>',
+      marker: '<svg viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>',
+      paintbrush: '<svg viewBox="0 0 24 24"><path d="m14.622 17.897-10.68-2.913"/><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"/><path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"/></svg>',
+      eraser: '<svg viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>',
+      bucket: '<svg viewBox="0 0 24 24"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg>',
+      eyedropper: '<svg viewBox="0 0 24 24"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>'
+    };
+
+    function getActiveCursorToolKey() {
+      if (activeToolMode === 'eraser') return 'eraser';
+      if (activeToolMode === 'bucket') return 'bucket';
+      if (activeToolMode === 'eyedropper') return 'eyedropper';
+      return selectedBrushTexture || 'pen';
+    }
 
     function getEffectiveStrokeColor() {
       return activeToolMode === 'eraser' ? '#09090b' : selectedBrushColor;
     }
 
+    function getEffectiveStrokeTexture() {
+      return activeToolMode === 'eraser' ? 'eraser' : selectedBrushTexture;
+    }
+
     function updateLocalEraserCursor(clientX, clientY, visible) {
       if (!localEraserCursor || !sketchBoardWrap) return;
-      if (!visible || activeToolMode !== 'eraser') {
+      if (!visible || activeToolMode !== 'eraser' || !isDoodleSessionActive) {
         localEraserCursor.classList.remove('visible');
         return;
       }
@@ -5079,6 +5206,24 @@
         localEraserCursor.classList.remove('visible');
       }
     }
+
+    function setSelectedBrushTexture(texture) {
+      selectedBrushTexture = texture;
+      sketchTextureBtns.forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-texture') === texture);
+      });
+      if (activeToolMode === 'eraser') {
+        applyChosenColor(selectedBrushColor, 'swatch');
+      }
+      setActiveToolMode('brush');
+    }
+
+    sketchTextureBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tex = btn.getAttribute('data-texture') || 'pen';
+        setSelectedBrushTexture(tex);
+      });
+    });
 
     function applyChosenColor(hexColor, source = 'swatch') {
       selectedBrushColor = hexColor;
@@ -5129,7 +5274,6 @@
       const startY = Math.min(h - 1, Math.max(0, Math.round(normPos.y * h)));
       const fillRgb = parseHexToRgb(hexColor);
 
-      // Composite onto solid #09090b first so transparent background pixels match #09090b cleanly
       const workCanvas = document.createElement('canvas');
       workCanvas.width = w;
       workCanvas.height = h;
@@ -5233,22 +5377,133 @@
       });
     }
 
-    function paintSegmentOnCanvas(p0, p1, color, normSize) {
-      if (!sketchCanvas || !sketchCtx || !p0 || !p1) return;
+    function seededGrain(seed) {
+      const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    function traceSmoothPath(ctx, pixelPts) {
+      if (!pixelPts || pixelPts.length === 0) return;
+      ctx.beginPath();
+      if (pixelPts.length === 1) {
+        ctx.moveTo(pixelPts[0].x, pixelPts[0].y);
+        ctx.lineTo(pixelPts[0].x + 0.01, pixelPts[0].y + 0.01);
+        return;
+      }
+      ctx.moveTo(pixelPts[0].x, pixelPts[0].y);
+      for (let i = 1; i < pixelPts.length - 1; i++) {
+        const midX = (pixelPts[i].x + pixelPts[i + 1].x) * 0.5;
+        const midY = (pixelPts[i].y + pixelPts[i + 1].y) * 0.5;
+        ctx.quadraticCurveTo(pixelPts[i].x, pixelPts[i].y, midX, midY);
+      }
+      const last = pixelPts[pixelPts.length - 1];
+      ctx.lineTo(last.x, last.y);
+    }
+
+    function renderStrokeOnCanvas(points, color, normSize, texture = 'pen') {
+      if (!sketchCanvas || !sketchCtx || !points || points.length === 0) return;
       const w = sketchCanvas.width;
       const h = sketchCanvas.height;
       const dpr = window.devicePixelRatio || 1;
-      const lineWidth = Math.max(1.5 * dpr, (normSize || 5) * dpr);
+      const baseWidth = Math.max(1.5 * dpr, (normSize || 5) * dpr);
+      const strokeColor = color || '#f47c7c';
+      const tex = color === '#09090b' ? 'eraser' : (texture || 'pen');
+      const pixelPts = points.map((pt) => ({ x: pt.x * w, y: pt.y * h }));
 
       sketchCtx.save();
-      sketchCtx.lineCap = 'round';
-      sketchCtx.lineJoin = 'round';
-      sketchCtx.strokeStyle = color || '#f47c7c';
-      sketchCtx.lineWidth = lineWidth;
-      sketchCtx.beginPath();
-      sketchCtx.moveTo(p0.x * w, p0.y * h);
-      sketchCtx.lineTo(p1.x * w, p1.y * h);
-      sketchCtx.stroke();
+
+      if (tex === 'pencil') {
+        // Consistent distance-spaced graphite particles along full path (no stop/turn seams)
+        const step = Math.max(1.6 * dpr, baseWidth * 0.28);
+        const spread = baseWidth * 0.44;
+        const grainRadius = Math.max(0.8 * dpr, baseWidth * 0.14);
+        let sampleIdx = 0;
+
+        sketchCtx.fillStyle = strokeColor;
+
+        const stampPencilAt = (cx, cy, idx) => {
+          for (let g = 0; g < 3; g++) {
+            const seed = idx * 19 + g * 43;
+            const angle = seededGrain(seed) * Math.PI * 2;
+            const dist = seededGrain(seed + 11) * spread;
+            sketchCtx.globalAlpha = 0.24 + seededGrain(seed + 23) * 0.42;
+            sketchCtx.beginPath();
+            sketchCtx.arc(
+              cx + Math.cos(angle) * dist,
+              cy + Math.sin(angle) * dist,
+              grainRadius,
+              0,
+              Math.PI * 2
+            );
+            sketchCtx.fill();
+          }
+        };
+
+        if (pixelPts.length === 1) {
+          stampPencilAt(pixelPts[0].x, pixelPts[0].y, 0);
+        } else {
+          let carry = 0;
+          stampPencilAt(pixelPts[0].x, pixelPts[0].y, sampleIdx++);
+          for (let i = 1; i < pixelPts.length; i++) {
+            const ax = pixelPts[i - 1].x;
+            const ay = pixelPts[i - 1].y;
+            const bx = pixelPts[i].x;
+            const by = pixelPts[i].y;
+            const segLen = Math.hypot(bx - ax, by - ay);
+            if (segLen < 0.001) continue;
+            let distAlong = step - carry;
+            while (distAlong <= segLen) {
+              const t = distAlong / segLen;
+              stampPencilAt(ax + (bx - ax) * t, ay + (by - ay) * t, sampleIdx++);
+              distAlong += step;
+            }
+            carry = segLen - (distAlong - step);
+          }
+        }
+      } else if (tex === 'marker') {
+        // Drawn as one unified path so overlapping turns never create patchy double-dark seams
+        sketchCtx.lineCap = 'round';
+        sketchCtx.lineJoin = 'round';
+        sketchCtx.strokeStyle = strokeColor;
+        sketchCtx.globalAlpha = 0.45;
+        sketchCtx.lineWidth = baseWidth * 1.9;
+        traceSmoothPath(sketchCtx, pixelPts);
+        sketchCtx.stroke();
+      } else if (tex === 'paintbrush') {
+        // Unified soft layered bristle stroke across the whole stroke path
+        sketchCtx.lineCap = 'round';
+        sketchCtx.lineJoin = 'round';
+        sketchCtx.strokeStyle = strokeColor;
+
+        sketchCtx.globalAlpha = 0.16;
+        sketchCtx.lineWidth = baseWidth * 1.95;
+        traceSmoothPath(sketchCtx, pixelPts);
+        sketchCtx.stroke();
+
+        sketchCtx.globalAlpha = 0.36;
+        sketchCtx.lineWidth = baseWidth * 1.3;
+        traceSmoothPath(sketchCtx, pixelPts);
+        sketchCtx.stroke();
+
+        const bristleOffset = baseWidth * 0.32;
+        const offsetPtsA = pixelPts.map((pt) => ({ x: pt.x - bristleOffset, y: pt.y + bristleOffset }));
+        const offsetPtsB = pixelPts.map((pt) => ({ x: pt.x + bristleOffset, y: pt.y - bristleOffset }));
+        sketchCtx.globalAlpha = 0.28;
+        sketchCtx.lineWidth = Math.max(1 * dpr, baseWidth * 0.34);
+        traceSmoothPath(sketchCtx, offsetPtsA);
+        sketchCtx.stroke();
+        traceSmoothPath(sketchCtx, offsetPtsB);
+        sketchCtx.stroke();
+      } else {
+        // Pen or Eraser: clean continuous path
+        sketchCtx.lineCap = 'round';
+        sketchCtx.lineJoin = 'round';
+        sketchCtx.strokeStyle = strokeColor;
+        sketchCtx.lineWidth = tex === 'eraser' ? baseWidth * 1.4 : baseWidth;
+        traceSmoothPath(sketchCtx, pixelPts);
+        sketchCtx.stroke();
+      }
+
       sketchCtx.restore();
     }
 
@@ -5268,14 +5523,18 @@
           applyBucketFillOnCanvas(action.pos, action.color);
           continue;
         }
-        const pts = action.points || [];
-        if (pts.length === 1) {
-          paintSegmentOnCanvas(pts[0], pts[0], action.color, action.size);
-        } else {
-          for (let i = 1; i < pts.length; i++) {
-            paintSegmentOnCanvas(pts[i - 1], pts[i], action.color, action.size);
-          }
-        }
+        renderStrokeOnCanvas(action.points || [], action.color, action.size, action.texture || 'pen');
+      }
+      for (const liveStroke of remoteLiveStrokes.values()) {
+        renderStrokeOnCanvas(liveStroke.points || [], liveStroke.color, liveStroke.size, liveStroke.texture || 'pen');
+      }
+      if (isDrawingLocal && currentStrokePoints.length > 0) {
+        renderStrokeOnCanvas(
+          currentStrokePoints,
+          getEffectiveStrokeColor(),
+          brushSize,
+          getEffectiveStrokeTexture()
+        );
       }
     }
 
@@ -5315,7 +5574,7 @@
       return `#${toHex(data[0])}${toHex(data[1])}${toHex(data[2])}`;
     }
 
-    function setPartnerCursorPosition(senderName, isActive, normPos, color) {
+    function setPartnerCursorPosition(senderName, isActive, normPos, color, toolKey = 'pen') {
       clearTimeout(partnerCursorHideTimer);
       if (!partnerBrushCursor) return;
 
@@ -5325,8 +5584,15 @@
         const py = normPos.y * rect.height;
         partnerBrushCursor.style.transform = `translate3d(${px}px, ${py}px, 0)`;
         partnerBrushCursor.classList.add('visible');
-        if (partnerBrushDot) {
-          partnerBrushDot.style.backgroundColor = color === '#09090b' ? '#71717a' : (color || '#f47c7c');
+
+        const resolvedTool = color === '#09090b' ? 'eraser' : (toolKey || 'pen');
+        const accentColor = resolvedTool === 'eraser' ? '#a1a1aa' : (color || '#f47c7c');
+
+        if (partnerCursorBadge) {
+          partnerCursorBadge.style.setProperty('--cursor-accent', accentColor);
+        }
+        if (partnerCursorIcon) {
+          partnerCursorIcon.innerHTML = CURSOR_TOOL_SVGS[resolvedTool] || CURSOR_TOOL_SVGS.pen;
         }
         if (partnerBrushTag) {
           partnerBrushTag.textContent = senderName;
@@ -5365,6 +5631,7 @@
 
     if (sketchBoardWrap && sketchCanvas) {
       sketchBoardWrap.addEventListener('pointerdown', (e) => {
+        if (!isDoodleSessionActive) return;
         if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
         resizeSketchCanvas();
         const pos = getNormalizedPointerPos(e);
@@ -5389,7 +5656,7 @@
           redoStack.length = 0;
           if (strokeHistory.length > 150) strokeHistory.shift();
           updateHistoryButtonsState();
-          broadcastSketchEvent('bucket_fill', { action: fillAction });
+          broadcastSketchEvent('bucket_fill', { action: fillAction, tool: 'bucket' });
           return;
         }
 
@@ -5404,18 +5671,21 @@
         } catch (_) {}
 
         const strokeColor = getEffectiveStrokeColor();
-        lastNormPoint = pos;
+        const strokeTexture = getEffectiveStrokeTexture();
         currentStrokePoints = [pos];
-        paintSegmentOnCanvas(pos, pos, strokeColor, brushSize);
+        replayAllStrokes();
         broadcastSketchEvent('draw_segment', {
           p0: pos,
           p1: pos,
           color: strokeColor,
-          size: brushSize
+          size: brushSize,
+          texture: strokeTexture,
+          tool: getActiveCursorToolKey()
         });
       });
 
       sketchBoardWrap.addEventListener('pointermove', (e) => {
+        if (!isDoodleSessionActive) return;
         if (activeToolMode === 'eraser') {
           updateLocalEraserCursor(e.clientX, e.clientY, true);
         }
@@ -5424,22 +5694,29 @@
           const now = Date.now();
           if (now - lastCursorBroadcastAt > 75) {
             lastCursorBroadcastAt = now;
-            broadcastSketchEvent('cursor_move', { pos, color: getEffectiveStrokeColor() });
+            broadcastSketchEvent('cursor_move', {
+              pos,
+              color: getEffectiveStrokeColor(),
+              tool: getActiveCursorToolKey()
+            });
           }
           return;
         }
 
-        if (lastNormPoint) {
+        const prevPt = currentStrokePoints[currentStrokePoints.length - 1];
+        if (!prevPt || prevPt.x !== pos.x || prevPt.y !== pos.y) {
           const strokeColor = getEffectiveStrokeColor();
-          paintSegmentOnCanvas(lastNormPoint, pos, strokeColor, brushSize);
+          const strokeTexture = getEffectiveStrokeTexture();
           currentStrokePoints.push(pos);
+          replayAllStrokes();
           broadcastSketchEvent('draw_segment', {
-            p0: lastNormPoint,
+            p0: prevPt || pos,
             p1: pos,
             color: strokeColor,
-            size: brushSize
+            size: brushSize,
+            texture: strokeTexture,
+            tool: getActiveCursorToolKey()
           });
-          lastNormPoint = pos;
         }
       });
 
@@ -5447,7 +5724,7 @@
         updateLocalEraserCursor(0, 0, false);
       });
 
-      const finishLocalStroke = (e) => {
+      const finishLocalStroke = async (e) => {
         if (!isDrawingLocal) return;
         isDrawingLocal = false;
         if (sketchBox) sketchBox.classList.remove('is-drawing');
@@ -5461,17 +5738,20 @@
             type: 'stroke',
             sender: activeUserName,
             color: getEffectiveStrokeColor(),
+            texture: getEffectiveStrokeTexture(),
             size: brushSize,
-            points: currentStrokePoints
+            points: currentStrokePoints.slice()
           };
+          currentStrokePoints = [];
           strokeHistory.push(completedStroke);
           redoStack.length = 0;
           if (strokeHistory.length > 150) strokeHistory.shift();
           updateHistoryButtonsState();
+          await replayAllStrokes();
           broadcastSketchEvent('commit_stroke', { stroke: completedStroke });
+        } else {
+          currentStrokePoints = [];
         }
-        currentStrokePoints = [];
-        lastNormPoint = null;
       };
 
       sketchBoardWrap.addEventListener('pointerup', finishLocalStroke);
@@ -5576,6 +5856,7 @@
       sketchClearBtn.addEventListener('click', async () => {
         strokeHistory.length = 0;
         redoStack.length = 0;
+        remoteLiveStrokes.clear();
         updateHistoryButtonsState();
         await replayAllStrokes();
         broadcastSketchEvent('clear_board', {});
@@ -5659,37 +5940,80 @@
         .on('broadcast', { event: 'draw_segment' }, ({ payload }) => {
           if (!payload || payload.sender === activeUserName) return;
           resizeSketchCanvas();
-          paintSegmentOnCanvas(payload.p0, payload.p1, payload.color, payload.size);
-          setPartnerCursorPosition(payload.sender || otherUserName, true, payload.p1, payload.color);
+          const senderKey = (payload.sender || otherUserName).toLowerCase();
+          let live = remoteLiveStrokes.get(senderKey);
+          if (
+            !live ||
+            live.color !== payload.color ||
+            live.size !== payload.size ||
+            live.texture !== (payload.texture || 'pen')
+          ) {
+            live = {
+              color: payload.color,
+              size: payload.size,
+              texture: payload.texture || 'pen',
+              points: payload.p0 ? [payload.p0] : []
+            };
+            remoteLiveStrokes.set(senderKey, live);
+          }
+          if (payload.p1) {
+            const last = live.points[live.points.length - 1];
+            if (!last || last.x !== payload.p1.x || last.y !== payload.p1.y) {
+              live.points.push(payload.p1);
+            }
+          }
+          replayAllStrokes();
+          setPartnerCursorPosition(
+            payload.sender || otherUserName,
+            true,
+            payload.p1 || payload.p0,
+            payload.color,
+            payload.tool || payload.texture || 'pen'
+          );
         })
         .on('broadcast', { event: 'cursor_move' }, ({ payload }) => {
           if (!payload || payload.sender === activeUserName) return;
-          setPartnerCursorPosition(payload.sender || otherUserName, true, payload.pos, payload.color);
+          setPartnerCursorPosition(
+            payload.sender || otherUserName,
+            true,
+            payload.pos,
+            payload.color,
+            payload.tool || 'pen'
+          );
         })
         .on('broadcast', { event: 'bucket_fill' }, ({ payload }) => {
           if (!payload || payload.sender === activeUserName || !payload.action) return;
           resizeSketchCanvas();
-          applyBucketFillOnCanvas(payload.action.pos, payload.action.color);
           if (!strokeHistory.some((s) => s.id === payload.action.id)) {
             const actionWithSender = { ...payload.action, sender: payload.action.sender || payload.sender };
             strokeHistory.push(actionWithSender);
             redoStack.length = 0;
             if (strokeHistory.length > 150) strokeHistory.shift();
             updateHistoryButtonsState();
+            replayAllStrokes();
           }
-          setPartnerCursorPosition(payload.sender || otherUserName, true, payload.action.pos, payload.action.color);
+          setPartnerCursorPosition(
+            payload.sender || otherUserName,
+            true,
+            payload.action.pos,
+            payload.action.color,
+            'bucket'
+          );
         })
         .on('broadcast', { event: 'load_image_board' }, async ({ payload }) => {
           if (!payload || payload.sender === activeUserName || !payload.action) return;
           strokeHistory.length = 0;
           redoStack.length = 0;
+          remoteLiveStrokes.clear();
           strokeHistory.push(payload.action);
           updateHistoryButtonsState();
           resizeSketchCanvas();
           await replayAllStrokes();
         })
-        .on('broadcast', { event: 'commit_stroke' }, ({ payload }) => {
+        .on('broadcast', { event: 'commit_stroke' }, async ({ payload }) => {
           if (!payload || payload.sender === activeUserName || !payload.stroke) return;
+          const senderKey = (payload.stroke.sender || payload.sender || otherUserName).toLowerCase();
+          remoteLiveStrokes.delete(senderKey);
           if (!strokeHistory.some((s) => s.id === payload.stroke.id)) {
             const strokeWithSender = { ...payload.stroke, sender: payload.stroke.sender || payload.sender };
             strokeHistory.push(strokeWithSender);
@@ -5697,6 +6021,7 @@
             if (strokeHistory.length > 150) strokeHistory.shift();
             updateHistoryButtonsState();
           }
+          await replayAllStrokes();
         })
         .on('broadcast', { event: 'undo_stroke' }, async ({ payload }) => {
           if (!payload || payload.sender === activeUserName) return;
@@ -5727,6 +6052,7 @@
           if (!payload || payload.sender === activeUserName) return;
           strokeHistory.length = 0;
           redoStack.length = 0;
+          remoteLiveStrokes.clear();
           updateHistoryButtonsState();
           await replayAllStrokes();
         })
