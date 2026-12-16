@@ -1522,7 +1522,6 @@
 
     .recent-doodle-img.visible {
       display: block;
-      cursor: zoom-in;
     }
 
     .recent-doodle-empty {
@@ -1606,7 +1605,6 @@
 
     .recent-corner-btn {
       position: absolute;
-      bottom: 8px;
       width: 32px;
       height: 32px;
       border-radius: 6px;
@@ -1621,15 +1619,23 @@
       z-index: 5;
     }
 
+    .recent-corner-btn.expand {
+      top: 8px;
+      right: 10px;
+    }
+
     .recent-corner-btn.delete {
+      bottom: 8px;
       left: 10px;
     }
 
     .recent-corner-btn.load-back {
+      bottom: 8px;
       right: 46px;
     }
 
     .recent-corner-btn.download {
+      bottom: 8px;
       right: 10px;
     }
 
@@ -1644,39 +1650,6 @@
       fill: none;
       stroke: currentColor;
       stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .recent-expand-btn {
-      position: absolute;
-      top: 8px;
-      right: 10px;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      border: none;
-      background-color: rgba(24, 24, 27, 0.72);
-      color: #d4d4d8;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: color 0.2s ease, background-color 0.2s ease;
-      z-index: 5;
-    }
-
-    .recent-expand-btn:hover:not(:disabled) {
-      color: #f47c7c;
-      background-color: rgba(39, 34, 36, 0.92);
-    }
-
-    .recent-expand-btn svg {
-      width: 14px;
-      height: 14px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -1726,14 +1699,17 @@
 
     .doodle-lightbox-meta {
       font-size: 13px;
+      font-weight: 400;
+      color: #d4d4d8;
+    }
+
+    .doodle-lightbox-meta strong {
       font-weight: 600;
       color: #f4f4f5;
     }
 
-    .doodle-lightbox-meta span {
+    .doodle-lightbox-meta .meta-date {
       color: #a1a1aa;
-      font-weight: 400;
-      margin-left: 6px;
       font-size: 12px;
     }
 
@@ -1742,6 +1718,36 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .doodle-lightbox-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid #323238;
+      background-color: #1f1f23;
+      color: #d4d4d8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .doodle-lightbox-icon-btn:hover {
+      border-color: #f47c7c;
+      color: #f47c7c;
+      background-color: rgba(244, 124, 124, 0.14);
+    }
+
+    .doodle-lightbox-icon-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .doodle-lightbox-btn {
@@ -3229,7 +3235,7 @@
         <div class="recent-doodles-card">
           <h3 class="recent-doodles-title">Recent Doodles</h3>
           <div class="recent-doodles-stage">
-            <button type="button" id="recentExpandBtn" class="recent-expand-btn" aria-label="Fullscreen view" title="Fullscreen view" disabled>
+            <button type="button" id="recentExpandBtn" class="recent-corner-btn expand" aria-label="Fullscreen view" title="Fullscreen view" disabled>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <polyline points="15 3 21 3 21 9" />
                 <polyline points="9 21 3 21 3 15" />
@@ -3244,7 +3250,7 @@
               </svg>
             </button>
 
-            <img id="recentDoodleImg" class="recent-doodle-img" alt="Saved shared doodle" title="Click to view fullscreen" />
+            <img id="recentDoodleImg" class="recent-doodle-img" alt="Saved shared doodle" />
             <span id="recentDoodleEmpty" class="recent-doodle-empty">No saved doodles yet</span>
 
             <button type="button" id="recentNextBtn" class="recent-nav-btn next" aria-label="Next doodle" title="Next" disabled>
@@ -3265,14 +3271,14 @@
 
             <div id="recentDots" class="recent-dots" aria-label="Doodle pages"></div>
 
-            <button type="button" id="recentLoadCanvasBtn" class="recent-corner-btn load-back" aria-label="Load onto canvas" title="Load onto canvas" disabled>
+            <button type="button" id="recentLoadCanvasBtn" class="recent-corner-btn load-back" aria-label="Edit on canvas" title="Edit on canvas" disabled>
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                <path d="M3 3v5h5" />
+                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                <path d="m15 5 4 4" />
               </svg>
             </button>
 
-            <button type="button" id="recentDownloadBtn" class="recent-corner-btn download" aria-label="Download this doodle" title="Download PNG" disabled>
+            <button type="button" id="recentDownloadBtn" class="recent-corner-btn download" aria-label="Download this doodle" title="Download" disabled>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
@@ -3410,14 +3416,13 @@
   <div id="doodleLightbox" class="doodle-lightbox" role="dialog" aria-modal="true" aria-label="Fullscreen Doodle View" aria-hidden="true">
     <div class="doodle-lightbox-dialog">
       <div class="doodle-lightbox-top">
-        <div id="doodleLightboxMeta" class="doodle-lightbox-meta">Saved Doodle</div>
+        <div id="doodleLightboxMeta" class="doodle-lightbox-meta">Doodle</div>
         <div class="doodle-lightbox-actions">
-          <button type="button" id="lightboxLoadCanvasBtn" class="btn-secondary-outline doodle-lightbox-btn">
+          <button type="button" id="lightboxLoadCanvasBtn" class="doodle-lightbox-icon-btn" aria-label="Edit on canvas" title="Edit on canvas">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
+              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+              <path d="m15 5 4 4" />
             </svg>
-            <span>Load to Canvas</span>
           </button>
           <button type="button" id="lightboxDownloadBtn" class="btn-primary-coral doodle-lightbox-btn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -3425,7 +3430,7 @@
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <span>Download PNG</span>
+            <span>Download</span>
           </button>
           <button type="button" id="lightboxCloseBtn" class="doodle-lightbox-close" aria-label="Close fullscreen view" title="Close">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -4888,25 +4893,46 @@
       link.click();
     }
 
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || '';
+      return div.innerHTML;
+    }
+
+    function formatDoodleAuthorHtml(rawAuthor) {
+      const raw = (rawAuthor || '').trim();
+      if (!raw) return `<strong>${escapeHtml(activeUserName)}</strong>`;
+      const parts = raw
+        .split(/\s*(?:&|\band\b|,)\s*/i)
+        .map((n) => n.trim())
+        .filter(Boolean);
+      if (parts.length >= 2) {
+        return `<strong>${escapeHtml(parts[0])}</strong> and <strong>${escapeHtml(parts[1])}</strong>`;
+      }
+      return `<strong>${escapeHtml(parts[0])}</strong>`;
+    }
+
     function openDoodleLightbox() {
       const current = recentDoodles[recentActiveIndex];
       if (!current || !current.image_data || !doodleLightbox || !doodleLightboxImg) return;
       doodleLightboxImg.src = current.image_data;
       if (doodleLightboxMeta) {
-        const author = current.author || 'Dear Both';
+        const authorHtml = formatDoodleAuthorHtml(current.author);
         const dateLabel = current.created_at
           ? new Date(current.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
           : '';
-        doodleLightboxMeta.innerHTML = `Doodle #${recentActiveIndex + 1}<span>by ${author}${dateLabel ? ` · ${dateLabel}` : ''}</span>`;
+        doodleLightboxMeta.innerHTML = `Doodle by ${authorHtml}${dateLabel ? ` <span class="meta-date">· ${dateLabel}</span>` : ''}`;
       }
       doodleLightbox.classList.add('open');
       doodleLightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeDoodleLightbox() {
       if (!doodleLightbox) return;
       doodleLightbox.classList.remove('open');
       doodleLightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
     }
 
     function isDoodleLightboxOpen() {
@@ -4938,10 +4964,6 @@
 
     if (recentExpandBtn) {
       recentExpandBtn.addEventListener('click', openDoodleLightbox);
-    }
-
-    if (recentDoodleImg) {
-      recentDoodleImg.addEventListener('click', openDoodleLightbox);
     }
 
     if (lightboxCloseBtn) {
@@ -5359,6 +5381,7 @@
           const fillAction = {
             id: `fill-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
             type: 'fill',
+            sender: activeUserName,
             pos,
             color: selectedBrushColor
           };
@@ -5436,6 +5459,7 @@
           const completedStroke = {
             id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
             type: 'stroke',
+            sender: activeUserName,
             color: getEffectiveStrokeColor(),
             size: brushSize,
             points: currentStrokePoints
@@ -5569,15 +5593,29 @@
       });
     }
 
+    function resolveDoodleContributors() {
+      const contributors = [];
+      for (const action of strokeHistory) {
+        const who = (action && action.sender ? String(action.sender).trim() : '');
+        if (who && !contributors.some((c) => c.toLowerCase() === who.toLowerCase())) {
+          contributors.push(who);
+        }
+      }
+      if (contributors.length === 0) return activeUserName;
+      if (contributors.length >= 2) return `${contributors[0]} and ${contributors[1]}`;
+      return contributors[0];
+    }
+
     if (sketchSaveRecentBtn) {
       sketchSaveRecentBtn.addEventListener('click', async () => {
         if (strokeHistory.length === 0) return;
         const dataUrl = exportSketchDataUrl('image/webp', 0.86) || exportSketchDataUrl('image/png');
         if (!dataUrl) return;
 
+        const doodleAuthor = resolveDoodleContributors();
         const newEntry = {
           id: Date.now(),
-          author: activeUserName,
+          author: doodleAuthor,
           image_data: dataUrl,
           created_at: new Date().toISOString()
         };
@@ -5601,7 +5639,7 @@
         if (supabaseClient) {
           try {
             await supabaseClient.from(DOODLES_TABLE).insert({
-              author: activeUserName,
+              author: doodleAuthor,
               image_data: dataUrl
             });
             for (const oldItem of evicted) {
@@ -5633,7 +5671,8 @@
           resizeSketchCanvas();
           applyBucketFillOnCanvas(payload.action.pos, payload.action.color);
           if (!strokeHistory.some((s) => s.id === payload.action.id)) {
-            strokeHistory.push(payload.action);
+            const actionWithSender = { ...payload.action, sender: payload.action.sender || payload.sender };
+            strokeHistory.push(actionWithSender);
             redoStack.length = 0;
             if (strokeHistory.length > 150) strokeHistory.shift();
             updateHistoryButtonsState();
@@ -5652,7 +5691,8 @@
         .on('broadcast', { event: 'commit_stroke' }, ({ payload }) => {
           if (!payload || payload.sender === activeUserName || !payload.stroke) return;
           if (!strokeHistory.some((s) => s.id === payload.stroke.id)) {
-            strokeHistory.push(payload.stroke);
+            const strokeWithSender = { ...payload.stroke, sender: payload.stroke.sender || payload.sender };
+            strokeHistory.push(strokeWithSender);
             redoStack.length = 0;
             if (strokeHistory.length > 150) strokeHistory.shift();
             updateHistoryButtonsState();
@@ -5677,7 +5717,8 @@
           const idx = redoStack.findIndex((s) => s.id === payload.stroke.id);
           if (idx !== -1) redoStack.splice(idx, 1);
           if (!strokeHistory.some((s) => s.id === payload.stroke.id)) {
-            strokeHistory.push(payload.stroke);
+            const strokeWithSender = { ...payload.stroke, sender: payload.stroke.sender || payload.sender };
+            strokeHistory.push(strokeWithSender);
           }
           updateHistoryButtonsState();
           await replayAllStrokes();
