@@ -6368,5 +6368,285 @@
       }
     });
   </script>
+  <script>
+    // ================= LISTEN TOGETHER =================
+(() => {
+  // Paste your YouTube Data API key between the quotes to turn on song search
+  const YT_KEY = '';
+  const svg = (d) => `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;
+  const ICON = {
+    play: svg('M8 5v14l11-7z'), pause: svg('M6 5h4v14H6zM14 5h4v14h-4z'),
+    prev: svg('M6 6h2v12H6zm3.5 6L18 6v12z'), next: svg('M16 6h2v12h-2zM6 6l8.5 6L6 18z'),
+    shuffle: svg('M16 3l5 4-5 4V8h-2l-7 10H3v-2h3l7-10h3zM3 6h4l2 3-1.3 1.8L6 8H3zm11 10h2v-3l5 4-5 4v-3h-3l-2-3 1.300-1.800z'),
+    repeat: svg('M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z')
+  };
+  let shuffle = false, repeat = false;
+  document.getElementById('doodleSection').insertAdjacentHTML('afterend', `
+  <section id="musicSection" class="doodle-section" aria-label="Listen Together">
+    <h2 class="doodle-title">Let's <span class="accent">Listen</span> Together</h2>
+    <p class="doodle-subtitle">Add Spotify or YouTube links. We both hear the same queue.</p>
+    <div class="theater-box">
+      <form id="mForm" class="theater-source-form" novalidate>
+        <input id="mInput" class="theater-source-input" placeholder="Search songs, or paste a Spotify / YouTube link" aria-label="Search or paste a link">
+        <button class="theater-source-btn">Search</button>
+      </form>
+      <div id="mResults"></div>
+      <div class="m-grid">
+        <div class="m-art"><img id="mCover" alt="" hidden><div id="mYtWrap" hidden><div id="mYt"></div></div><span id="mEmpty">♪</span></div>
+        <div class="m-side">
+          <span id="mWho" class="theater-members-text is-empty" style="align-self:flex-start;white-space:normal">No one is listening</span>
+          <strong id="mTitle">Nothing playing yet</strong><span id="mArtist" class="m-mute">Add a song to start</span>
+          <input id="mSeek" type="range" min="0" max="100" value="0" aria-label="Seek">
+          <div class="m-row m-mute"><span id="mNow">0:00</span><span id="mDur">0:00</span></div>
+          <div class="m-row m-center"><button type="button" id="mShuffle" class="m-ic" aria-label="Shuffle" title="Shuffle"></button><button type="button" id="mPrev" class="m-ic" aria-label="Previous" title="Previous"></button><button type="button" id="mPlay" class="m-ic m-main" aria-label="Play or pause" title="Play or pause"></button><button type="button" id="mNext" class="m-ic" aria-label="Next" title="Next"></button><button type="button" id="mRepeat" class="m-ic" aria-label="Repeat" title="Repeat"></button></div>
+          <label class="m-row m-mute" id="mVolRow">Volume <input id="mVol" type="range" min="0" max="100" value="80"></label>
+          <div id="mSpWrap" hidden><div id="mSp"></div></div>
+        </div>
+      </div>
+      <h3 class="m-head">Up next</h3><div id="mQueue"></div>
+    </div>
+  </section>`);
+  const style = document.createElement('style');
+  style.textContent = `#musicSection .doodle-subtitle{margin-bottom:22px}
+  .m-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin:18px 0;align-items:center}
+  .m-art{aspect-ratio:16/9;background:#09090b;border-radius:12px;overflow:hidden;display:grid;place-items:center;font-size:48px;color:#f47c7c}
+  .m-art img{height:100%;max-width:100%;object-fit:contain;min-height:0}
+  #mYtWrap,#mYtWrap iframe{width:100%;height:100%;border:0}
+  .m-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .m-side strong{font-size:20px}.m-mute{color:#a1a1aa;font-size:12px}
+  .m-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.m-center{justify-content:center}
+  #musicSection input[type=range]{width:100%;accent-color:#f47c7c}
+  .m-item{width:100%;text-align:left;padding:10px 12px;margin-top:6px;border:1px solid #2c2c32;border-radius:10px;background:#1f1f23;color:#f4f4f5;font:500 12.5px Poppins,sans-serif;cursor:pointer}
+  .m-item.active{border-color:#f47c7c;color:#f47c7c}
+  @media(max-width:820px){.m-grid{grid-template-columns:1fr}}
+  #musicSection [hidden]{display:none}
+  .m-ic{width:40px;height:40px;border:0;border-radius:50%;background:none;color:#a1a1aa;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+  .m-ic svg{width:22px;height:22px}.m-ic:hover{color:#fff}.m-ic.on{color:#f47c7c}
+  .m-main{width:56px;height:56px;background:#f47c7c;color:#fff}
+  .m-head{font-size:15px;margin:18px 0 4px}
+  .m-item{display:flex;align-items:center;gap:12px}.m-item img{width:44px;height:44px;border-radius:6px;object-fit:cover}
+  .m-item span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}`;
+  document.head.appendChild(style);
+
+  const $ = (id) => document.getElementById(id);
+  let queue = [], index = -1, playing = false, time = 0, duration = 0, stamp = Date.now();
+  let quiet = 0, loaded = '', yt = null, ytReady = false, sp = null, spMaking = false;
+  const track = () => queue[index];
+  const now = () => time + (playing ? (Date.now() - stamp) / 1000 : 0);
+  const mark = (p, t) => { playing = p; time = t; stamp = Date.now(); };
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  const channel = supabaseClient ? supabaseClient.channel('dearboth-music', { config: { presence: { key: activeUserName } } }) : null;
+  const send = (event, payload = {}) => channel && channel.send({ type: 'broadcast', event, payload });
+  const share = () => send('state', { queue, index, playing, time: now() });
+
+  const spotifyApi = new Promise((resolve) => {
+    window.onSpotifyIframeApiReady = resolve;
+    const tag = document.createElement('script');
+    tag.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    document.head.appendChild(tag);
+  });
+
+  function render() {
+    const t = track();
+    $('mTitle').textContent = t ? t.title : 'Nothing playing yet';
+    $('mArtist').textContent = t ? t.artist : 'Add a song to start';
+    $('mCover').hidden = !(t && t.type === 'sp' && t.cover);
+    if (t && t.cover) $('mCover').src = t.cover;
+    $('mYtWrap').hidden = !(t && t.type === 'yt');
+    $('mSpWrap').hidden = !(t && t.type === 'sp');
+    $('mVolRow').hidden = !!t && t.type === 'sp';
+    $('mEmpty').hidden = !!t && (t.type === 'yt' || !!t.cover);
+    $('mQueue').replaceChildren(...queue.map((q, i) => {
+      const row = item(q, () => go(i));
+      if (i === index) row.classList.add('active');
+      else {
+        const x = document.createElement('b');
+        x.textContent = '✕';
+        x.onclick = (e) => { e.stopPropagation(); queue.splice(i, 1); if (i < index) index--; render(); share(); };
+        row.append(x);
+      }
+      return row;
+    }));
+    if (!queue.length) $('mQueue').textContent = 'Your queue is empty.';
+    try { localStorage.setItem('dearBothQueue', JSON.stringify(queue)); } catch (_) {}
+  }
+
+  function item(t, onClick) {
+    const b = document.createElement('button'), label = document.createElement('span');
+    b.type = 'button'; b.className = 'm-item'; b.onclick = onClick;
+    if (t.cover) { const img = document.createElement('img'); img.src = t.cover; img.alt = ''; b.append(img); }
+    label.textContent = `${t.title} · ${t.artist}`;
+    b.append(label);
+    return b;
+  }
+
+  function add(t) {
+    queue.push(t);
+    if (index < 0) go(queue.length - 1); else { render(); share(); }
+  }
+
+  const ended = () => go(repeat ? index : shuffle && queue.length > 1
+    ? (index + 1 + Math.floor(Math.random() * (queue.length - 1))) % queue.length : index + 1);
+
+  async function search(q) {
+    const box = $('mResults');
+    if (!YT_KEY) { box.textContent = 'Song search needs a YouTube API key. Links work without one.'; return; }
+    box.textContent = 'Searching...';
+    try {
+      const url = 'https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoCategoryId=10&maxResults=6';
+      const res = await fetch(`${url}&q=${encodeURIComponent(q)}&key=${YT_KEY}`);
+      if (!res.ok) throw new Error();
+      const text = (s) => new DOMParser().parseFromString(s, 'text/html').body.textContent;
+      const found = (await res.json()).items.map((v) => ({
+        type: 'yt', id: v.id.videoId, title: text(v.snippet.title),
+        artist: text(v.snippet.channelTitle), cover: v.snippet.thumbnails.default.url
+      }));
+      box.replaceChildren(...found.map((t) => item(t, () => { add(t); box.replaceChildren(); })));
+      if (!found.length) box.textContent = 'No songs found.';
+    } catch (_) { box.textContent = 'Search failed. Check the key or try again tomorrow.'; }
+  }
+
+  // Makes this device's player match the shared state
+  async function drive() {
+    const t = track();
+    if (!t) return;
+    quiet = Date.now() + 2000;
+    const fresh = loaded !== t.id;
+    loaded = t.id;
+    if (t.type === 'yt') {
+      if (sp) sp.pause();
+      if (!yt) {
+        const YT = await ensureYouTubeApi();
+        if (yt) return;
+        yt = new YT.Player('mYt', {
+          videoId: t.id, playerVars: { playsinline: 1 },
+          events: {
+            onReady: () => { ytReady = true; yt.setVolume(+$('mVol').value); loaded = ''; drive(); },
+            onStateChange: (e) => {
+              if (e.data === 0) return ended();
+              if ((e.data === 1 || e.data === 2) && Date.now() > quiet) { mark(e.data === 1, yt.getCurrentTime()); share(); }
+            }
+          }
+        });
+      } else if (ytReady) {
+        if (fresh) {
+          const options = { videoId: t.id, startSeconds: now() };
+          playing ? yt.loadVideoById(options) : yt.cueVideoById(options);
+        } else {
+          yt.seekTo(now(), true);
+          playing ? yt.playVideo() : yt.pauseVideo();
+        }
+      }
+    } else {
+      if (ytReady) yt.pauseVideo();
+      const apply = () => { sp.seek(Math.floor(now())); playing ? sp.resume() : sp.pause(); };
+      if (sp) {
+        if (fresh) { sp.loadUri(t.id); setTimeout(apply, 1200); } else apply();
+      } else if (!spMaking) {
+        spMaking = true;
+        const api = await spotifyApi;
+        api.createController($('mSp'), { uri: t.id, width: '100%', height: 80 }, (controller) => {
+          sp = controller;
+          sp.addListener('ready', apply);
+          sp.addListener('playback_update', ({ data }) => {
+            if (!track() || track().type !== 'sp') return;
+            duration = data.duration / 1000;
+            const at = data.position / 1000, on = !data.isPaused;
+            spOn = on;
+            if (duration && at >= duration - 0.5 && playing) return ended();
+            const changed = on !== playing || Math.abs(at - now()) > 3;
+            if (Date.now() > quiet) { mark(on, at); if (changed) share(); }
+          });
+        });
+      }
+    }
+  }
+
+  function go(i) {
+    if (i < 0 || i >= queue.length) return;
+    index = i; duration = 0; mark(true, 0);
+    render(); drive(); share();
+  }
+
+  function control(p, t) {
+    if (!track()) return;
+    mark(p, t); drive(); share();
+  }
+
+  async function details(t, url) {
+    try {
+      const base = t.type === 'sp' ? 'https://open.spotify.com/oembed?url=' : 'https://www.youtube.com/oembed?format=json&url=';
+      const data = await (await fetch(base + encodeURIComponent(url))).json();
+      t.title = data.title || t.title;
+      t.artist = data.author_name || t.artist;
+      if (t.type === 'sp') t.cover = data.thumbnail_url || '';
+    } catch (_) {}
+  }
+
+  $('mForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const url = $('mInput').value.trim();
+    const s = url.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|episode)\/([A-Za-z0-9]+)/);
+    const y = s ? '' : parseYouTubeId(url);
+    if (!s && !y) { if (url) search(url); return; }
+    const t = s ? { type: 'sp', id: `spotify:${s[1]}:${s[2]}`, title: 'Spotify song', artist: 'Spotify', cover: '' }
+                : { type: 'yt', id: y, title: 'YouTube video', artist: 'YouTube', cover: `https://i.ytimg.com/vi/${y}/default.jpg` };
+    $('mInput').value = '';
+    await details(t, url);
+    add(t);
+  };
+  ['prev', 'next', 'shuffle', 'repeat'].forEach((k) => { $('m' + k[0].toUpperCase() + k.slice(1)).innerHTML = ICON[k]; });
+  $('mPlay').innerHTML = ICON.play;
+  $('mShuffle').onclick = () => { shuffle = !shuffle; $('mShuffle').classList.toggle('on', shuffle); };
+  $('mRepeat').onclick = () => { repeat = !repeat; $('mRepeat').classList.toggle('on', repeat); };
+  try { queue = JSON.parse(localStorage.getItem('dearBothQueue')) || []; } catch (_) {}
+  render();
+  $('mPlay').onclick = () => (track() ? control(!playing, now()) : go(0));
+  $('mPrev').onclick = () => go(index - 1);
+  $('mNext').onclick = ended;
+  $('mSeek').onchange = () => control(playing, $('mSeek').value / 100 * duration);
+  $('mVol').oninput = () => ytReady && yt.setVolume(+$('mVol').value);
+
+  let spOn = false, joined = false, wasListening = false;
+  function showListeners() {
+    const names = Object.values(channel.presenceState()).flat().filter((u) => u.listening).map((u) => u.username);
+    const list = [...new Set(names)];
+    $('mWho').classList.toggle('is-empty', !list.length);
+    $('mWho').textContent = list.length ? `${list.join(' and ')} ${list.length > 1 ? 'are' : 'is'} listening` : 'No one is listening';
+  }
+
+  setInterval(() => {
+    const t = track();
+    const listening = !!t && (t.type === 'yt' ? ytReady && yt.getPlayerState() === 1 : spOn);
+    if (joined && listening !== wasListening) {
+      wasListening = listening;
+      channel.track({ username: activeUserName, listening });
+    }
+    if (track() && track().type === 'yt' && ytReady) duration = yt.getDuration() || 0;
+    const at = duration ? Math.min(now(), duration) : 0;
+    $('mNow').textContent = clock(at);
+    $('mDur').textContent = clock(duration);
+    if (document.activeElement !== $('mSeek')) $('mSeek').value = duration ? at / duration * 100 : 0;
+    if ($('mPlay').dataset.on !== String(playing)) { $('mPlay').dataset.on = String(playing); $('mPlay').innerHTML = playing ? ICON.pause : ICON.play; }
+  }, 500);
+
+  if (channel) {
+    channel
+      .on('presence', { event: 'sync' }, showListeners)
+      .on('broadcast', { event: 'state' }, ({ payload }) => {
+        queue = payload.queue; index = payload.index;
+        mark(payload.playing, payload.time);
+        render(); drive();
+      })
+      .on('broadcast', { event: 'request' }, () => { if (queue.length) share(); })
+      .subscribe((status) => { if (status !== 'SUBSCRIBED') return;
+        joined = true; wasListening = false;
+        channel.track({ username: activeUserName, listening: false });
+        send('request');
+      });
+  }
+})();
+  </script>
 </body>
 </html>
