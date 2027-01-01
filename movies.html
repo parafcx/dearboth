@@ -208,6 +208,23 @@ body.lights-off #theater h2{opacity:.25}
 /* signed-in user, just left of Logout */
 #stage .who{right:286px;top:21px;height:48px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:300;line-height:26px;color:#d6d6d6;white-space:nowrap}
 .who svg{display:block}
+/* continue watching */
+#stage .box[hidden]{display:none}
+#cwRow{left:96px;top:796px;width:732px;height:246px;padding:12px;overflow:hidden}
+#cwTrack{display:flex;gap:24px;transition:transform .6s cubic-bezier(.45,0,.25,1)}
+.cw{flex:none;width:342px;padding:0;background:none;text-align:left}
+.cw-pic{display:block;position:relative;height:176px;border-radius:8px;overflow:hidden;background:#222224}
+.cw-pic{transform:translate3d(0,0,0);backface-visibility:hidden;transition:transform .35s ease-out,box-shadow .35s ease}
+.cw-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.cw:hover .cw-pic,.cw:focus-visible .cw-pic{transform:translate3d(0,0,0) scale(1.035);box-shadow:0 12px 26px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.34,1.8,.64,1),box-shadow .35s ease}
+@media (prefers-reduced-motion:reduce){.cw-pic,#cwTrack{transition:none!important}}
+.cw-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.25)}
+.cw-bar i{display:block;height:100%;background:#e27575}
+.cw-cap{display:flex;justify-content:space-between;gap:12px;margin-top:11px;font-size:17px;line-height:30px;color:#888}
+.cw-cap span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-cap span:last-child{flex:none}
+#cwPrev,#cwNext{padding:0;color:#fff}
+#cwPrev:disabled,#cwNext:disabled{color:#555;cursor:default}
 </style>
 </head>
 <body>
@@ -223,11 +240,10 @@ body.lights-off #theater h2{opacity:.25}
 <button class="btn" style="left:108px;background:#f47c7c">Watch Now</button>
 <button class="btn" style="left:292px;background:#545454">+ Add to list</button>
 <h2>Continue Watching</h2>
-<span class="round" style="left:510px"><svg width="10" height="16" fill="none" stroke="#555" stroke-width="2"><path d="M8 2 2 8l6 6"/></svg></span>
-<span class="round" style="left:558px"><svg width="10" height="16" fill="none" stroke="#555" stroke-width="2"><path d="m2 2 6 6-6 6"/></svg></span>
-<div class="box">Nothing here yet.</div>
-<span class="cap" style="left:108px;font-size:20px">No Name</span>
-<span class="cap" style="left:391px;font-size:16px">0m left</span>
+<button type="button" class="round" id="cwPrev" aria-label="Previous in Continue Watching" style="left:510px" disabled><svg width="10" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2 2 8l6 6"/></svg></button>
+<button type="button" class="round" id="cwNext" aria-label="Next in Continue Watching" style="left:558px" disabled><svg width="10" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 2 6 6-6 6"/></svg></button>
+<div class="box" id="cwEmpty">Nothing here yet.</div>
+<div id="cwRow"><div id="cwTrack"></div></div>
 <h2 style="top:1076px">Browse Library</h2>
 <span class="round" style="left:510px;top:1078px"><svg width="10" height="16" fill="none" stroke="#555" stroke-width="2"><path d="M8 2 2 8l6 6"/></svg></span>
 <span class="round" style="left:558px;top:1078px"><svg width="10" height="16" fill="none" stroke="#555" stroke-width="2"><path d="m2 2 6 6-6 6"/></svg></span>
@@ -368,7 +384,9 @@ function loadYtApi(){
     const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s);
   }));
 }
-const time=()=>type==='yt'?(yt&&yt.getCurrentTime?yt.getCurrentTime():0):video.currentTime;
+let startAt=0, videoId='';
+const ytState=()=>yt&&yt.getPlayerState?yt.getPlayerState():-1;
+const time=()=>type==='yt'?([-1,5].includes(ytState())?startAt:yt.getCurrentTime()):video.currentTime;
 const playing=()=>type==='yt'?!!(yt&&yt.getPlayerState&&yt.getPlayerState()===1):!video.paused;
 const snapshot=()=>({movie,playing:playing(),time:time()});
 function send(event,data={}){ if(online) channel.send({type:'broadcast',event,payload:{...data,from:myId}}); }
@@ -386,27 +404,29 @@ function apply(s){
 }
 const report=()=>{ if(movie&&Date.now()>quiet) send('state',snapshot()); };
 
-async function load(name){
+async function load(name,start=0){
   await ready;
   const item=find(name); if(!item) return false;
-  movie=name; pending=null; quiet=Date.now()+1500;
+  if(movie&&playing()) saveProgress();   // keep the place in the movie we're leaving
+  startAt=start; movie=name; pending=null; quiet=Date.now()+1500;
   $('thEmpty').hidden=true;
   showSplash(name);
   const id=ytId(item.video_url);
+  videoId=id||'';
   if(id){
     type='yt'; video.pause(); video.hidden=true; ytBox.hidden=false;
     await loadYtApi();
     if(movie!==name) return true;
-    if(yt&&yt.cueVideoById) yt.cueVideoById(id);
+    if(yt&&yt.cueVideoById) yt.cueVideoById({videoId:id,startSeconds:start});
     else if(!yt){
       ytBox.innerHTML='<div></div>';
-      yt=new YT.Player(ytBox.firstChild,{videoId:id,playerVars:{rel:0,playsinline:1},events:{
+      yt=new YT.Player(ytBox.firstChild,{videoId:id,playerVars:{rel:0,playsinline:1,start:Math.floor(start)},events:{
         onReady:()=>{ setMuted(muted); if(pending){ const s=pending; pending=null; apply(s); } },
-        onStateChange:e=>{ playIcon(); if(e.data===1||e.data===2) report(); }}});
+        onStateChange:e=>{ playIcon(); if(e.data===1||e.data===2) report(); if(e.data===2) saveProgress(); }}});
     }
   }else{
     type='file'; if(yt&&yt.stopVideo) yt.stopVideo(); ytBox.hidden=true; video.hidden=false;
-    video.src=item.video_url; setMuted(muted);
+    video.crossOrigin='anonymous'; video.src=item.video_url; setMuted(muted);
   }
   announce();
   return true;
@@ -421,13 +441,14 @@ function showSplash(name){
 
 // chosen on this device
 async function choose(name){
-  await ready;
+  await ready; await progressReady;
   if(!find(name)) return;            // not available yet: do nothing
   $('theater').scrollIntoView({behavior:'smooth',block:'center'});
   if(name===movie) return;
   const together=others().some(p=>p.movie===name);
-  await load(name);
-  together?send('ask'):send('load',{movie:name});
+  const start=together?0:resumePoint(name);   // if they're already on it, follow them instead
+  await load(name,start);
+  together?send('ask'):send('load',{movie:name,time:start});
 }
 function others(){ return channel?Object.entries(channel.presenceState()).filter(([id])=>id!==myId).flatMap(([,v])=>v):[]; }
 function showWho(){
@@ -445,22 +466,129 @@ function float(i){
 if(db){
   channel=db.channel('dearboth-private-theater',{config:{presence:{key:myId}}});
   channel.on('presence',{event:'sync'},showWho)
-  .on('broadcast',{event:'load'},({payload:p})=>{ if(movie) load(p.movie); })
+  .on('broadcast',{event:'load'},({payload:p})=>{ if(movie) load(p.movie,p.time||0); })
   .on('broadcast',{event:'state'},({payload:p})=>apply(p))
   .on('broadcast',{event:'ask'},()=>{ if(movie) send('state',snapshot()); })
   .on('broadcast',{event:'join'},()=>{ if(movie) send('offer',snapshot()); })
   .on('broadcast',{event:'offer'},async({payload:p})=>{ if(!movie&&joining){ joining=false; if(await load(p.movie)) apply(p); } })
+  .on('broadcast',{event:'progress'},({payload:p})=>{ progress.set(key(p.title),{...progress.get(key(p.title)),...p}); renderProgress(); })
   .on('broadcast',{event:'reaction'},({payload:p})=>float(p.i))
   .subscribe(status=>{ online=status==='SUBSCRIBED'; if(online) announce(); });
 }
 
 let joining=false;
-video.addEventListener('loadedmetadata',()=>{ if(pending){ const s=pending; pending=null; apply(s); } });
+video.addEventListener('error',()=>{
+  if(type!=='file'||!video.hasAttribute('crossorigin')) return;
+  video.removeAttribute('crossorigin'); video.load();
+});
+video.addEventListener('loadedmetadata',()=>{ if(startAt){ quiet=Date.now()+900; video.currentTime=startAt; } if(pending){ const s=pending; pending=null; apply(s); } });
 ['play','pause','seeked'].forEach(n=>video.addEventListener(n,report));
 video.addEventListener('volumechange',()=>{ muted=video.muted; icon(); });
 // YouTube has no seek event, so watch for jumps
 let last=0;
-setInterval(()=>{ if(type!=='yt'||!movie) return; const t=time(); if(Math.abs(t-last-(playing()?1:0))>2.5) report(); last=t; },1000);
+setInterval(()=>{ if(type!=='yt'||!movie) return; const t=time(); if(Math.abs(t-last-(playing()?1:0))>2.5){ report(); saveProgress(); } last=t; },1000);
+
+// ===== Continue Watching: one shared list for both of you (table: watch_progress) =====
+const progress=new Map();             // key(title) -> row
+const DONE=.94;                       // past this is the end credits: counts as finished
+let cwIndex=0;
+const cwCards=new Map();
+
+// snapshot of the current frame (video files only: YouTube doesn't let a page read its picture)
+function grabFrame(){
+  if(type!=='file'||video.readyState<2||!video.videoWidth) return null;
+  const c=document.createElement('canvas'); c.width=720; c.height=370;
+  const s=Math.max(c.width/video.videoWidth,c.height/video.videoHeight), w=video.videoWidth*s, h=video.videoHeight*s;
+  const g=c.getContext('2d'); g.imageSmoothingQuality='high';
+  try{ g.drawImage(video,(c.width-w)/2,(c.height-h)/2,w,h); return c.toDataURL('image/jpeg',.85); }
+  catch(e){ return null; }            // the video's host doesn't allow it
+}
+
+function resumePoint(name){
+  const item=find(name), row=item&&progress.get(key(item.title));
+  return row&&row.position_seconds<row.duration_seconds*DONE?row.position_seconds:0;
+}
+function saveProgress(){
+  const item=movie&&find(movie); if(!db||!item) return;
+  if(type==='yt'&&!(yt&&yt.getVideoData&&yt.getVideoData().video_id===videoId&&![-1,5].includes(ytState()))) return;
+  const t=time(), d=type==='yt'?yt.getDuration():video.duration;
+  if(!(d>0)||!(t>=15)) return;        // don't save a few seconds over a real position
+  const k=key(item.title), old=progress.get(k);
+  if(!playing()&&old&&Math.abs(old.position_seconds-t)<2) return;
+  const row={title:item.title,position_seconds:t,duration_seconds:d,updated_by:me,updated_at:new Date().toISOString()};
+  const frame=grabFrame();
+  if(frame) row.frame=frame; else if(type==='yt') row.frame=null;
+  progress.set(k,{...old,...row}); renderProgress();
+  db.from('watch_progress').upsert(row).then(({error})=>{ if(error) console.error('Could not save progress',error); });
+  send('progress',row);
+}
+async function fetchProgress(){
+  if(!db) return;
+  const {data,error}=await db.from('watch_progress').select('*');
+  if(error){ console.error('Could not load progress',error); return; }
+  (data||[]).forEach(r=>progress.set(key(r.title),r));
+  renderProgress();
+}
+function picture(title){
+  const k=key(title), match=sel=>[...document.querySelectorAll(sel)].find(i=>key(i.alt)===k);
+  const img=match('#hero img')||match('.lib img');
+  return img?img.getAttribute('src'):'';
+}
+function renderProgress(){
+  const rows=[...progress.values()]
+    .filter(r=>r.position_seconds<r.duration_seconds*DONE&&find(r.title))
+    .sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at));
+  $('cwEmpty').hidden=rows.length>0;
+  const track=$('cwTrack');
+  rows.forEach((r,i)=>{
+    const k=key(r.title);
+    let card=cwCards.get(k);
+    if(!card){
+      card=document.createElement('button');
+      card.type='button'; card.className='cw';
+      card.innerHTML='<span class="cw-pic"><img alt=""><span class="cw-bar"><i></i></span></span><span class="cw-cap"><span></span><span></span></span>';
+      card.onclick=()=>resume(r.title);
+      cwCards.set(k,card);
+    }
+    const mins=Math.max(1,Math.round((r.duration_seconds-r.position_seconds)/60));
+    const img=card.querySelector('img'), src=r.frame||picture(r.title);
+    if(img.getAttribute('src')!==src) img.src=src;
+    card.title='Last watched by '+r.updated_by;
+    card.querySelector('i').style.width=(100*r.position_seconds/r.duration_seconds)+'%';
+    const [name,left]=card.querySelectorAll('.cw-cap span');
+    name.textContent=r.title;
+    left.textContent=(mins>=60?Math.floor(mins/60)+'h ':'')+(mins%60)+'m left';
+    if(track.children[i]!==card) track.insertBefore(card,track.children[i]||null);
+  });
+  while(track.children.length>rows.length) track.lastChild.remove();
+  page(0);
+}
+function page(step){
+  const max=Math.max(0,$('cwTrack').children.length-2);
+  cwIndex=Math.min(max,Math.max(0,cwIndex+step));
+  $('cwTrack').style.transform=`translateX(${-366*cwIndex}px)`;
+  $('cwPrev').disabled=cwIndex===0; $('cwNext').disabled=cwIndex===max;
+}
+$('cwPrev').onclick=()=>page(-1);
+$('cwNext').onclick=()=>page(1);
+function resume(title){
+  const item=find(title);
+  if(movie&&find(movie)===item){      // already open: just go there
+    $('theater').scrollIntoView({behavior:'smooth',block:'center'});
+    const t=resumePoint(title);
+    if(!playing()&&Math.abs(time()-t)>2) jump(t-time());
+    return;
+  }
+  choose(title);
+}
+const progressReady=ready.then(fetchProgress);
+setInterval(()=>{ if(playing()&&movie) saveProgress(); },10000);
+video.addEventListener('pause',saveProgress);
+video.addEventListener('seeked',saveProgress);
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden) fetchProgress();
+  else if(movie&&playing()) saveProgress();
+});
 
 function icon(){
   const b=$('thMute'); b.querySelector('.x').style.display=muted?'':'none'; b.querySelector('.w').style.display=muted?'none':'';
