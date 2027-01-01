@@ -205,6 +205,9 @@ body.lights-off #theater h2{opacity:.25}
 .th-float{font-size:42px;animation:thFloat 3s ease-out forwards}
 /* screen corners match the library posters */
 #thScreen{border-radius:10px;transform:translateZ(0)}
+/* signed-in user, just left of Logout */
+#stage .who{right:286px;top:21px;height:48px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:300;line-height:26px;color:#d6d6d6;white-space:nowrap}
+.who svg{display:block}
 </style>
 </head>
 <body>
@@ -212,6 +215,7 @@ body.lights-off #theater h2{opacity:.25}
 <header>
 <a class="logo" href="movies.html"><b>Dear Both.</b> movies.</a>
 <nav><a href="home.html" data-text="Home"><span>Home</span></a><a href="#" data-text="Scrapbook"><span>Scrapbook</span></a><a href="movies.html" class="active" data-text="Movies"><span>Movies</span></a><a href="#" data-text="Doodles"><span>Doodles</span></a><a href="#" data-text="Music"><span>Music</span></a><a href="#" data-text="Games"><span>Games</span></a><a href="#" data-text="Open When"><span>Open When</span></a><a href="#" data-text="About"><span>About</span></a></nav>
+<div class="who"><svg width="14.3" height="18" viewBox="0 0 90 113" fill="#fff" aria-hidden="true"><circle cx="45" cy="24.5" r="24.5"/><path d="M0 91C0 72 20 57 45 57S90 72 90 91Q90 113 68 113H22Q0 113 0 91Z"/></svg><span id="whoName">Aadarsh</span></div>
 <a class="logout" href="index.html">Logout</a>
 </header>
 <div id="hero"><img class="fade" src="images/ynposter.png" alt="Your Name"><img class="fade" src="images/wwyposter.png" alt="Weathering With You"><img class="fade" src="images/tgowposter.png" alt="The Garden of Words"><img class="fade" src="images/asvposter.png" alt="A Silent Voice"><img class="fade" src="images/jtfposter.png" alt="Josee, the Tiger and the Fish"><img class="fade" src="images/tlsposter.png" alt="Tamako Love Story"><img class="fade" src="images/fcpsposter.png" alt="5 Centimeters per Second"></div>
@@ -340,6 +344,8 @@ const db=window.supabase?window.supabase.createClient('https://dimemfwskdtjejdsv
 const param=new URLSearchParams(location.search).get('user');
 if(param) sessionStorage.setItem('dearBothUser',param);
 const me=(sessionStorage.getItem('dearBothUser')||'').trim().toLowerCase()==='aarti'?'Aarti':'Aadarsh';
+$('whoName').textContent=me;
+document.querySelector('.logout').addEventListener('click',()=>{ sessionStorage.removeItem('dearBothAuth'); sessionStorage.removeItem('dearBothUser'); });
 const myId=Math.random().toString(36).slice(2);
 
 let movie='', type='', yt=null, channel=null, online=false, quiet=0, muted=false, pending=null;
