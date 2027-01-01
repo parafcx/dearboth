@@ -225,6 +225,8 @@ body.lights-off #theater h2{opacity:.25}
 .cw-cap span:last-child{flex:none}
 #cwPrev,#cwNext{padding:0;color:#fff}
 #cwPrev:disabled,#cwNext:disabled{color:#555;cursor:default}
+/* controls stay locked while the screen is empty */
+#thBar button:disabled{opacity:.3;cursor:default;background:none;transform:none}
 </style>
 </head>
 <body>
@@ -265,7 +267,7 @@ body.lights-off #theater h2{opacity:.25}
 <section id="theater">
 <h2>Private Movie Theater</h2>
 <div id="thScreen"><div id="thEmpty">Please select a movie to begin.</div><div id="thSplash" aria-live="polite"><span>NOW PLAYING</span><strong id="thName"></strong></div><video id="thVideo" controls playsinline hidden></video><div id="thYt" hidden></div></div>
-<div id="thBar"><div class="th-group"><button type="button" id="thBack" aria-label="Back 10 seconds" title="Back 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M11.500 6 3.500 12l8 6zM20.500 6l-8 6 8 6z"/></svg></button><button type="button" id="thPlay" aria-label="Play" title="Play"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="p" d="M7 4.500 19 12 7 19.500z" fill="#fff"/><path class="q" style="display:none" d="M8 5v14M16 5v14" stroke-width="3.600"/></svg></button><button type="button" id="thFwd" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3.500 6l8 6-8 6zM12.500 6l8 6-8 6z"/></svg></button><button type="button" id="thSync" aria-label="Sync" title="Sync"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5"/></svg></button><button type="button" id="thLights" aria-label="Toggle lights" title="Toggle lights"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="sun" style="display:none"><circle cx="12" cy="12" r="4" fill="#fff"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g><path class="moon" d="M153 58.500A80 80 0 1 0 230.500 169A67.500 67.500 0 0 1 153 58.500Z" transform="translate(12 12) scale(.12) translate(-154 -138)" fill="#fff" stroke="none"/></svg></button><button type="button" id="thMute" aria-label="Unmute" title="Unmute"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z" fill="#fff"/><path class="x" d="m16 9 6 6m0-6-6 6"/><path class="w" style="display:none" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg></button><button type="button" id="thFull" aria-label="Fullscreen" title="Fullscreen"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6"/></svg></button></div><span id="thWho" aria-live="polite">No one is watching.</span><div class="th-group"><button type="button" class="th-emo" data-i="0" aria-label="Crying" title="Crying">😭</button><button type="button" class="th-emo" data-i="1" aria-label="Playful" title="Playful">😝</button><button type="button" class="th-emo" data-i="2" aria-label="Laughing" title="Laughing">😆</button><button type="button" class="th-emo" data-i="3" aria-label="Sad" title="Sad">😞</button><button type="button" class="th-emo" data-i="4" aria-label="Emotional" title="Emotional">🥹</button><button type="button" class="th-emo" data-i="5" aria-label="Upset" title="Upset">☹️</button></div></div>
+<div id="thBar"><div class="th-group"><button type="button" id="thBack" aria-label="Back 10 seconds" title="Back 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M11.500 6 3.500 12l8 6zM20.500 6l-8 6 8 6z"/></svg></button><button type="button" id="thPlay" aria-label="Play" title="Play"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="p" d="M7 4.500 19 12 7 19.500z" fill="#fff"/><path class="q" style="display:none" d="M8 5v14M16 5v14" stroke-width="3.600"/></svg></button><button type="button" id="thFwd" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3.500 6l8 6-8 6zM12.500 6l8 6-8 6z"/></svg></button><button type="button" id="thSync" aria-label="Sync" title="Sync"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5"/></svg></button><button type="button" id="thLights" aria-label="Toggle lights" title="Toggle lights"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="sun" style="display:none"><circle cx="12" cy="12" r="4" fill="#fff"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g><path class="moon" d="M153 58.500A80 80 0 1 0 230.500 169A67.500 67.500 0 0 1 153 58.500Z" transform="translate(12 12) scale(.12) translate(-154 -138)" fill="#fff" stroke="none"/></svg></button><button type="button" id="thMute" aria-label="Unmute" title="Unmute"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z" fill="#fff"/><path class="x" d="m16 9 6 6m0-6-6 6"/><path class="w" style="display:none" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg></button><button type="button" id="thFull" aria-label="Fullscreen" title="Fullscreen"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6"/></svg></button><button type="button" id="thQuit" aria-label="Quit movie" title="Quit movie"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><span id="thWho" aria-live="polite">No one is watching.</span><div class="th-group"><button type="button" class="th-emo" data-i="0" aria-label="Crying" title="Crying">😭</button><button type="button" class="th-emo" data-i="1" aria-label="Playful" title="Playful">😝</button><button type="button" class="th-emo" data-i="2" aria-label="Laughing" title="Laughing">😆</button><button type="button" class="th-emo" data-i="3" aria-label="Sad" title="Sad">😞</button><button type="button" class="th-emo" data-i="4" aria-label="Emotional" title="Emotional">🥹</button><button type="button" class="th-emo" data-i="5" aria-label="Upset" title="Upset">☹️</button></div></div>
 </section>
 <h3>Featured Movies</h3>
 <button class="arrow" id="prev" aria-label="Previous movie" style="left:938px"><svg width="18" height="28" fill="none" stroke="#fff" stroke-width="3"><path d="M15 3 4 14l11 11"/></svg></button>
@@ -402,13 +404,14 @@ function apply(s){
   else if(s.playing) video.play().catch(()=>{ setMuted(true); video.play().catch(()=>{}); });
   else video.pause();
 }
-const report=()=>{ if(movie&&Date.now()>quiet) send('state',snapshot()); };
+const report=()=>{ if(movie&&!following&&Date.now()>quiet) send('state',snapshot()); };
 
 async function load(name,start=0){
   await ready;
   const item=find(name); if(!item) return false;
   if(movie&&playing()) saveProgress();   // keep the place in the movie we're leaving
-  startAt=start; movie=name; pending=null; quiet=Date.now()+1500;
+  startAt=start; movie=name; left=false; pending=null; quiet=Date.now()+1500;
+  lockControls();
   $('thEmpty').hidden=true;
   showSplash(name);
   const id=ytId(item.video_url);
@@ -454,7 +457,52 @@ function others(){ return channel?Object.entries(channel.presenceState()).filter
 function showWho(){
   const list=Object.values(channel.presenceState()).flat();
   const who=['Aadarsh','Aarti'].filter(n=>list.some(p=>p.name===n));
-  // status text stays static until it is wired up
+  $('thWho').textContent=who.length?who.join(' and ')+(who.length>1?' are':' is')+' watching.':'No one is watching.';
+  lockControls();
+  follow();
+}
+// someone is already watching and my screen is empty: join them without picking anything
+let left=false;                       // I quit on purpose, so don't pull me back in
+function lockControls(){
+  const joinable=!!channel&&others().some(p=>p.movie);
+  document.querySelectorAll('#thBar button').forEach(b=>b.disabled=!movie&&!(b.id==='thSync'&&joinable));
+}
+function quit(){
+  if(!movie) return;
+  saveProgress();
+  left=true; movie=''; type=''; pending=null; following=false; startAt=0;
+  video.pause(); video.removeAttribute('src'); video.load(); video.hidden=true;
+  if(yt&&yt.stopVideo) yt.stopVideo(); ytBox.hidden=true;
+  hideSplash(); $('thEmpty').hidden=false; lights(false);
+  if(document.fullscreenElement) document.exitFullscreen();
+  announce(); playIcon(); lockControls();
+}
+function follow(){
+  if(!others().some(p=>p.movie)) left=false;   // they stopped too: join the next one as usual
+  if(left||movie||joining||!others().some(p=>p.movie)) return;
+  joining=true; send('join');
+  setTimeout(()=>{ if(joining){ joining=false; follow(); } },4000);
+}
+let following=false, latest=null;     // while catching up, I listen and don't send
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function catchUp(s){
+  following=true; latest=s;
+  if(!await load(s.movie)){ following=false; return; }
+  apply(s);
+  const gone=()=>movie!==s.movie;   // quit or switched while loading
+  const loaded=()=>type==='yt'?!!(yt&&yt.seekTo):video.readyState>=1;
+  for(let i=0;i<60&&!loaded()&&!gone();i++) await pause(300);
+  if(gone()){ following=false; return; }
+  send('ask');                        // loading took a moment, so get their time again
+  await pause(2000);
+  if(!gone()&&latest.playing&&!playing()){     // browsers block sound until you tap: start muted
+    setMuted(true);
+    type==='yt'?yt&&yt.playVideo&&yt.playVideo():video.play().catch(()=>{});
+    await pause(1200);
+  }
+  send('ask');
+  await pause(800);
+  following=false;
 }
 const FACES=["😭", "😝", "😆", "😞", "🥹", "☹️"];
 function float(i){
@@ -467,13 +515,13 @@ if(db){
   channel=db.channel('dearboth-private-theater',{config:{presence:{key:myId}}});
   channel.on('presence',{event:'sync'},showWho)
   .on('broadcast',{event:'load'},({payload:p})=>{ if(movie) load(p.movie,p.time||0); })
-  .on('broadcast',{event:'state'},({payload:p})=>apply(p))
-  .on('broadcast',{event:'ask'},()=>{ if(movie) send('state',snapshot()); })
-  .on('broadcast',{event:'join'},()=>{ if(movie) send('offer',snapshot()); })
-  .on('broadcast',{event:'offer'},async({payload:p})=>{ if(!movie&&joining){ joining=false; if(await load(p.movie)) apply(p); } })
+  .on('broadcast',{event:'state'},({payload:p})=>{ if(p.movie===movie) latest=p; apply(p); })
+  .on('broadcast',{event:'ask'},()=>{ if(movie&&!following) send('state',snapshot()); })
+  .on('broadcast',{event:'join'},()=>{ if(movie&&!following) send('offer',snapshot()); })
+  .on('broadcast',{event:'offer'},({payload:p})=>{ if(!movie&&joining){ joining=false; catchUp(p); } })
   .on('broadcast',{event:'progress'},({payload:p})=>{ progress.set(key(p.title),{...progress.get(key(p.title)),...p}); renderProgress(); })
   .on('broadcast',{event:'reaction'},({payload:p})=>float(p.i))
-  .subscribe(status=>{ online=status==='SUBSCRIBED'; if(online) announce(); });
+  .subscribe(status=>{ online=status==='SUBSCRIBED'; if(online){ announce(); follow(); } });
 }
 
 let joining=false;
@@ -509,7 +557,7 @@ function resumePoint(name){
   return row&&row.position_seconds<row.duration_seconds*DONE?row.position_seconds:0;
 }
 function saveProgress(){
-  const item=movie&&find(movie); if(!db||!item) return;
+  const item=movie&&find(movie); if(!db||!item||following) return;
   if(type==='yt'&&!(yt&&yt.getVideoData&&yt.getVideoData().video_id===videoId&&![-1,5].includes(ytState()))) return;
   const t=time(), d=type==='yt'?yt.getDuration():video.duration;
   if(!(d>0)||!(t>=15)) return;        // don't save a few seconds over a real position
@@ -586,7 +634,7 @@ setInterval(()=>{ if(playing()&&movie) saveProgress(); },10000);
 video.addEventListener('pause',saveProgress);
 video.addEventListener('seeked',saveProgress);
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden) fetchProgress();
+  if(!document.hidden){ fetchProgress(); if(movie) send('ask'); }
   else if(movie&&playing()) saveProgress();
 });
 
@@ -623,7 +671,9 @@ $('thPlay').onclick=()=>{
 };
 ['play','pause','ended','emptied'].forEach(n=>video.addEventListener(n,playIcon));
 // sync: share my position, or join whoever is already watching
-$('thSync').onclick=()=>{ if(movie) send('state',snapshot()); else { joining=true; send('join'); } };
+$('thSync').onclick=()=>{ if(movie) send('state',snapshot()); else { left=false; follow(); } };
+$('thQuit').onclick=quit;
+lockControls();
 $('thLights').onclick=()=>lights(!document.body.classList.contains('lights-off'));
 $('thDim').onclick=()=>lights(false);
 addEventListener('keydown',e=>{ if(e.key==='Escape') lights(false); });
