@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dear Both. movies.</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#141416;overflow-x:hidden}
+body{font-family:Poppins,sans-serif;color:#fff}
+/* 1920x1080 canvas, same numbers as the Canva design; scaled to the window by JS */
+#stage{position:relative;width:1920px;height:1080px}
+#stage>*,header>*{position:absolute}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:#fff;border:0;cursor:pointer}
+header{left:0;top:0;width:1920px;height:90px;background:#19191b}
+.logo{left:108px;top:26px;font-size:22px;line-height:38px;font-weight:300;white-space:nowrap}
+.logo b{font-weight:700;margin-right:8px}
+nav{left:0;width:1920px;top:32px;display:flex;justify-content:center;gap:46px}
+nav a{font-size:17px;font-weight:300;line-height:26px;color:#d6d6d6;white-space:nowrap}
+nav a.active{font-weight:700}
+.logout{left:1672px;top:21px;width:140px;height:48px;border-radius:8px;background:#545454;font-size:16px;font-weight:500;line-height:48px;text-align:center}
+#hero{left:636px;top:90px;width:1284px;height:648px;clip-path:polygon(0 0,100% 0,100% 100%,182px 100%)}
+#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero img{filter:brightness(.8);transform:scale(1);transition:opacity .9s ease,transform 1s ease}
+#hero img.on{transform:scale(1.07);transition:opacity .9s ease,transform 12s ease-out}
+#hero img:nth-child(2){object-position:50% 15%}
+#hero img:nth-child(3){object-position:50% 75%}
+#hero img:nth-child(4){object-position:50% 55%}
+#hero img:nth-child(5){object-position:50% 0}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,20,22,.6),transparent 38%),linear-gradient(0deg,rgba(20,20,22,.55),transparent 28%)}
+.fade{opacity:0;transition:opacity .7s ease;pointer-events:none}
+.fade.on{opacity:1;pointer-events:auto}
+.info{left:0;top:0}
+.info h1{position:absolute;left:108px;bottom:-337px;width:570px;font-size:64px;line-height:1.15;font-weight:700;text-wrap:balance}
+.pills{position:absolute;left:108px;top:365px;display:flex;gap:22px}
+.pills span{height:35px;border-radius:18px;background:#545454;font-size:15px;line-height:35px;text-align:center}
+.info p{position:absolute;left:108px;top:424px;width:540px;font-size:18px;line-height:29px;color:#d0d0d0}
+.btn{top:634px;width:158px;height:52px;border-radius:8px;font-size:18px;font-weight:500}
+h2{left:108px;top:739px;font-size:30px;font-weight:500;line-height:40px;white-space:nowrap}
+.round{top:741px;width:36px;height:36px;border-radius:50%;background:#1f1f21;display:grid;place-items:center}
+.box{left:108px;top:808px;width:342px;height:176px;border-radius:8px;background:#333;display:grid;place-items:center;color:#999;font-size:20px}
+.cap{top:995px;line-height:30px;color:#888}
+h3{left:1181px;width:400px;top:789px;text-align:center;font-size:22px;font-weight:400}
+#strip{left:994px;top:830px;width:775px;height:194px;overflow:hidden}
+.card{position:absolute;left:0;object-fit:cover;cursor:pointer;transition:transform .8s cubic-bezier(.45,0,.25,1),width .8s cubic-bezier(.45,0,.25,1),height .8s cubic-bezier(.45,0,.25,1),top .8s cubic-bezier(.45,0,.25,1)}
+#glow{left:994px;top:830px;width:145px;height:194px;pointer-events:none;opacity:0;transition:opacity .2s}
+#glow::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,190,190,.9),0 0 10px 1px rgba(244,124,124,.7),0 0 28px 6px rgba(244,124,124,.35)}
+#glow.on{opacity:1;transition:opacity .7s ease}
+#glow.on::before{animation:breathe 2.6s ease-in-out .7s infinite}
+@keyframes breathe{50%{opacity:.65}}
+.arrow{top:920px;width:40px;height:40px;background:none;display:grid;place-items:center}
+:focus-visible{outline:2px solid #f47c7c;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.card,.fade,#hero img{transition:none!important;transform:none!important}#glow::before{animation:none!important}}
+/* fixed nav with soft blur under its edge */
+#stage>header{position:fixed;z-index:10;background:none}
+header::before{content:"";position:absolute;inset:0;background:rgba(23,23,25,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+header::after{content:"";position:absolute;left:0;top:90px;width:100%;height:48px;pointer-events:none;background:linear-gradient(rgba(25,25,27,.6),transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+/* logo hit area matches the logo */
+#stage .logo{left:100px;top:23px;padding:3px 8px;border-radius:8px;cursor:pointer;user-select:none}
+/* nav: links only are clickable; bold on hover without shifting neighbours */
+nav{pointer-events:none}
+nav a{pointer-events:auto;display:inline-grid;justify-items:center}
+nav a::after{content:attr(data-text);grid-area:1/1;font-weight:700;visibility:hidden}
+nav a span{grid-area:1/1;transition:color .25s}
+nav a:hover span,nav a:focus-visible span{font-weight:700;color:#fff}
+.btn{transition:opacity .35s ease,filter .35s ease}
+.btn:hover{opacity:.82;filter:brightness(1.12)}
+/* slow cross-fade from light to bold on nav links */
+nav a::after{visibility:visible;opacity:0;color:#fff;transition:opacity .55s ease}
+nav a span{transition:opacity .55s ease}
+nav a:hover span,nav a:focus-visible span{font-weight:300;opacity:0}
+nav a:hover::after,nav a:focus-visible::after{opacity:1}
+nav a.active::after{display:none}
+nav a.active:hover span{font-weight:700;opacity:1}
+/* buttons */
+.btn,.logout{transition:transform .45s ease,box-shadow .45s ease,background-color .45s ease,filter .45s ease}
+.btn{box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.btn:hover,.logout:hover{opacity:1;transform:translateY(-3px);filter:brightness(1.1)}
+#stage .btn[style*="f47c7c"]:hover{background:#ff9292!important;box-shadow:0 10px 28px rgba(244,124,124,.5)}
+#stage .btn[style*="545454"]:hover,.logout:hover{background:#6c6c6c;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.22)}
+/* cinematic blur along the bottom of the big poster */
+#hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;z-index:1;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(transparent,#000 85%);mask-image:linear-gradient(transparent,#000 85%)}
+#hero::after{z-index:2;background:linear-gradient(100deg,rgba(20,20,22,.6),transparent 38%),linear-gradient(0deg,#141416,rgba(20,20,22,.45) 12%,transparent 34%)}
+.box,#stage .cap{font-size:17px!important}
+/* pop in place, softer Watch Now */
+.btn:hover,.logout:hover{transform:scale(1.06);filter:none}
+#stage .btn[style*="f47c7c"]{background:#e27575!important}
+#stage .btn[style*="f47c7c"]:hover{background:#e87979!important;box-shadow:0 6px 18px rgba(226,117,117,.35)}
+/* button and label scale as one layer, so the text doesn't jitter */
+.btn,.logout{transform:translateZ(0) scale(1);backface-visibility:hidden;will-change:transform;-webkit-font-smoothing:antialiased;transition:transform .45s ease,box-shadow .45s ease,background-color .45s ease}
+.btn:hover,.logout:hover{transform:translateZ(0) scale(1.03)}
+/* Logout rests and hovers like Add to list; size and text unchanged */
+#stage .logout{background:#545454;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#stage .logout:hover{background:#6c6c6c;box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.22);transform:translateZ(0) scale(1.03)}
+/* Logout is now the same kind of button as Watch Now */
+#stage .logout{top:21px;left:1672px;width:140px;height:48px;padding:0;font-size:16px;font-weight:500;line-height:normal;text-align:center}
+/* Logout: original look, fade only on hover */
+#stage .logout,#stage .logout:hover{background:#545454;box-shadow:none;transform:none;filter:none;will-change:auto;line-height:48px;transition:opacity .4s ease}
+#stage .logout:hover{opacity:.86}
+/* steady card and poster movement */
+#strip .card{top:0;width:145px;height:194px;transform-origin:0 0;transition:transform .8s cubic-bezier(.45,0,.25,1);backface-visibility:hidden;will-change:transform}
+/* the outgoing poster holds its zoom while it fades, instead of snapping back */
+#hero img{backface-visibility:hidden;will-change:transform,opacity;transition:opacity .9s ease,transform 0s linear .9s}
+#hero img.on{transition:opacity .9s ease,transform 12s ease-out}
+@media (prefers-reduced-motion:reduce){#strip .card{transition:none}}
+header::after{display:none}
+/* soft glow with no outline, melting into the card edge */
+#glow::before{box-shadow:inset 0 0 14px rgba(244,124,124,.4),0 0 14px 2px rgba(244,124,124,.6),0 0 34px 8px rgba(244,124,124,.35),0 0 60px 14px rgba(244,124,124,.16)}
+/* slightly bigger logo */
+#stage .logo{font-size:24px;top:23px}
+/* browse library */
+#stage{height:2080px}
+#library{left:108px;top:1134px;width:1704px;display:grid;grid-template-columns:repeat(5,1fr);gap:50px 38px}
+.lib div{height:400px;border-radius:12px;overflow:hidden;transform:translateZ(0);backface-visibility:hidden;transition:transform .45s ease,box-shadow .45s ease}
+.lib img{display:block;width:100%;height:100%;object-fit:cover}
+.lib figcaption{margin-top:12px;font-size:18px;line-height:28px;color:#eee}
+.lib div:hover{transform:translateZ(0) scale(1.04);box-shadow:0 14px 32px rgba(0,0,0,.6)}
+/* smaller library: all seven in one row */
+#stage{height:1540px}
+#library{grid-template-columns:repeat(7,1fr);gap:40px 24px}
+.lib div{height:290px;border-radius:10px}
+.lib figcaption{margin-top:10px;font-size:15px;line-height:22px}
+/* library spacing, bigger names, steady subtle hover */
+#library{top:1145px}
+.lib figcaption{font-size:17px;line-height:24px}
+.lib div,.lib div img{backface-visibility:hidden;will-change:transform}
+.lib div{transform:translate3d(0,0,0);transition:transform .6s ease,box-shadow .6s ease}
+.lib div img{transform:translateZ(0)}
+.lib div:hover{transform:translate3d(0,0,0) scale(1.02);box-shadow:0 10px 22px rgba(0,0,0,.45)}
+/* joined strip: only its two outer ends are rounded */
+/* add to list button on each library poster */
+.lib div{position:relative}
+.add{position:absolute;top:10px;right:10px;width:32px;height:32px;padding:0;border-radius:9px;display:grid;place-items:center;background:rgba(20,20,22,.65);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .35s ease}
+.add svg{display:block}
+.add:hover{background:rgba(20,20,22,.9)}
+/* springy but subtle pop: slight overshoot in, smooth settle out */
+.lib div{transition:transform .35s ease-out,box-shadow .35s ease}
+.lib div:hover{transform:translate3d(0,0,0) scale(1.035);box-shadow:0 12px 26px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.34,1.8,.64,1),box-shadow .35s ease}
+/* highlighted card and glow line up with the middle of the row */
+#stage #strip{height:207px}
+#stage #glow{top:842.5px}
+/* room for a second library row */
+#stage{height:1920px}
+/* show the top of this poster so its title isn't cut off */
+.lib img[src="images/tgwlttlib.png"]{object-position:50% 0}
+/* private movie theater */
+#stage{height:2930px}
+#theater{left:108px;top:1910px;width:1704px}
+#theater h2{font-size:30px;font-weight:500;line-height:40px;margin-bottom:38px}
+#thScreen{position:relative;width:1704px;height:746px;background:#000;border-radius:8px;overflow:hidden}
+#thEmpty{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:300;color:#999}
+#thVideo,#thYt,#thYt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#thVideo[hidden],#thYt[hidden],#thEmpty[hidden]{display:none}
+#thBar{position:relative;display:flex;align-items:center;justify-content:space-between;height:89px;margin-top:20px;padding:0 38px;background:#232324;border-radius:8px}
+.th-group{display:flex;gap:7px}
+#thBar button{width:36px;height:36px;display:grid;place-items:center;background:none;border-radius:6px;font-size:21px;transition:transform .3s ease,background-color .3s ease}
+#thBar button:hover{background:#333336;transform:scale(1.08)}
+#thWho{position:absolute;left:50%;transform:translateX(-50%);font-size:22px;font-weight:300;white-space:nowrap}
+.th-float{position:absolute;bottom:20px;z-index:3;font-size:52px;pointer-events:none;animation:thFloat 1.9s ease-out forwards}
+@keyframes thFloat{0%{opacity:0;transform:translateY(20px) scale(.7)}15%{opacity:1}100%{opacity:0;transform:translateY(-320px) scale(1.15)}}
+#thDim{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.93);z-index:20;opacity:0;pointer-events:none;transition:opacity .5s ease}
+body.lights-off #thDim{opacity:1;pointer-events:auto}
+body.lights-off #theater{z-index:21}
+body.lights-off #theater h2{opacity:.25}
+#thSplash{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;text-align:center;opacity:0;pointer-events:none;transition:opacity .8s ease}
+#thSplash.on{opacity:1}
+#thSplash span{font-size:22px;line-height:32px;letter-spacing:.3em;padding-left:.3em}
+#thSplash strong{font-size:58px;line-height:80px;font-weight:700;margin-top:8px;padding:0 60px}
+.ghost div{height:290px;border-radius:10px;background:#1f1f22}
+.th-float svg{width:64px;height:64px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.lib.playable div{cursor:pointer}
+/* reaction spacing as in the design */
+#thBar .th-group:last-child{gap:5px}
+#thBar .th-emo{font-size:23px;line-height:1}
+/* latest polish */
+#stage .box{background:#222224}
+#stage #glow{display:none}
+#thEmpty{font-size:20px}
+#thWho{font-size:17px}
+#thSplash strong{font-size:44px;line-height:62px;color:#e27575}
+#viewList{left:1672px;top:1076px;width:140px;height:40px;border-radius:8px;background:#545454;font-size:16px;font-weight:500;transition:background-color .35s ease}
+#viewList:hover{background:#6c6c6c}
+#profile{position:absolute;left:1608px;top:21px;width:48px;height:48px;padding:0;border-radius:50%;background:#545454;display:grid;place-items:center}
+/* icon-only profile and list buttons, bigger title, steady theater icons */
+#profile{background:none;border-radius:6px}
+#profile svg{width:30px;height:30px}
+#viewList,#viewList:hover{left:1772px;width:40px;height:40px;padding:0;background:none;display:grid;place-items:center}
+#viewList:hover{opacity:.7}
+#thSplash strong{font-size:64px;line-height:86px}
+#thBar button:hover{transform:none}
+#thBar svg{display:block}
+/* gentler floating reactions */
+.th-float{font-size:34px;animation:thFloat 4.4s ease-out forwards}
+/* now playing colours */
+#thSplash span{color:#e27575}
+#thSplash strong{color:#fff}
+/* keep the Tamako title visible on its slide card */
+#strip .card[src="images/tlslib.png"]{object-position:50% 0}
+/* only the highlighted card is at full brightness */
+#strip .card{filter:brightness(1);transition:transform .8s cubic-bezier(.45,0,.25,1),filter .8s ease}
+#strip .card.dim{filter:brightness(.72)}
+/* reactions: a bit bigger and quicker */
+.th-float{font-size:42px;animation:thFloat 3s ease-out forwards}
+/* screen corners match the library posters */
+#thScreen{border-radius:10px;transform:translateZ(0)}
+</style>
+</head>
+<body>
+<div id="stage">
+<header>
+<a class="logo" href="movies.html"><b>Dear Both.</b> movies.</a>
+<nav><a href="home.html" data-text="Home"><span>Home</span></a><a href="#" data-text="Scrapbook"><span>Scrapbook</span></a><a href="movies.html" class="active" data-text="Movies"><span>Movies</span></a><a href="#" data-text="Doodles"><span>Doodles</span></a><a href="#" data-text="Music"><span>Music</span></a><a href="#" data-text="Games"><span>Games</span></a><a href="#" data-text="Open When"><span>Open When</span></a><a href="#" data-text="About"><span>About</span></a></nav>
+<a class="logout" href="index.html">Logout</a>
+</header>
+<div id="hero"><img class="fade" src="images/ynposter.png" alt="Your Name"><img class="fade" src="images/wwyposter.png" alt="Weathering With You"><img class="fade" src="images/tgowposter.png" alt="The Garden of Words"><img class="fade" src="images/asvposter.png" alt="A Silent Voice"><img class="fade" src="images/jtfposter.png" alt="Josee, the Tiger and the Fish"><img class="fade" src="images/tlsposter.png" alt="Tamako Love Story"><img class="fade" src="images/fcpsposter.png" alt="5 Centimeters per Second"></div>
+<div class="fade info"><h1>Your Name</h1><div class="pills"><span style="width:67px">★ 8.4</span><span style="width:67px">2016</span><span style="width:72px">Movie</span></div><p>Your Name follows Tokyo student Taki and rural girl Mitsuha, who mysteriously begin swapping bodies and navigating each other’s lives while seeking to understand their connection. Its inventive animation, emotional storytelling, memorable music, and blend of romance, fantasy, and mystery make it highly recommended.</p></div><div class="fade info"><h1>Weathering With You</h1><div class="pills"><span style="width:67px">★ 7.5</span><span style="width:67px">2019</span><span style="width:72px">Movie</span></div><p>Runaway high school student Hodaka arrives in a rain-soaked Tokyo and meets Hina, a girl who can clear the sky by praying. Their small business selling sunshine soon becomes a story of love and sacrifice, told with breathtaking skies, vivid city detail, and a soaring soundtrack.</p></div><div class="fade info"><h1>The Garden of Words</h1><div class="pills"><span style="width:67px">★ 7.4</span><span style="width:67px">2013</span><span style="width:72px">Movie</span></div><p>On rainy mornings, aspiring shoemaker Takao skips class and meets a mysterious woman in a quiet Tokyo garden. As the rainy season passes, their gentle talks help them both find the strength to move forward. Short, tender, and beautifully drawn, it makes every raindrop feel alive.</p></div><div class="fade info"><h1>A Silent Voice</h1><div class="pills"><span style="width:67px">★ 8.1</span><span style="width:67px">2016</span><span style="width:72px">Movie</span></div><p>Shoya, who once bullied his deaf classmate Shoko, seeks her out years later to make amends. As old friendships resurface, both struggle with guilt and self-doubt. It is a moving story about forgiveness, connection, and learning to truly listen to the people around you.</p></div><div class="fade info"><h1>Josee, the Tiger and the Fish</h1><div class="pills"><span style="width:67px">★ 7.6</span><span style="width:67px">2020</span><span style="width:72px">Movie</span></div><p>Tsuneo, a student saving to study abroad, becomes a caretaker for Josee, a sharp-tongued young artist who uses a wheelchair. Though they clash at first, together they venture into the outside world, in a warm and colorful story about dreams, courage, independence, and love.</p></div><div class="fade info"><h1>Tamako Love Story</h1><div class="pills"><span style="width:67px">★ 7.3</span><span style="width:67px">2014</span><span style="width:72px">Movie</span></div><p>As high school nears its end, cheerful Tamako, daughter of a mochi shop owner, is caught off guard when her childhood friend Mochizo confesses his love before leaving for Tokyo. A sweet, sincere story about growing up, changing feelings, and finding the words to answer.</p></div><div class="fade info"><h1>5 Centimeters per Second</h1><div class="pills"><span style="width:67px">★ 7.5</span><span style="width:67px">2007</span><span style="width:72px">Movie</span></div><p>Takaki and Akari are close childhood friends until a family move pulls them apart. Told in three short chapters across the years, it follows how distance and time change their feelings. A quiet, bittersweet story about first love and letting go, framed by stunning skies and falling cherry blossoms.</p></div>
+<button class="btn" style="left:108px;background:#f47c7c">Watch Now</button>
+<button class="btn" style="left:292px;background:#545454">+ Add to list</button>
+<h2>Continue Watching</h2>
+<span class="round" style="left:510px"><svg width="10" height="16" fill="none" stroke="#555" stroke-width="2"><path d="M8 2 2 8l6 6"/></svg></span>
+<span class="round" style="left:558px"><svg width="10" height="16" fill="none" stroke="#555" stroke-width="2"><path d="m2 2 6 6-6 6"/></svg></span>
+<div class="box">Nothing here yet.</div>
+<span class="cap" style="left:108px;font-size:20px">No Name</span>
+<span class="cap" style="left:391px;font-size:16px">0m left</span>
+<h2 style="top:1076px">Browse Library</h2>
+<span class="round" style="left:510px;top:1078px"><svg width="10" height="16" fill="none" stroke="#555" stroke-width="2"><path d="M8 2 2 8l6 6"/></svg></span>
+<span class="round" style="left:558px;top:1078px"><svg width="10" height="16" fill="none" stroke="#555" stroke-width="2"><path d="m2 2 6 6-6 6"/></svg></span>
+<section id="library">
+<figure class="lib"><div><img src="images/ynlib.png" alt="Your Name"><button type="button" class="add" aria-label="Add to list" title="Add to list"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></button></div><figcaption>Your Name</figcaption></figure>
+<figure class="lib"><div><img src="images/wwylib.png" alt="Weathering With You"><button type="button" class="add" aria-label="Add to list" title="Add to list"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></button></div><figcaption>Weathering With You</figcaption></figure>
+<figure class="lib"><div><img src="images/asvlib.png" alt="A Silent Voice"><button type="button" class="add" aria-label="Add to list" title="Add to list"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></button></div><figcaption>A Silent Voice</figcaption></figure>
+<figure class="lib"><div><img src="images/tlslib.png" alt="Tamako Love Story"><button type="button" class="add" aria-label="Add to list" title="Add to list"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></button></div><figcaption>Tamako Love Story</figcaption></figure>
+<figure class="lib"><div><img src="images/tgowlib.png" alt="The Garden of Words"><button type="button" class="add" aria-label="Add to list" title="Add to list"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></button></div><figcaption>The Garden of Words</figcaption></figure>
+<figure class="lib"><div><img src="images/jtflib.png" alt="Josee, the Tiger and the Fish"><button type="button" class="add" aria-label="Add to list" title="Add to list"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></button></div><figcaption>Josee, the Tiger and the Fish</figcaption></figure>
+<figure class="lib"><div><img src="images/fcpslib.png" alt="5 Centimeters per Second"><button type="button" class="add" aria-label="Add to list" title="Add to list"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></button></div><figcaption>5 Centimeters per Second</figcaption></figure><figure class="lib"><div><img src="images/tgwlttlib.png" alt="The Girl Who Leapt Through Time"><button type="button" class="add" aria-label="Add to list" title="Add to list"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></button></div><figcaption>The Girl Who Leapt Through Time</figcaption></figure>
+<figure class="ghost" aria-hidden="true"><div></div></figure>
+<figure class="ghost" aria-hidden="true"><div></div></figure>
+<figure class="ghost" aria-hidden="true"><div></div></figure>
+<figure class="ghost" aria-hidden="true"><div></div></figure>
+<figure class="ghost" aria-hidden="true"><div></div></figure>
+<figure class="ghost" aria-hidden="true"><div></div></figure>
+</section>
+<section id="theater">
+<h2>Private Movie Theater</h2>
+<div id="thScreen"><div id="thEmpty">Please select a movie to begin.</div><div id="thSplash" aria-live="polite"><span>NOW PLAYING</span><strong id="thName"></strong></div><video id="thVideo" controls playsinline hidden></video><div id="thYt" hidden></div></div>
+<div id="thBar"><div class="th-group"><button type="button" id="thBack" aria-label="Back 10 seconds" title="Back 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M11.500 6 3.500 12l8 6zM20.500 6l-8 6 8 6z"/></svg></button><button type="button" id="thPlay" aria-label="Play" title="Play"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="p" d="M7 4.500 19 12 7 19.500z" fill="#fff"/><path class="q" style="display:none" d="M8 5v14M16 5v14" stroke-width="3.600"/></svg></button><button type="button" id="thFwd" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3.500 6l8 6-8 6zM12.500 6l8 6-8 6z"/></svg></button><button type="button" id="thSync" aria-label="Sync" title="Sync"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5"/></svg></button><button type="button" id="thLights" aria-label="Toggle lights" title="Toggle lights"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="sun" style="display:none"><circle cx="12" cy="12" r="4" fill="#fff"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g><path class="moon" d="M153 58.500A80 80 0 1 0 230.500 169A67.500 67.500 0 0 1 153 58.500Z" transform="translate(12 12) scale(.12) translate(-154 -138)" fill="#fff" stroke="none"/></svg></button><button type="button" id="thMute" aria-label="Unmute" title="Unmute"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z" fill="#fff"/><path class="x" d="m16 9 6 6m0-6-6 6"/><path class="w" style="display:none" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg></button><button type="button" id="thFull" aria-label="Fullscreen" title="Fullscreen"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6"/></svg></button></div><span id="thWho" aria-live="polite">No one is watching.</span><div class="th-group"><button type="button" class="th-emo" data-i="0" aria-label="Crying" title="Crying">😭</button><button type="button" class="th-emo" data-i="1" aria-label="Playful" title="Playful">😝</button><button type="button" class="th-emo" data-i="2" aria-label="Laughing" title="Laughing">😆</button><button type="button" class="th-emo" data-i="3" aria-label="Sad" title="Sad">😞</button><button type="button" class="th-emo" data-i="4" aria-label="Emotional" title="Emotional">🥹</button><button type="button" class="th-emo" data-i="5" aria-label="Upset" title="Upset">☹️</button></div></div>
+</section>
+<h3>Featured Movies</h3>
+<button class="arrow" id="prev" aria-label="Previous movie" style="left:938px"><svg width="18" height="28" fill="none" stroke="#fff" stroke-width="3"><path d="M15 3 4 14l11 11"/></svg></button>
+<div id="strip"></div>
+<div id="glow"></div>
+<button class="arrow" id="next" aria-label="Next movie" style="left:1784px"><svg width="18" height="28" fill="none" stroke="#fff" stroke-width="3"><path d="m3 3 11 11L3 25"/></svg></button>
+</div>
+<script>
+const keys=['yn', 'wwy', 'tgow', 'asv', 'jtf', 'tls', 'fcps'];
+const names=['Your Name', 'Weathering With You', 'The Garden of Words', 'A Silent Voice', 'Josee, the Tiger and the Fish', 'Tamako Love Story', '5 Centimeters per Second'];
+const N=keys.length, strip=document.getElementById('strip');
+const heroes=document.querySelectorAll('#hero img'), infos=document.querySelectorAll('.info');
+let current=0, cards=[], timer;
+
+function place(c){
+  const s=c.slot, big=s===0;
+  c.el.classList.toggle('dim',!big);
+  const x=s>0?145+(s-1)*126:s*126;
+  c.el.style.transform=big?'translate3d(0,12.5px,0) scale(1,1)':`translate3d(${x}px,25.5px,0) scale(${126/145},${168/194})`;
+}
+function make(movie,slot){
+  const el=document.createElement('img');
+  el.className='card'; el.src=`images/${keys[movie]}${keys[movie]==='tls'?'lib':'card'}.png`; el.alt=names[movie]; el.tabIndex=0;
+  const c={el,movie,slot};
+  el.onclick=()=>{ if(c.slot>0&&c.slot<N){ if(!busy){ move(c.slot); restart(); } } };
+  el.onkeydown=e=>{ if(e.key==='Enter') el.click(); };
+  place(c); strip.appendChild(el); cards.push(c);
+}
+// steps > 0 slides left, steps < 0 slides right
+let busy=false;
+function move(steps){
+  if(busy) return;
+  busy=true; setTimeout(()=>busy=false,900);
+  const n=Math.abs(steps);
+  for(let i=0;i<n;i++){
+    if(steps>0) make((current+i)%N, N+i);      // copy waits behind the right edge
+    else make((current-1-i+N*2)%N, -1-i);      // copy waits behind the left edge
+  }
+  strip.offsetWidth;                            // apply start positions first
+  current=((current+steps)%N+N)%N;
+  cards.forEach(c=>{ c.slot-=steps; place(c); });
+  cards=cards.filter(c=>{
+    const gone=c.slot<0||c.slot>=N;
+    if(gone){ c.el.tabIndex=-1; setTimeout(()=>c.el.remove(),850); }
+    return !gone;
+  });
+  show();
+}
+const glow=document.getElementById('glow');
+let glowTimer;
+function bloom(){ glow.classList.remove('on'); clearTimeout(glowTimer); glowTimer=setTimeout(()=>glow.classList.add('on'),850); }
+function show(){
+  heroes.forEach((h,i)=>h.classList.toggle('on',i===current));
+  infos.forEach((t,i)=>t.classList.toggle('on',i===current));
+  bloom();
+}
+function restart(){ clearInterval(timer); timer=setInterval(()=>{ if(!document.hidden) move(1); },6000); }
+
+// random movie on each visit, never the same twice in a row
+let last=-1;
+try{ last=Number(localStorage.getItem('lastMovie')??-1); }catch(e){}
+do{ current=Math.floor(Math.random()*N); }while(current===last);
+try{ localStorage.setItem('lastMovie',current); }catch(e){}
+keys.forEach((_,i)=>make((current+i)%N,i));
+document.getElementById('next').onclick=()=>{ if(!busy){ move(1); restart(); } };
+document.getElementById('prev').onclick=()=>{ if(!busy){ move(-1); restart(); } };
+document.querySelectorAll('nav a[href="#"]').forEach(a=>a.onclick=e=>e.preventDefault());
+function fit(){ document.getElementById('stage').style.zoom=document.documentElement.clientWidth/1920; }
+addEventListener('resize',fit); fit();
+// wait for the first poster, then animate it in
+function intro(){
+  heroes[current].decode().catch(()=>{}).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{ show(); restart(); })));
+}
+intro();
+addEventListener('pageshow',e=>{ // coming back with the Back button
+  if(!e.persisted) return;
+  clearInterval(timer);
+  [...heroes,...infos].forEach(x=>x.classList.remove('on'));
+  intro();
+});
+</script>
+<div id="thDim"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ===== Private Movie Theater =====
+(()=>{
+const $=id=>document.getElementById(id);
+const video=$('thVideo'), ytBox=$('thYt'), screenBox=$('thScreen');
+const db=window.supabase?window.supabase.createClient('https://dimemfwskdtjejdsvddh.supabase.co','sb_publishable_9sG_hagzVDZMi-ARLCM7Ow_KIEAkNiP'):null;
+
+// who is on this device: set by login later, or movies.html?user=aarti for now
+const param=new URLSearchParams(location.search).get('user');
+if(param) sessionStorage.setItem('dearBothUser',param);
+const me=(sessionStorage.getItem('dearBothUser')||'').trim().toLowerCase()==='aarti'?'Aarti':'Aadarsh';
+const myId=Math.random().toString(36).slice(2);
+
+let movie='', type='', yt=null, channel=null, online=false, quiet=0, muted=false, pending=null;
+const key=t=>String(t).toLowerCase().replace(/\.(mp4|mkv|webm|mov)$/,'').replace(/[^a-z0-9]/g,'');
+let catalog=[];
+const find=name=>{ const k=key(name); return catalog.find(m=>key(m.title)===k)||catalog.find(m=>key(m.title)&&(key(m.title).includes(k)||k.includes(key(m.title)))); };
+
+const ready=db?db.from('movies').select('title, video_url').then(({data,error})=>{
+  if(error){ console.error('Could not load movies',error); return; }
+  catalog=(data||[]).filter(m=>m.title&&m.video_url);
+  document.querySelectorAll('.lib').forEach(f=>f.classList.toggle('playable',!!find(f.querySelector('figcaption').textContent)));
+}):Promise.resolve();
+
+function ytId(u){ const m=String(u).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/); return m?m[1]:null; }
+let ytApi;
+function loadYtApi(){
+  return ytApi||(ytApi=new Promise(res=>{
+    if(window.YT&&YT.Player) return res();
+    window.onYouTubeIframeAPIReady=res;
+    const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+  }));
+}
+const time=()=>type==='yt'?(yt&&yt.getCurrentTime?yt.getCurrentTime():0):video.currentTime;
+const playing=()=>type==='yt'?!!(yt&&yt.getPlayerState&&yt.getPlayerState()===1):!video.paused;
+const snapshot=()=>({movie,playing:playing(),time:time()});
+function send(event,data={}){ if(online) channel.send({type:'broadcast',event,payload:{...data,from:myId}}); }
+function announce(){ if(!online) return; movie?channel.track({name:me,movie}):channel.untrack(); }
+
+function apply(s){
+  if(!s||s.movie!==movie) return;
+  if(type==='yt'&&!(yt&&yt.seekTo)){ pending=s; return; }
+  if(type==='file'&&video.readyState<1){ pending=s; return; }
+  quiet=Date.now()+900;
+  if(Math.abs(time()-s.time)>1.2) type==='yt'?yt.seekTo(s.time,true):video.currentTime=s.time;
+  if(type==='yt') s.playing?yt.playVideo():yt.pauseVideo();
+  else if(s.playing) video.play().catch(()=>{ setMuted(true); video.play().catch(()=>{}); });
+  else video.pause();
+}
+const report=()=>{ if(movie&&Date.now()>quiet) send('state',snapshot()); };
+
+async function load(name){
+  await ready;
+  const item=find(name); if(!item) return false;
+  movie=name; pending=null; quiet=Date.now()+1500;
+  $('thEmpty').hidden=true;
+  showSplash(name);
+  const id=ytId(item.video_url);
+  if(id){
+    type='yt'; video.pause(); video.hidden=true; ytBox.hidden=false;
+    await loadYtApi();
+    if(movie!==name) return true;
+    if(yt&&yt.cueVideoById) yt.cueVideoById(id);
+    else if(!yt){
+      ytBox.innerHTML='<div></div>';
+      yt=new YT.Player(ytBox.firstChild,{videoId:id,playerVars:{rel:0,playsinline:1},events:{
+        onReady:()=>{ setMuted(muted); if(pending){ const s=pending; pending=null; apply(s); } },
+        onStateChange:e=>{ playIcon(); if(e.data===1||e.data===2) report(); }}});
+    }
+  }else{
+    type='file'; if(yt&&yt.stopVideo) yt.stopVideo(); ytBox.hidden=true; video.hidden=false;
+    video.src=item.video_url; setMuted(muted);
+  }
+  announce();
+  return true;
+}
+
+let splashTimer;
+function hideSplash(){ clearTimeout(splashTimer); $('thSplash').classList.remove('on'); }
+function showSplash(name){
+  clearTimeout(splashTimer); $('thName').textContent=name; $('thSplash').classList.add('on');
+  splashTimer=setTimeout(hideSplash,4000);
+}
+
+// chosen on this device
+async function choose(name){
+  await ready;
+  if(!find(name)) return;            // not available yet: do nothing
+  $('theater').scrollIntoView({behavior:'smooth',block:'center'});
+  if(name===movie) return;
+  const together=others().some(p=>p.movie===name);
+  await load(name);
+  together?send('ask'):send('load',{movie:name});
+}
+function others(){ return channel?Object.entries(channel.presenceState()).filter(([id])=>id!==myId).flatMap(([,v])=>v):[]; }
+function showWho(){
+  const list=Object.values(channel.presenceState()).flat();
+  const who=['Aadarsh','Aarti'].filter(n=>list.some(p=>p.name===n));
+  // status text stays static until it is wired up
+}
+const FACES=["😭", "😝", "😆", "😞", "🥹", "☹️"];
+function float(i){
+  if(!FACES[i]) return;
+  const s=document.createElement('span'); s.className='th-float'; s.textContent=FACES[i];
+  s.style.left=(8+Math.random()*80)+'%'; screenBox.appendChild(s); setTimeout(()=>s.remove(),3000);
+}
+
+if(db){
+  channel=db.channel('dearboth-private-theater',{config:{presence:{key:myId}}});
+  channel.on('presence',{event:'sync'},showWho)
+  .on('broadcast',{event:'load'},({payload:p})=>{ if(movie) load(p.movie); })
+  .on('broadcast',{event:'state'},({payload:p})=>apply(p))
+  .on('broadcast',{event:'ask'},()=>{ if(movie) send('state',snapshot()); })
+  .on('broadcast',{event:'join'},()=>{ if(movie) send('offer',snapshot()); })
+  .on('broadcast',{event:'offer'},async({payload:p})=>{ if(!movie&&joining){ joining=false; if(await load(p.movie)) apply(p); } })
+  .on('broadcast',{event:'reaction'},({payload:p})=>float(p.i))
+  .subscribe(status=>{ online=status==='SUBSCRIBED'; if(online) announce(); });
+}
+
+let joining=false;
+video.addEventListener('loadedmetadata',()=>{ if(pending){ const s=pending; pending=null; apply(s); } });
+['play','pause','seeked'].forEach(n=>video.addEventListener(n,report));
+video.addEventListener('volumechange',()=>{ muted=video.muted; icon(); });
+// YouTube has no seek event, so watch for jumps
+let last=0;
+setInterval(()=>{ if(type!=='yt'||!movie) return; const t=time(); if(Math.abs(t-last-(playing()?1:0))>2.5) report(); last=t; },1000);
+
+function icon(){
+  const b=$('thMute'); b.querySelector('.x').style.display=muted?'':'none'; b.querySelector('.w').style.display=muted?'none':'';
+  b.title=muted?'Unmute':'Mute'; b.setAttribute('aria-label',b.title);
+}
+function setMuted(m){ muted=m; video.muted=m; if(yt&&yt.mute) m?yt.mute():yt.unMute(); icon(); }
+
+function lights(off){
+  document.body.classList.toggle('lights-off',off);
+  const b=$('thLights'); b.querySelector('.sun').style.display=off?'':'none'; b.querySelector('.moon').style.display=off?'none':'';
+  b.title=off?'Lights on':'Lights off'; b.setAttribute('aria-label',b.title);
+}
+function playIcon(){
+  const b=$('thPlay'), on=!!movie&&playing();
+  b.querySelector('.p').style.display=on?'none':''; b.querySelector('.q').style.display=on?'':'none';
+  b.title=on?'Pause':'Play'; b.setAttribute('aria-label',b.title);
+}
+function jump(s){
+  if(!movie) return;
+  hideSplash();
+  const t=Math.max(0,time()+s);
+  if(type==='yt'){ if(yt&&yt.seekTo) yt.seekTo(t,true); }
+  else video.currentTime=t;
+}
+$('thBack').onclick=()=>jump(-10);
+$('thFwd').onclick=()=>jump(10);
+$('thPlay').onclick=()=>{
+  if(!movie) return;
+  hideSplash();
+  if(type==='yt'){ if(yt&&yt.playVideo) playing()?yt.pauseVideo():yt.playVideo(); }
+  else video.paused?video.play().catch(()=>{}):video.pause();
+};
+['play','pause','ended','emptied'].forEach(n=>video.addEventListener(n,playIcon));
+// sync: share my position, or join whoever is already watching
+$('thSync').onclick=()=>{ if(movie) send('state',snapshot()); else { joining=true; send('join'); } };
+$('thLights').onclick=()=>lights(!document.body.classList.contains('lights-off'));
+$('thDim').onclick=()=>lights(false);
+addEventListener('keydown',e=>{ if(e.key==='Escape') lights(false); });
+$('thMute').onclick=()=>setMuted(!muted);
+icon();
+$('thFull').onclick=()=>{ if(document.fullscreenElement) document.exitFullscreen(); else if(screenBox.requestFullscreen) screenBox.requestFullscreen(); else if(video.webkitEnterFullscreen) video.webkitEnterFullscreen(); };
+document.querySelectorAll('.th-emo').forEach(b=>b.onclick=()=>{ float(+b.dataset.i); send('reaction',{i:+b.dataset.i}); });
+
+document.querySelector('#stage>button[style*="f47c7c"]').addEventListener('click',()=>choose(names[current]));
+document.querySelectorAll('.lib').forEach(f=>f.querySelector('div').addEventListener('click',e=>{
+  if(!e.target.closest('.add')) choose(f.querySelector('figcaption').textContent);
+}));
+})();
+</script>
+</body>
+</html>
