@@ -164,10 +164,6 @@ header::after{display:none}
 body.lights-off #thDim{opacity:1;pointer-events:auto}
 body.lights-off #theater{z-index:21}
 body.lights-off #theater h2{opacity:.25}
-#thSplash{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;text-align:center;opacity:0;pointer-events:none;transition:opacity .8s ease}
-#thSplash.on{opacity:1}
-#thSplash span{font-size:22px;line-height:32px;letter-spacing:.3em;padding-left:.3em}
-#thSplash strong{font-size:58px;line-height:80px;font-weight:700;margin-top:8px;padding:0 60px}
 .ghost div{height:290px;border-radius:10px;background:#1f1f22}
 .th-float svg{width:64px;height:64px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
 .lib.playable div{cursor:pointer}
@@ -179,7 +175,6 @@ body.lights-off #theater h2{opacity:.25}
 #stage #glow{display:none}
 #thEmpty{font-size:20px}
 #thWho{font-size:17px}
-#thSplash strong{font-size:44px;line-height:62px;color:#e27575}
 #viewList{left:1672px;top:1076px;width:140px;height:40px;border-radius:8px;background:#545454;font-size:16px;font-weight:500;transition:background-color .35s ease}
 #viewList:hover{background:#6c6c6c}
 #profile{position:absolute;left:1608px;top:21px;width:48px;height:48px;padding:0;border-radius:50%;background:#545454;display:grid;place-items:center}
@@ -188,14 +183,11 @@ body.lights-off #theater h2{opacity:.25}
 #profile svg{width:30px;height:30px}
 #viewList,#viewList:hover{left:1772px;width:40px;height:40px;padding:0;background:none;display:grid;place-items:center}
 #viewList:hover{opacity:.7}
-#thSplash strong{font-size:64px;line-height:86px}
 #thBar button:hover{transform:none}
 #thBar svg{display:block}
 /* gentler floating reactions */
 .th-float{font-size:34px;animation:thFloat 4.4s ease-out forwards}
 /* now playing colours */
-#thSplash span{color:#e27575}
-#thSplash strong{color:#fff}
 /* keep the Tamako title visible on its slide card */
 #strip .card[src="images/tlslib.png"]{object-position:50% 0}
 /* only the highlighted card is at full brightness */
@@ -275,6 +267,14 @@ body.lights-off #theater h2{opacity:.25}
 /* Josee has black bars inside the file: zoom past them, which also drops the top one */
 #thVideo.crop{transform:scale(1.345)}
 #thScreen:fullscreen #thVideo.crop{transform:none;clip-path:inset(12.8% 0 0 0)}
+/* Josee's saved picture has black strips: zoom past them, keep the progress bar on top */
+.cw-pic{overflow:hidden}
+.cw-pic img.trim{transform:scale(1.25)}
+.cw-bar{z-index:1}
+/* loading spinner */
+#thSpin{position:absolute;left:50%;top:50%;z-index:3;width:64px;height:64px;margin:-32px 0 0 -32px;border:5px solid transparent;border-top-color:#f47c7c;border-right-color:#f47c7c;border-radius:50%;pointer-events:none;animation:thSpin 1.4s linear infinite}
+#thSpin[hidden]{display:none}
+@keyframes thSpin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -315,7 +315,7 @@ body.lights-off #theater h2{opacity:.25}
 </section>
 <section id="theater">
 <h2>Private Movie Theater</h2>
-<div id="thScreen"><div id="thEmpty">Please select a movie to begin.</div><div id="thSplash" aria-live="polite"><span>NOW PLAYING</span><strong id="thName"></strong></div><video id="thVideo" playsinline disablepictureinpicture hidden></video><div id="thYt" hidden></div><div id="thUi" tabindex="0" aria-label="Video player" hidden><div id="thCtl"><div id="thTime">0:00 / 0:00</div><input type="range" id="thSeek" min="0" max="1000" value="0" aria-label="Seek"></div></div></div>
+<div id="thScreen"><div id="thEmpty">Please select a movie to begin.</div><div id="thSpin" role="status" aria-label="Loading" hidden></div><video id="thVideo" playsinline disablepictureinpicture hidden></video><div id="thYt" hidden></div><div id="thUi" tabindex="0" aria-label="Video player" hidden><div id="thCtl"><div id="thTime">0:00 / 0:00</div><input type="range" id="thSeek" min="0" max="1000" value="0" aria-label="Seek"></div></div></div>
 <div id="thBar"><div class="th-group"><button type="button" id="thBack" aria-label="Back 10 seconds" title="Back 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M11.500 6 3.500 12l8 6zM20.500 6l-8 6 8 6z"/></svg></button><button type="button" id="thPlay" aria-label="Play" title="Play"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="p" d="M7 4.500 19 12 7 19.500z" fill="#fff"/><path class="q" style="display:none" d="M8 5v14M16 5v14" stroke-width="3.600"/></svg></button><button type="button" id="thFwd" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3.500 6l8 6-8 6zM12.500 6l8 6-8 6z"/></svg></button><button type="button" id="thSync" aria-label="Sync" title="Sync"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5"/></svg></button><button type="button" id="thLights" aria-label="Toggle lights" title="Toggle lights"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="sun" style="display:none"><circle cx="12" cy="12" r="4" fill="#fff"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g><path class="moon" d="M153 58.500A80 80 0 1 0 230.500 169A67.500 67.500 0 0 1 153 58.500Z" transform="translate(12 12) scale(.12) translate(-154 -138)" fill="#fff" stroke="none"/></svg></button><button type="button" id="thMute" aria-label="Unmute" title="Unmute"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z" fill="#fff"/><path class="x" d="m16 9 6 6m0-6-6 6"/><path class="w" style="display:none" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg></button><button type="button" id="thFull" aria-label="Fullscreen" title="Fullscreen"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6"/></svg></button><button type="button" id="thQuit" aria-label="Quit movie" title="Quit movie"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><span id="thWho" aria-live="polite">No one is watching.</span><div class="th-group"><button type="button" class="th-emo" data-i="0" aria-label="Crying" title="Crying">😭</button><button type="button" class="th-emo" data-i="1" aria-label="Playful" title="Playful">😝</button><button type="button" class="th-emo" data-i="2" aria-label="Laughing" title="Laughing">😆</button><button type="button" class="th-emo" data-i="3" aria-label="Sad" title="Sad">😞</button><button type="button" class="th-emo" data-i="4" aria-label="Emotional" title="Emotional">🥹</button><button type="button" class="th-emo" data-i="5" aria-label="Upset" title="Upset">☹️</button></div></div>
 </section>
 <section id="ourList">
@@ -469,7 +469,7 @@ async function load(name,start=0){
   startAt=start; movie=name; left=false; pending=null; quiet=Date.now()+1500;
   lockControls();
   $('thEmpty').hidden=true;
-  showSplash(name);
+  showSplash();
   const id=ytId(item.video_url);
   videoId=id||'';
   if(id){
@@ -491,18 +491,28 @@ async function load(name,start=0){
   return true;
 }
 
-let splashTimer;
-function hideSplash(){ clearTimeout(splashTimer); $('thSplash').classList.remove('on'); }
-function showSplash(name){
-  clearTimeout(splashTimer); $('thName').textContent=name; $('thSplash').classList.add('on');
-  splashTimer=setTimeout(hideSplash,4000);
+function hideSplash(){ $('thSpin').hidden=true; }
+function showSplash(){ $('thSpin').hidden=false; }
+// spin while the movie is loading or buffering
+function buffering(){
+  if(!movie) return false;
+  if(type==='yt') return !(yt&&yt.getPlayerState)||yt.getPlayerState()===3;
+  return !video.error&&(video.seeking||(video.readyState<3&&(!video.paused||video.networkState===2)));
+}
+setInterval(()=>{ $('thSpin').hidden=!buffering(); },200);
+
+// put the screen and its bar just under the top bar, with the heading tucked behind it
+function showTheater(){
+  const z=document.documentElement.clientWidth/1920;        // same scale as the stage
+  const gap=44;                                             // bigger = screen sits lower   // 90: top bar, 855: screen + controls
+  scrollTo({top:scrollY+screenBox.getBoundingClientRect().top-(90+gap)*z,behavior:'smooth'});
 }
 
 // chosen on this device
 async function choose(name){
   await ready; await progressReady;
   if(!find(name)) return;            // not available yet: do nothing
-  $('theater').scrollIntoView({behavior:'smooth',block:'center'});
+  showTheater();
   if(name===movie) return;
   const together=others().some(p=>p.movie===name);
   const start=together?0:resumePoint(name);   // if they're already on it, follow them instead
@@ -602,7 +612,7 @@ const cwCards=new Map();
 function grabFrame(){
   if(type!=='file'||video.readyState<2||!video.videoWidth) return null;
   const c=document.createElement('canvas'); c.width=720; c.height=370;
-  const s=Math.max(c.width/video.videoWidth,c.height/video.videoHeight), w=video.videoWidth*s, h=video.videoHeight*s;
+    const s=Math.max(c.width/video.videoWidth,c.height/video.videoHeight), w=video.videoWidth*s, h=video.videoHeight*s;
   const g=c.getContext('2d'); g.imageSmoothingQuality='high';
   try{ g.drawImage(video,(c.width-w)/2,(c.height-h)/2,w,h); return c.toDataURL('image/jpeg',.85); }
   catch(e){ return null; }            // the video's host doesn't allow it
@@ -658,6 +668,7 @@ function renderProgress(){
     const mins=Math.max(1,Math.round((r.duration_seconds-r.position_seconds)/60));
     const img=card.querySelector('img'), src=r.frame||picture(r.title);
     if(img.getAttribute('src')!==src) img.src=src;
+    img.classList.toggle('trim',!!r.frame&&/josee/i.test(r.title));   // hide the file's black bars
     card.title='Last watched by '+r.updated_by;
     card.querySelector('i').style.width=(100*r.position_seconds/r.duration_seconds)+'%';
     const [name,left]=card.querySelectorAll('.cw-cap span');
@@ -679,7 +690,7 @@ $('cwNext').onclick=()=>page(1);
 function resume(title){
   const item=find(title);
   if(movie&&find(movie)===item){      // already open: just go there
-    $('theater').scrollIntoView({behavior:'smooth',block:'center'});
+    showTheater();
     const t=resumePoint(title);
     if(!playing()&&Math.abs(time()-t)>2) jump(t-time());
     return;
