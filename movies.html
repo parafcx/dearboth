@@ -257,6 +257,24 @@ body.lights-off #theater h2{opacity:.25}
 .btn.tap{animation:tap .3s ease}
 @media (prefers-reduced-motion:reduce){.btn.tap{animation:none}}
 #stage>.btn[style*="545454"]{display:flex;align-items:center;justify-content:center;gap:10px}
+/* our own player controls */
+#thScreen video::-webkit-media-controls{display:none!important}
+#thUi{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;outline:none}
+#thUi[hidden]{display:none}
+#thCtl{padding:60px 30px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));cursor:default;transition:opacity .3s}
+#thUi.idle{cursor:none}
+#thUi.idle #thCtl{opacity:0;pointer-events:none}
+#thSeek{-webkit-appearance:none;appearance:none;height:28px;background:none;cursor:pointer;margin:0}
+#thSeek{display:block;width:100%}
+#thSeek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f47c7c var(--p,0%),rgba(255,255,255,.28) var(--p,0%))}
+#thSeek::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.28)}
+#thSeek::-moz-range-progress{height:6px;border-radius:3px;background:#f47c7c}
+#thSeek::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:6px;margin-top:0;opacity:0;border-radius:50%;background:#fff}
+#thSeek::-moz-range-thumb{width:1px;height:6px;opacity:0;border:0;border-radius:50%;background:#fff}
+#thTime{color:#fff;font-family:inherit;font-size:18px;font-weight:300;line-height:26px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+/* Josee has black bars inside the file: zoom past them, which also drops the top one */
+#thVideo.crop{transform:scale(1.345)}
+#thScreen:fullscreen #thVideo.crop{transform:none;clip-path:inset(12.8% 0 0 0)}
 </style>
 </head>
 <body>
@@ -297,7 +315,7 @@ body.lights-off #theater h2{opacity:.25}
 </section>
 <section id="theater">
 <h2>Private Movie Theater</h2>
-<div id="thScreen"><div id="thEmpty">Please select a movie to begin.</div><div id="thSplash" aria-live="polite"><span>NOW PLAYING</span><strong id="thName"></strong></div><video id="thVideo" controls playsinline hidden></video><div id="thYt" hidden></div></div>
+<div id="thScreen"><div id="thEmpty">Please select a movie to begin.</div><div id="thSplash" aria-live="polite"><span>NOW PLAYING</span><strong id="thName"></strong></div><video id="thVideo" playsinline disablepictureinpicture hidden></video><div id="thYt" hidden></div><div id="thUi" tabindex="0" aria-label="Video player" hidden><div id="thCtl"><div id="thTime">0:00 / 0:00</div><input type="range" id="thSeek" min="0" max="1000" value="0" aria-label="Seek"></div></div></div>
 <div id="thBar"><div class="th-group"><button type="button" id="thBack" aria-label="Back 10 seconds" title="Back 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M11.500 6 3.500 12l8 6zM20.500 6l-8 6 8 6z"/></svg></button><button type="button" id="thPlay" aria-label="Play" title="Play"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="p" d="M7 4.500 19 12 7 19.500z" fill="#fff"/><path class="q" style="display:none" d="M8 5v14M16 5v14" stroke-width="3.600"/></svg></button><button type="button" id="thFwd" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3.500 6l8 6-8 6zM12.500 6l8 6-8 6z"/></svg></button><button type="button" id="thSync" aria-label="Sync" title="Sync"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5"/></svg></button><button type="button" id="thLights" aria-label="Toggle lights" title="Toggle lights"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="sun" style="display:none"><circle cx="12" cy="12" r="4" fill="#fff"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g><path class="moon" d="M153 58.500A80 80 0 1 0 230.500 169A67.500 67.500 0 0 1 153 58.500Z" transform="translate(12 12) scale(.12) translate(-154 -138)" fill="#fff" stroke="none"/></svg></button><button type="button" id="thMute" aria-label="Unmute" title="Unmute"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z" fill="#fff"/><path class="x" d="m16 9 6 6m0-6-6 6"/><path class="w" style="display:none" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg></button><button type="button" id="thFull" aria-label="Fullscreen" title="Fullscreen"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6"/></svg></button><button type="button" id="thQuit" aria-label="Quit movie" title="Quit movie"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><span id="thWho" aria-live="polite">No one is watching.</span><div class="th-group"><button type="button" class="th-emo" data-i="0" aria-label="Crying" title="Crying">😭</button><button type="button" class="th-emo" data-i="1" aria-label="Playful" title="Playful">😝</button><button type="button" class="th-emo" data-i="2" aria-label="Laughing" title="Laughing">😆</button><button type="button" class="th-emo" data-i="3" aria-label="Sad" title="Sad">😞</button><button type="button" class="th-emo" data-i="4" aria-label="Emotional" title="Emotional">🥹</button><button type="button" class="th-emo" data-i="5" aria-label="Upset" title="Upset">☹️</button></div></div>
 </section>
 <section id="ourList">
@@ -461,13 +479,13 @@ async function load(name,start=0){
     if(yt&&yt.cueVideoById) yt.cueVideoById({videoId:id,startSeconds:start});
     else if(!yt){
       ytBox.innerHTML='<div></div>';
-      yt=new YT.Player(ytBox.firstChild,{videoId:id,playerVars:{rel:0,playsinline:1,start:Math.floor(start)},events:{
+      yt=new YT.Player(ytBox.firstChild,{videoId:id,playerVars:{controls:0,disablekb:1,fs:0,iv_load_policy:3,rel:0,playsinline:1,start:Math.floor(start)},events:{
         onReady:()=>{ setMuted(muted); if(pending){ const s=pending; pending=null; apply(s); } },
         onStateChange:e=>{ playIcon(); if(e.data===1||e.data===2) report(); if(e.data===2) saveProgress(); }}});
     }
   }else{
     type='file'; if(yt&&yt.stopVideo) yt.stopVideo(); ytBox.hidden=true; video.hidden=false;
-    video.crossOrigin='anonymous'; video.src=item.video_url; setMuted(muted);
+    video.classList.toggle('crop',/josee/i.test(name)); video.crossOrigin='anonymous'; video.src=item.video_url; setMuted(muted);
   }
   announce();
   return true;
@@ -719,6 +737,50 @@ addEventListener('keydown',e=>{ if(e.key==='Escape') lights(false); });
 $('thMute').onclick=()=>setMuted(!muted);
 icon();
 $('thFull').onclick=()=>{ if(document.fullscreenElement) document.exitFullscreen(); else if(screenBox.requestFullscreen) screenBox.requestFullscreen(); else if(video.webkitEnterFullscreen) video.webkitEnterFullscreen(); };
+// ===== our own controls on top of the picture =====
+const ui=$('thUi'), seek=$('thSeek');
+const clock=t=>{ t=Math.floor(t||0); const h=Math.floor(t/3600), m=Math.floor(t/60)%60, x=String(t%60).padStart(2,'0'); return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`; };
+const fill=el=>el.style.setProperty('--p',(el.value/el.max*100)+'%');
+const length=()=>type==='yt'?(yt&&yt.getDuration?yt.getDuration():0):(video.duration||0);
+let dragging=false, idleTimer, wasIdle=false;
+let hovering=false;
+function hideLater(ms){
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>{ if(dragging) hideLater(ms); else ui.classList.add('idle'); },ms);
+}
+function wake(){
+  ui.classList.remove('idle'); clearTimeout(idleTimer);
+  if(document.fullscreenElement) hideLater(3000);     // the mouse can't leave in fullscreen
+  else if(!hovering) hideLater(1500);
+}
+ui.classList.add('idle');
+ui.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){ hovering=true; wake(); } });
+ui.addEventListener('pointerleave',()=>{ hovering=false; hideLater(1500); });
+function paint(){
+  ui.hidden=!movie; if(!movie) return;
+  const d=length();
+  if(!dragging){ seek.value=d?time()/d*1000:0; $('thTime').textContent=clock(time())+' / '+clock(d); }
+  fill(seek);
+}
+setInterval(paint,250);
+seek.oninput=()=>{ dragging=true; fill(seek); $('thTime').textContent=clock(seek.value/1000*length())+' / '+clock(length()); wake(); };
+seek.onchange=()=>{ const d=length(); if(d) jump(seek.value/1000*d-time()); dragging=false; };
+ui.addEventListener('pointermove',wake);
+ui.addEventListener('pointerdown',()=>{ wasIdle=ui.classList.contains('idle'); wake(); });
+ui.addEventListener('click',e=>{          // tap the picture to play or pause
+  if(e.target.closest('#thCtl')) return;
+  ui.focus({preventScroll:true});
+  if(wasIdle&&e.pointerType==='touch') return;   // first tap only brings the controls back
+  $('thPlay').click();
+});
+ui.addEventListener('dblclick',e=>{ if(!e.target.closest('#thCtl')) $('thFull').click(); });
+ui.addEventListener('keydown',e=>{
+  wake();
+  if(e.target.tagName==='INPUT'||(e.target.tagName==='BUTTON'&&e.key===' ')) return;
+  const id={' ':'thPlay',k:'thPlay',ArrowLeft:'thBack',ArrowRight:'thFwd',m:'thMute',f:'thFull'}[e.key];
+  if(id){ e.preventDefault(); $(id).click(); }
+});
+
 document.querySelectorAll('.th-emo').forEach(b=>b.onclick=()=>{ float(+b.dataset.i); send('reaction',{i:+b.dataset.i}); });
 
 document.querySelector('#stage>button[style*="f47c7c"]').addEventListener('click',()=>choose(names[current]));
