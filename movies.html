@@ -227,6 +227,36 @@ body.lights-off #theater h2{opacity:.25}
 #cwPrev:disabled,#cwNext:disabled{color:#555;cursor:default}
 /* controls stay locked while the screen is empty */
 #thBar button:disabled{opacity:.3;cursor:default;background:none;transform:none}
+/* our list */
+#ourList{left:108px;top:2990px;width:1704px}
+#ourList h2{font-size:30px;font-weight:500;line-height:40px;margin-bottom:38px}
+#olView{overflow:hidden}
+#olGrid{display:flex;gap:50px;transition:transform .6s cubic-bezier(.45,0,.25,1)}
+.ol{flex:0 0 710px;display:flex;gap:36px;align-items:flex-start}
+#ourList .round{position:absolute;top:2px;padding:0;color:#fff}
+#ourList .round:disabled{color:#555;cursor:default}
+.ol figure{width:223px;flex:none}
+.ol-pic{position:relative;height:290px;border-radius:10px;overflow:hidden;background:#222224}
+.ol-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .35s}
+.ol figcaption{margin-top:10px;font-size:17px;line-height:24px;color:#eee}
+.ol h4{font-size:20px;font-weight:500;line-height:30px;margin:0 0 16px}
+.ol p{font-size:17px;line-height:30px;color:#d0d0d0}
+.ol-pills{display:flex;gap:22px;margin:24px 0 30px}
+.ol-pills span{height:35px;padding:0 15px;border-radius:18px;background:#545454;font-size:15px;line-height:35px}
+.ol-btns{display:flex;gap:16px}
+.ol-btns .btn{width:215px;height:52px;padding:0;font-size:18px;font-weight:500;line-height:normal;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:10px}
+#stage #ourList .ol-btns .btn:hover{transform:translateZ(0) scale(1.03);filter:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.ol.seen .ol-pic img{filter:brightness(.45) grayscale(.35)}
+.ol-badge{position:absolute;left:10px;top:10px;height:32px;padding:0 12px 0 10px;border-radius:9px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;background:rgba(20,20,22,.65);border:1px solid rgba(255,255,255,.25)}
+.ol-done{position:absolute;left:0;right:0;bottom:0;height:5px;background:#e27575}
+#olEmpty{height:176px;border-radius:8px;background:#222224;display:grid;place-items:center;color:#999;font-size:17px}
+#olEmpty[hidden]{display:none}
+/* tap animation on the big buttons */
+.ol-btns .btn:first-child{width:190px}
+@keyframes tap{40%{transform:scale(.93)}}
+.btn.tap{animation:tap .3s ease}
+@media (prefers-reduced-motion:reduce){.btn.tap{animation:none}}
+#stage>.btn[style*="545454"]{display:flex;align-items:center;justify-content:center;gap:10px}
 </style>
 </head>
 <body>
@@ -269,6 +299,13 @@ body.lights-off #theater h2{opacity:.25}
 <h2>Private Movie Theater</h2>
 <div id="thScreen"><div id="thEmpty">Please select a movie to begin.</div><div id="thSplash" aria-live="polite"><span>NOW PLAYING</span><strong id="thName"></strong></div><video id="thVideo" controls playsinline hidden></video><div id="thYt" hidden></div></div>
 <div id="thBar"><div class="th-group"><button type="button" id="thBack" aria-label="Back 10 seconds" title="Back 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M11.500 6 3.500 12l8 6zM20.500 6l-8 6 8 6z"/></svg></button><button type="button" id="thPlay" aria-label="Play" title="Play"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="p" d="M7 4.500 19 12 7 19.500z" fill="#fff"/><path class="q" style="display:none" d="M8 5v14M16 5v14" stroke-width="3.600"/></svg></button><button type="button" id="thFwd" aria-label="Forward 10 seconds" title="Forward 10 seconds"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3.500 6l8 6-8 6zM12.500 6l8 6-8 6z"/></svg></button><button type="button" id="thSync" aria-label="Sync" title="Sync"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5"/></svg></button><button type="button" id="thLights" aria-label="Toggle lights" title="Toggle lights"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="sun" style="display:none"><circle cx="12" cy="12" r="4" fill="#fff"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g><path class="moon" d="M153 58.500A80 80 0 1 0 230.500 169A67.500 67.500 0 0 1 153 58.500Z" transform="translate(12 12) scale(.12) translate(-154 -138)" fill="#fff" stroke="none"/></svg></button><button type="button" id="thMute" aria-label="Unmute" title="Unmute"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3z" fill="#fff"/><path class="x" d="m16 9 6 6m0-6-6 6"/><path class="w" style="display:none" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg></button><button type="button" id="thFull" aria-label="Fullscreen" title="Fullscreen"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6"/></svg></button><button type="button" id="thQuit" aria-label="Quit movie" title="Quit movie"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><span id="thWho" aria-live="polite">No one is watching.</span><div class="th-group"><button type="button" class="th-emo" data-i="0" aria-label="Crying" title="Crying">😭</button><button type="button" class="th-emo" data-i="1" aria-label="Playful" title="Playful">😝</button><button type="button" class="th-emo" data-i="2" aria-label="Laughing" title="Laughing">😆</button><button type="button" class="th-emo" data-i="3" aria-label="Sad" title="Sad">😞</button><button type="button" class="th-emo" data-i="4" aria-label="Emotional" title="Emotional">🥹</button><button type="button" class="th-emo" data-i="5" aria-label="Upset" title="Upset">☹️</button></div></div>
+</section>
+<section id="ourList">
+<h2>Our Watchlist</h2>
+<button type="button" class="round" id="olPrev" aria-label="Previous in Our Watchlist" style="left:402px" disabled><svg width="10" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2 2 8l6 6"/></svg></button>
+<button type="button" class="round" id="olNext" aria-label="Next in Our Watchlist" style="left:450px" disabled><svg width="10" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 2 6 6-6 6"/></svg></button>
+<div id="olEmpty">Nothing here yet. Add a movie from the library.</div>
+<div id="olView"><div id="olGrid"></div></div>
 </section>
 <h3>Featured Movies</h3>
 <button class="arrow" id="prev" aria-label="Previous movie" style="left:938px"><svg width="18" height="28" fill="none" stroke="#fff" stroke-width="3"><path d="M15 3 4 14l11 11"/></svg></button>
@@ -561,7 +598,8 @@ function saveProgress(){
   const item=movie&&find(movie); if(!db||!item||following) return;
   if(type==='yt'&&!(yt&&yt.getVideoData&&yt.getVideoData().video_id===videoId&&![-1,5].includes(ytState()))) return;
   const t=time(), d=type==='yt'?yt.getDuration():video.duration;
-  if(!(d>0)||!(t>=15)) return;        // don't save a few seconds over a real position
+  if(!(d>0)||!(t>=15)) return;
+  if(t>=d*DONE&&window.ourListWatched) window.ourListWatched(item.title);        // don't save a few seconds over a real position
   const k=key(item.title), old=progress.get(k);
   if(!playing()&&old&&Math.abs(old.position_seconds-t)<2) return;
   const row={title:item.title,position_seconds:t,duration_seconds:d,updated_by:me,updated_at:new Date().toISOString()};
@@ -687,6 +725,138 @@ document.querySelector('#stage>button[style*="f47c7c"]').addEventListener('click
 document.querySelectorAll('.lib').forEach(f=>f.querySelector('div').addEventListener('click',e=>{
   if(!e.target.closest('.add')) choose(f.querySelector('figcaption').textContent);
 }));
+})();
+</script>
+<script>
+// ===== Our List (shared table: watch_list) =====
+(()=>{
+const $=id=>document.getElementById(id);
+const db=window.supabase?window.supabase.createClient('https://dimemfwskdtjejdsvddh.supabase.co','sb_publishable_9sG_hagzVDZMi-ARLCM7Ow_KIEAkNiP'):null;
+const key=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
+// title: [rating, year, genre, minutes]
+const INFO={
+ "A Whisker Away":[6.7,2020,'Romance / Fantasy',104],
+ "Your Name":[8.4,2016,'Romance / Fantasy',106],
+ "The Tunnel to Summer, the Exit of Goodbyes":[7.2,2022,'Romance / Sci-Fi',83],
+ "A Silent Voice":[8.1,2016,'Drama / Romance',130],
+ "Suzume":[7.6,2022,'Adventure / Fantasy',122],
+ "Josee, the Tiger and the Fish":[7.6,2020,'Romance / Drama',98],
+ "The Girl Who Leapt Through Time":[7.7,2006,'Romance / Sci-Fi',98],
+ "Into the Forest of Fireflies' Light":[7.8,2011,'Romance / Supernatural',45],
+ "The Garden of Words":[7.4,2013,'Romance / Drama',46],
+ "I Want to Eat Your Pancreas":[8.0,2018,'Drama / Romance',108],
+ "Weathering With You":[7.5,2019,'Romance / Fantasy',112],
+ "Tamako Love Story":[7.3,2014,'Romance / Slice of Life',83],
+ "My Hero Academia: You're Next":[6.8,2024,'Action / Superhero',110],
+ "5 Centimeters per Second":[7.5,2007,'Romance / Drama',63]
+};
+const TICK='<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2 7.5 5.5 11 12 3.5"/></svg>';
+const libs=[...document.querySelectorAll('.lib')];
+const lib=t=>libs.find(f=>key(f.querySelector('figcaption').textContent)===key(t));
+const titleOf=t=>Object.keys(INFO).find(n=>key(n)===key(t));
+const me=()=>$('whoName').textContent;
+const list=new Map();
+const channel=db&&db.channel('dearboth-our-list');
+const keep=()=>{ try{ localStorage.setItem('ourList',JSON.stringify([...list.values()])); }catch(e){} };
+try{ JSON.parse(localStorage.getItem('ourList')||'[]').forEach(r=>list.set(key(r.title),r)); }catch(e){}
+
+async function push(query){
+  keep(); render();
+  if(!db) return;
+  const {error}=await query();
+  if(error){ console.error('Our List not saved',error); return; }
+  channel.send({type:'broadcast',event:'changed',payload:{}});
+}
+const save=row=>{ list.set(key(row.title),row); push(()=>db.from('watch_list').upsert(row)); };
+function add(name){
+  const title=titleOf(name); if(!title) return;
+  if(list.has(key(title))) return;
+  save({title,added_by:me(),added_at:new Date().toISOString(),watched_at:null});
+}
+function remove(row){
+  list.delete(key(row.title)); push(()=>db.from('watch_list').delete().eq('title',row.title));
+}
+const mark=(row,on)=>save({...row,watched_at:on?new Date().toISOString():null});
+window.ourListWatched=t=>{ const r=list.get(key(titleOf(t)||t)); if(r&&!r.watched_at) mark(r,true); };
+
+function el(tag,cls,text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text) e.textContent=text; return e; }
+function button(text,color,fn){ const b=el('button','btn',text); b.type='button'; b.setAttribute('style','background:#'+color); b.onclick=fn; return b; }
+const date=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+function card(row){
+  const [rating,year,genre,mins]=INFO[row.title], f=lib(row.title), seen=!!row.watched_at;
+  const c=el('article','ol'+(seen?' seen':'')), fig=el('figure'), pic=el('div','ol-pic'), img=el('img');
+  img.src=f.querySelector('img').getAttribute('src'); img.alt=''; 
+  const del=el('button','add'); del.type='button'; del.title='Remove from list'; del.setAttribute('aria-label',del.title);
+  del.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  del.onclick=()=>remove(row);
+  pic.append(img,del);
+  if(seen) {
+    const badge=el('span','ol-badge'); badge.innerHTML=TICK+'<span>Watched</span>';
+    pic.append(badge,el('span','ol-done'));
+  }
+  fig.append(pic,el('figcaption','',row.title));
+  const info=el('div'), pills=el('div','ol-pills'), btns=el('div','ol-btns');
+  pills.append(el('span','','★ '+rating.toFixed(1)),el('span','',String(year)),el('span','','Movie'));
+  btns.append(
+    button('Watch Now','f47c7c',()=>f.classList.contains('playable')?f.querySelector('div').click():null),
+    button(seen?'Watched':'Mark as Watched','545454',()=>mark(row,!seen)));
+  if(seen){ btns.lastChild.title='Click to mark as not watched'; btns.lastChild.insertAdjacentHTML('afterbegin',TICK); }
+  info.append(el('h4','','Added by: '+row.added_by),el('p','','Date: '+date(row.added_at)),
+    el('p','','Genre & Vibe: Anime / '+genre),
+    el('p','',`Runtime: ${mins>=60?Math.floor(mins/60)+'h ':''}${mins%60}m (${mins} mins)`),pills,btns);
+  c.append(fig,info); return c;
+}
+let olIndex=0;
+function page(step){
+  const track=$('olGrid'), end=Math.max(0,track.children.length*760-50-1704), max=Math.ceil(end/760);
+  olIndex=Math.min(max,Math.max(0,olIndex+step));
+  track.style.transform=`translateX(${-Math.min(end,olIndex*760)}px)`;
+  $('olPrev').disabled=olIndex===0; $('olNext').disabled=olIndex===max;
+}
+$('olPrev').onclick=()=>page(-1);
+$('olNext').onclick=()=>page(1);
+const heroBtn=document.querySelector('#stage>.btn[style*="545454"]');
+const heroTitle=()=>document.querySelector('.info.on h1')?.textContent;
+function buttons(){
+  libs.forEach(f=>{
+    const t=f.querySelector('figcaption').textContent, has=list.has(key(t)), b=f.querySelector('.add');
+    b.querySelector('path').setAttribute('d',has?'M2 7.5 5.5 11 12 3.5':'M7 1v12M1 7h12');
+    b.title=has?'In Our Watchlist':'Add to list'; b.setAttribute('aria-label',b.title);
+  });
+  const t=heroTitle();
+  heroBtn.innerHTML=t&&list.has(key(t))?TICK+'<span>Added</span>':'+ Add to list';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.btn'); if(!b) return;
+  const c=b.closest('.ol');
+  let t=b;
+  if(c){ const i=[...b.parentNode.children].indexOf(b), name=c.querySelector('figcaption').textContent;
+    const now=[...document.querySelectorAll('#olGrid .ol')].find(x=>x.querySelector('figcaption').textContent===name);
+    t=(now||c).querySelectorAll('.btn')[i]; }
+  t.classList.remove('tap'); t.offsetWidth; t.classList.add('tap');
+  t.onanimationend=()=>t.classList.remove('tap');
+});
+function render(){
+  const rows=[...list.values()].filter(r=>INFO[r.title]&&lib(r.title))
+    .sort((a,b)=>!!a.watched_at-!!b.watched_at||Date.parse(b.added_at)-Date.parse(a.added_at));
+  $('olGrid').replaceChildren(...rows.map(card));
+  $('olEmpty').hidden=rows.length>0;
+  $('stage').style.height=(2990+$('ourList').offsetHeight+90)+'px';
+  page(0);
+  buttons();
+}
+libs.forEach(f=>f.querySelector('.add').addEventListener('click',()=>add(f.querySelector('figcaption').textContent)));
+heroBtn.addEventListener('click',()=>{ const t=heroTitle(); if(t) add(t); });
+document.querySelectorAll('.info').forEach(i=>new MutationObserver(buttons).observe(i,{attributes:true}));
+async function fetchList(){
+  if(!db) return;
+  const {data,error}=await db.from('watch_list').select('*');
+  if(error){ console.error('Could not load Our List',error); return; }
+  list.clear(); data.forEach(r=>list.set(key(r.title),r)); keep(); render();
+}
+render(); fetchList();
+if(channel) channel.on('broadcast',{event:'changed'},fetchList).subscribe();
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) fetchList(); });
 })();
 </script>
 </body>
